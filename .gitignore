@@ -9,3 +9,10 @@
 
 # Undo-tree save-files
 *.~undo-tree
+
+# VS Code packages
+*.vsix
+node_modules/
+
+# Python
+__pycache__/

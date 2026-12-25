@@ -1,0 +1,42 @@
+{
+  "name": "midnight-theme",
+  "displayName": "Midnight",
+  "description": "A soft twilight dark theme: dark forest-green background with bright, easy-to-read accents.",
+  "version": "2.0.0",
+  "publisher": "sunhick",
+  "license": "MIT",
+  "author": {
+    "name": "sunil",
+    "email": "sunhick@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sunhick/midnight-theme"
+  },
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "green",
+    "twilight",
+    "midnight"
+  ],
+  "galleryBanner": {
+    "color": "#0F1714",
+    "theme": "dark"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Midnight",
+        "uiTheme": "vs-dark",
+        "path": "./themes/midnight-color-theme.json"
+      }
+    ]
+  }
+}

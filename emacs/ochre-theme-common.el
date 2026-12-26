@@ -1,9 +1,28 @@
-;;; ochre-common.el --- Shared faces for the Ochre themes -*- lexical-binding: t; -*-
+;;; ochre-theme-common.el --- Shared faces for the Ochre themes -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2018 by Sunil
 
 ;; Author: sunil <sunhick@gmail.com>
 ;; URL: https://github.com/Sunhick/Ochre-theme
+;; SPDX-License-Identifier: MIT
+
+;; Permission is hereby granted, free of charge, to any person obtaining a copy
+;; of this software and associated documentation files (the "Software"), to deal
+;; in the Software without restriction, including without limitation the rights
+;; to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+;; copies of the Software, and to permit persons to whom the Software is
+;; furnished to do so, subject to the following conditions:
+;;
+;; The above copyright notice and this permission notice shall be included in all
+;; copies or substantial portions of the Software.
+;;
+;; THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+;; IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+;; FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+;; AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+;; LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+;; OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+;; SOFTWARE.
 
 ;; This file is not part of GNU Emacs.
 
@@ -12,14 +31,14 @@
 ;; Face definitions shared by every Ochre variant.  Faces are plain data
 ;; that name palette roles (`bg', `fg', `ochre', `lichen-tint', ...) instead
 ;; of colors.  Each variant file (for example ochre-theme.el) holds only a
-;; generated palette and calls `ochre-common-apply', so a light variant
+;; generated palette and calls `ochre-theme-common-apply', so a light variant
 ;; reuses every face below unchanged.
 ;;
 ;; Role names are documented in tools/palette.py.
 
 ;;; Code:
 
-(defconst ochre-common-faces
+(defconst ochre-theme-common-faces
   '(
     ;; Basics
     (default :background bg :foreground fg)
@@ -365,43 +384,43 @@
     (ansi-color-bright-white :background term-bright-white :foreground term-bright-white))
   "Face specs as (FACE . PLIST); color values name palette roles.")
 
-(defconst ochre-common--color-keys
+(defconst ochre-theme-common--color-keys
   '(:foreground :background :color :distant-foreground)
   "Face attributes whose values are palette role names.")
 
-(defun ochre-common--resolve (spec palette)
+(defun ochre-theme-common--resolve (spec palette)
   "Replace palette role names in SPEC with colors from PALETTE.
-Only values of `ochre-common--color-keys' are replaced, so symbols
+Only values of `ochre-theme-common--color-keys' are replaced, so symbols
 such as `italic' or `wave' pass through.  Signal an error on a role
 that PALETTE does not define, so a typo cannot silently drop a color."
   (cond
    ((not (consp spec)) spec)
-   ((and (memq (car spec) ochre-common--color-keys)
+   ((and (memq (car spec) ochre-theme-common--color-keys)
          (consp (cdr spec)) (symbolp (cadr spec)))
     (let ((color (alist-get (cadr spec) palette)))
       (unless color
         (error "Ochre: unknown palette role `%s'" (cadr spec)))
       (cons (car spec)
-            (cons color (ochre-common--resolve (cddr spec) palette)))))
-   (t (cons (ochre-common--resolve (car spec) palette)
-            (ochre-common--resolve (cdr spec) palette)))))
+            (cons color (ochre-theme-common--resolve (cddr spec) palette)))))
+   (t (cons (ochre-theme-common--resolve (car spec) palette)
+            (ochre-theme-common--resolve (cdr spec) palette)))))
 
-(defun ochre-common-apply (theme palette)
-  "Apply `ochre-common-faces' to THEME using PALETTE.
+(defun ochre-theme-common-apply (theme palette)
+  "Apply `ochre-theme-common-faces' to THEME using PALETTE.
 PALETTE is an alist of (ROLE . \"#RRGGBB\")."
   (let ((class '((class color) (min-colors 89)))
         (color (lambda (role) (alist-get role palette))))
     (apply #'custom-theme-set-faces theme
            (mapcar (lambda (spec)
                      `(,(car spec)
-                       ((,class ,(ochre-common--resolve (cdr spec) palette)))))
-                   ochre-common-faces))
+                       ((,class ,(ochre-theme-common--resolve (cdr spec) palette)))))
+                   ochre-theme-common-faces))
     (custom-theme-set-variables
      theme
      `(ansi-color-names-vector
        ,(vconcat (mapcar color '(term-black term-red term-green term-yellow
                                   term-blue term-magenta term-cyan term-white)))))))
 
-(provide 'ochre-common)
+(provide 'ochre-theme-common)
 
-;;; ochre-common.el ends here
+;;; ochre-theme-common.el ends here

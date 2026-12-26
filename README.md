@@ -296,6 +296,16 @@ git push origin v3.0.1
 runs `make dist`, and creates a GitHub Release with the `.vsix`, the Chrome
 `.zip`, the Emacs `.tar.gz`, and the Ghostty and iTerm2 themes attached.
 
+It can also publish the `.vsix` to the VS Code Marketplace without a stored
+token. To turn that on:
+
+1. Upload the first version by hand on the
+   [publisher page](https://marketplace.visualstudio.com/manage).
+2. There, under **Trusted Publishing**, add a policy for owner `Sunhick`,
+   repository `Ochre-theme` and workflow `release.yml`.
+3. In the GitHub repository's settings, add an Actions variable
+   `PUBLISH_MARKETPLACE` set to `true`.
+
 ### Layout
 
 | Path                            | What                                                     |
@@ -314,8 +324,8 @@ runs `make dist`, and creates a GitHub Release with the `.vsix`, the Chrome
 | `tools/build.py`                | Runs all of the above                                    |
 | `tools/check.py`                | Cross-port consistency checks                            |
 | `tools/screens/`                | Renders the README screenshots                           |
-| `emacs/ochre-common.el`         | Emacs faces, written against role names                  |
-| `emacs/ochre*-theme.el`         | Generated: palette + `ochre-common-apply`                |
+| `emacs/ochre-theme-common.el`   | Emacs faces, written against role names                  |
+| `emacs/ochre*-theme.el`         | Generated: palette + `ochre-theme-common-apply`          |
 | `vscode/`                       | VS Code extension; `themes/` is generated                |
 | `ghostty/`, `iterm/`, `chrome/` | Terminal and browser themes; generated                   |
 
@@ -324,6 +334,16 @@ change which color something in VS Code uses, edit
 `tools/sources/ochre.json`.
 
 ### Emacs
+
+Needs Emacs 27.1 or later. On Emacs 30 or later, install it from GitHub:
+
+```elisp
+(use-package ochre-theme
+  :vc (:url "https://github.com/Sunhick/Ochre-theme" :lisp-dir "emacs" :rev :newest)
+  :config (load-theme 'ochre t))
+```
+
+Or clone the repository and add its `emacs` directory:
 
 ```elisp
 (add-to-list 'custom-theme-load-path "/path/to/Ochre-theme/emacs")

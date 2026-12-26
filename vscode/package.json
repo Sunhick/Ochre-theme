@@ -2,9 +2,10 @@
   "name": "ochre-theme",
   "displayName": "Ochre",
   "description": "Old mineral pigments led by ochre gold, on green slate for the night and a buff page for the day.",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "publisher": "sunhick",
   "license": "MIT",
+  "icon": "icon.png",
   "author": {
     "name": "sunil",
     "email": "sunhick@gmail.com"

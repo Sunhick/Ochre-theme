@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.1
+
+- Extension icon.
+- Emacs: packaged for MELPA, MIT-licensed throughout, and requires Emacs 27.1.
+
 ## 3.1.0
 
 - New palette of mineral and plant pigments, with new roles: ochre gold for

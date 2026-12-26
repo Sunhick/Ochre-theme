@@ -55,9 +55,9 @@ emacs: check
 	@mkdir -p $(DIST)
 	$(EMACS) --batch -L emacs \
 	  --eval "(setq byte-compile-error-on-warn t)" \
-	  -f batch-byte-compile emacs/ochre-common.el emacs/ochre-theme.el emacs/ochre-dim-theme.el emacs/ochre-light-theme.el
+	  -f batch-byte-compile emacs/ochre-theme-common.el emacs/ochre-theme.el emacs/ochre-dim-theme.el emacs/ochre-light-theme.el
 	rm -f emacs/*.elc
-	tar -czf $(DIST)/$(NAME)-emacs-$(VERSION).tar.gz -C emacs ochre-common.el ochre-theme.el ochre-dim-theme.el ochre-light-theme.el
+	tar -czf $(DIST)/$(NAME)-emacs-$(VERSION).tar.gz -C emacs ochre-theme-common.el ochre-theme.el ochre-dim-theme.el ochre-light-theme.el
 	@echo "wrote $(DIST)/$(NAME)-emacs-$(VERSION).tar.gz"
 
 terminals: check

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ochre Dim",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "Ochre with softer text, for very dark rooms.",
   "theme": {
     "colors": {

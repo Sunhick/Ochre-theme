@@ -157,8 +157,8 @@ DECORATIVE = re.compile(r"^(cursor|vertical-border|window-divider|fill-column|se
 
 def emacs_pairs():
     """(face, text role, background role) for every Emacs face with text."""
-    text = open(os.path.join(ROOT, "emacs", "ochre-common.el")).read()
-    body = text[text.index("(defconst ochre-common-faces"):text.index('"Face specs')]
+    text = open(os.path.join(ROOT, "emacs", "ochre-theme-common.el")).read()
+    body = text[text.index("(defconst ochre-theme-common-faces"):text.index('"Face specs')]
     pairs = []
     for face, spec in re.findall(r"\n    \(([\w-]+)([^\n]*(?:\n {10,}[^\n]*)*)", body):
         spec = re.sub(r":(?:box|underline) \([^)]*\)", "", spec)
@@ -187,9 +187,9 @@ def blue(hex_):
 
 
 def emacs_faces():
-    """{face: [palette roles in its plist]} from ochre-common.el."""
-    text = open(os.path.join(ROOT, "emacs", "ochre-common.el")).read()
-    body = text[text.index("(defconst ochre-common-faces"):text.index('"Face specs')]
+    """{face: [palette roles in its plist]} from ochre-theme-common.el."""
+    text = open(os.path.join(ROOT, "emacs", "ochre-theme-common.el")).read()
+    body = text[text.index("(defconst ochre-theme-common-faces"):text.index('"Face specs')]
     faces = {}
     for m in re.finditer(r"^    \(([\w-]+) (.*?)\)$", body, re.M):
         faces[m.group(1)] = m.group(2)

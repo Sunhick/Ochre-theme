@@ -46,3 +46,31 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" dist/* \
             --title "Ochre ${GITHUB_REF_NAME}" \
             --generate-notes
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vsix
+          path: dist/*.vsix
+          if-no-files-found: error
+
+  # Publish the same .vsix to the VS Code Marketplace with Trusted Publishing
+  # (OIDC), so no token is stored.  Off until the repository variable
+  # PUBLISH_MARKETPLACE is "true"; see "Releases" in README.md.
+  marketplace:
+    needs: release
+    if: vars.PUBLISH_MARKETPLACE == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      id-token: write
+    steps:
+      # Pinned to commits, because this job can publish.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: vsix
+
+      - name: Publish to the VS Code Marketplace
+        run: npx -y @vscode/vsce@4.1.1 publish --oidc --packagePath ./*.vsix

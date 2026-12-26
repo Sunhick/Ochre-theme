@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Generate every Ochre artifact for every variant in tools/variants.py.
 
-  emacs/<theme>-theme.el                     palette + call into ochre-common.el
+  emacs/<theme>-theme.el                     palette + call into ochre-theme-common.el
   vscode/themes/<theme>-<id>-color-theme.json
   vscode/package.json                        "contributes.themes" list
   ghostty/<label>                            Ghostty theme
   iterm/<label>.itermcolors                  iTerm2 color preset
+  vscode/icon.png                            Marketplace icon (needs rsvg-convert)
   chrome/<label>/manifest.json, icon.png      Chrome theme extension
   assets/palette-<id>.svg / .png             swatches (PNG needs rsvg-convert)
   README.md, vscode/README.md                palette tables between markers
@@ -49,7 +50,7 @@ def main():
     for v in variants.VARIANTS:
         p = palette.build(v)
 
-        write(os.path.join("emacs", emacs.file_name(v)), emacs.render(v, p))
+        write(os.path.join("emacs", emacs.file_name(v)), emacs.render(v, p, version))
 
         if v.get("vscode_source"):
             theme = vscode.from_template(v, p, json.load(open(path(v["vscode_source"]))))
@@ -83,6 +84,8 @@ def main():
         print(f"{v['label']}{source}: {len(theme['colors'])} workbench colors, "
               f"{len(theme['tokenColors'])} token rules, "
               f"{len(theme['semanticTokenColors'])} semantic rules")
+
+    chrome.write_icon(palette.build(variants.OCHRE), path("vscode", "icon.png"))
 
     pkg_path = path("vscode", "package.json")
     pkg = json.load(open(pkg_path))

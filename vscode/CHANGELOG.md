@@ -7,6 +7,7 @@
   woad for types, madder for numbers, sienna for escapes and cinnabar for
   errors.
 - New **Ochre Light** theme for daytime: the same pigments on a buff page.
+- Ochre: a green slate background (`#262B27`) instead of olive-gray.
 - Ochre: brighter comments, line numbers and inactive labels.
 - Colors for diffs, git commits, doc comments, docstrings, Markdown lists,
   quotes and links, config keys and CSS selectors.

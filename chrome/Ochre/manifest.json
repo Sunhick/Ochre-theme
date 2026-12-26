@@ -2,43 +2,43 @@
   "manifest_version": 3,
   "name": "Ochre",
   "version": "3.1.0",
-  "description": "Mineral pigments on dark stone, led by ochre gold.",
+  "description": "Mineral pigments on green slate, led by ochre gold.",
   "theme": {
     "colors": {
       "frame": [
-        30,
-        31,
+        28,
+        33,
         29
       ],
       "frame_inactive": [
-        30,
-        31,
+        28,
+        33,
         29
       ],
       "frame_incognito": [
-        30,
-        31,
+        28,
+        33,
         29
       ],
       "frame_incognito_inactive": [
-        30,
-        31,
+        28,
+        33,
         29
       ],
       "background_tab": [
-        30,
-        31,
+        28,
+        33,
         29
       ],
       "background_tab_inactive": [
-        30,
-        31,
+        28,
+        33,
         29
       ],
       "toolbar": [
-        41,
-        41,
-        38
+        38,
+        43,
+        39
       ],
       "tab_text": [
         226,
@@ -51,9 +51,9 @@
         134
       ],
       "tab_background_text_inactive": [
-        141,
-        138,
-        129
+        142,
+        140,
+        131
       ],
       "tab_background_text_incognito": [
         147,
@@ -76,9 +76,9 @@
         160
       ],
       "omnibox_background": [
-        50,
-        49,
-        45
+        46,
+        51,
+        47
       ],
       "omnibox_text": [
         226,
@@ -86,9 +86,9 @@
         217
       ],
       "ntp_background": [
-        41,
-        41,
-        38
+        38,
+        43,
+        39
       ],
       "ntp_text": [
         226,
@@ -101,9 +101,9 @@
         211
       ],
       "ntp_header": [
-        50,
-        49,
-        45
+        46,
+        51,
+        47
       ]
     }
   },

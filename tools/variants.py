@@ -22,23 +22,23 @@ Fields:
   terminal_ui   optional exact terminal background/foreground/cursor colors
 """
 
-# Ochre: mineral pigments on olive-gray stone, for the evening.
+# Ochre: mineral pigments on green slate, for the evening.
 OCHRE = {
     "id": "ochre",
     "theme": "ochre",
     "label": "Ochre",
     "kind": "dark",
-    "description": "Mineral pigments on dark stone, led by ochre gold",
+    "description": "Mineral pigments on green slate, led by ochre gold",
     "vscode_source": "tools/sources/ochre.json",
     "neutrals": [
-        "#1E1F1D",  # bg-deep: activity bar, status bar, title bar
-        "#292926",  # bg: editor
-        "#32312D",  # bg-hl: current line
-        "#32312D",  # bg-raised: widgets, popups
-        "#3C3C37",  # region: selection
-        "#464640",  # border
-        "#565750",  # guide: active indent guide
-        "#74726B",  # faint: line numbers
+        "#1C211D",  # bg-deep: activity bar, status bar, title bar
+        "#262B27",  # bg: editor
+        "#2E332F",  # bg-hl: current line
+        "#2E332F",  # bg-raised: widgets, popups
+        "#393E3A",  # region: selection
+        "#434844",  # border
+        "#535955",  # guide: active indent guide
+        "#757469",  # faint: line numbers
         "#938F86",  # comment
         "#B0ABA0",  # fg-dim: operators
         "#E2E1D9",  # fg
@@ -63,29 +63,29 @@ OCHRE = {
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018},
     "syntax_text": {"comment-text": "#A8A398", "property-text": "#CFCAC0"},
     "ui": {
-        "ui-panel":     "#242421",   # sidebar, panel, terminal
+        "ui-panel":     "#212622",   # sidebar, panel, terminal
         "ui-text":      "#CFCAC0",   # sidebar and widget text
         "ui-label":     "#A6A197",   # section titles, status bar
-        "ui-muted":     "#8D8A81",   # inactive icons, placeholders
+        "ui-muted":     "#8E8C83",   # inactive icons, placeholders
         "ui-disabled":  "#7F7C73",   # disabled and git-ignored items
-        "ui-divider":   "#2F2F2B",
-        "ui-guide":     "#363733",
-        "ui-hover":     "#2D2D29",
-        "ui-inactive":  "#30302C",   # selection in an unfocused list
-        "ui-button":    "#3A3A35",   # secondary button
+        "ui-divider":   "#2C312D",
+        "ui-guide":     "#343935",
+        "ui-hover":     "#2A2F2B",
+        "ui-inactive":  "#2D322E",   # selection in an unfocused list
+        "ui-button":    "#373C38",   # secondary button
         "ui-accent":    "#D6A34C",   # primary button
-        "ui-on-accent": "#1E1F1D",   # text on an accent
-        "ui-shadow":    "#0D0D0B",
+        "ui-on-accent": "#1C211D",   # text on an accent
+        "ui-shadow":    "#0A0F0C",
     },
     "terminal": {
-        "term-black": "#5A5851",
-        "term-bright-black": "#8D8A81",
+        "term-black": "#555A56",
+        "term-bright-black": "#8E8C83",
         "term-white": "#CFCAC0",
         "term-bright-white": "#F0EFE9",
     },
     "terminal_ui": {
-        "background": "#242421",
-        "cursor-text": "#1E1F1D",
+        "background": "#212622",
+        "cursor-text": "#1C211D",
         "selection-foreground": "#E2E1D9",
     },
 }

@@ -1,7 +1,7 @@
 {
-  "name": "loam-screens",
+  "name": "ochre-screens",
   "private": true,
-  "description": "Renders README screenshots for the Loam themes.",
+  "description": "Renders README screenshots for the Ochre themes.",
   "type": "module",
   "dependencies": {
     "vscode-oniguruma": "^2.0.1",

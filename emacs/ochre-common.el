@@ -1,4 +1,4 @@
-;;; loam-common.el --- Shared faces for the Loam themes -*- lexical-binding: t; -*-
+;;; ochre-common.el --- Shared faces for the Ochre themes -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2018 by Sunil
 
@@ -9,17 +9,17 @@
 
 ;;; Commentary:
 
-;; Face definitions shared by every Loam variant.  Faces are plain data
+;; Face definitions shared by every Ochre variant.  Faces are plain data
 ;; that name palette roles (`bg', `fg', `clay', `sage-tint', ...) instead
-;; of colors.  Each variant file (for example loam-theme.el) holds only a
-;; generated palette and calls `loam-common-apply', so a light variant
+;; of colors.  Each variant file (for example ochre-theme.el) holds only a
+;; generated palette and calls `ochre-common-apply', so a light variant
 ;; reuses every face below unchanged.
 ;;
 ;; Role names are documented in tools/palette.py.
 
 ;;; Code:
 
-(defconst loam-common-faces
+(defconst ochre-common-faces
   '(
     ;; Basics
     (default :background bg :foreground fg)
@@ -365,43 +365,43 @@
     (ansi-color-bright-white :background term-bright-white :foreground term-bright-white))
   "Face specs as (FACE . PLIST); color values name palette roles.")
 
-(defconst loam-common--color-keys
+(defconst ochre-common--color-keys
   '(:foreground :background :color :distant-foreground)
   "Face attributes whose values are palette role names.")
 
-(defun loam-common--resolve (spec palette)
+(defun ochre-common--resolve (spec palette)
   "Replace palette role names in SPEC with colors from PALETTE.
-Only values of `loam-common--color-keys' are replaced, so symbols
+Only values of `ochre-common--color-keys' are replaced, so symbols
 such as `italic' or `wave' pass through.  Signal an error on a role
 that PALETTE does not define, so a typo cannot silently drop a color."
   (cond
    ((not (consp spec)) spec)
-   ((and (memq (car spec) loam-common--color-keys)
+   ((and (memq (car spec) ochre-common--color-keys)
          (consp (cdr spec)) (symbolp (cadr spec)))
     (let ((color (alist-get (cadr spec) palette)))
       (unless color
-        (error "Loam: unknown palette role `%s'" (cadr spec)))
+        (error "Ochre: unknown palette role `%s'" (cadr spec)))
       (cons (car spec)
-            (cons color (loam-common--resolve (cddr spec) palette)))))
-   (t (cons (loam-common--resolve (car spec) palette)
-            (loam-common--resolve (cdr spec) palette)))))
+            (cons color (ochre-common--resolve (cddr spec) palette)))))
+   (t (cons (ochre-common--resolve (car spec) palette)
+            (ochre-common--resolve (cdr spec) palette)))))
 
-(defun loam-common-apply (theme palette)
-  "Apply `loam-common-faces' to THEME using PALETTE.
+(defun ochre-common-apply (theme palette)
+  "Apply `ochre-common-faces' to THEME using PALETTE.
 PALETTE is an alist of (ROLE . \"#RRGGBB\")."
   (let ((class '((class color) (min-colors 89)))
         (color (lambda (role) (alist-get role palette))))
     (apply #'custom-theme-set-faces theme
            (mapcar (lambda (spec)
                      `(,(car spec)
-                       ((,class ,(loam-common--resolve (cdr spec) palette)))))
-                   loam-common-faces))
+                       ((,class ,(ochre-common--resolve (cdr spec) palette)))))
+                   ochre-common-faces))
     (custom-theme-set-variables
      theme
      `(ansi-color-names-vector
        ,(vconcat (mapcar color '(term-black term-red term-green term-yellow
                                   term-blue term-magenta term-cyan term-white)))))))
 
-(provide 'loam-common)
+(provide 'ochre-common)
 
-;;; loam-common.el ends here
+;;; ochre-common.el ends here

@@ -1,4 +1,4 @@
-"""Palette roles shared by every Loam variant.
+"""Palette roles shared by every Ochre variant.
 
 A variant (tools/variants.py) says how light, how saturated and, for
 neutrals, which hue each step is.  The roles below and the accent hues are

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate every Loam artifact for every variant in tools/variants.py.
+"""Generate every Ochre artifact for every variant in tools/variants.py.
 
-  emacs/<theme>-theme.el                     palette + call into loam-common.el
+  emacs/<theme>-theme.el                     palette + call into ochre-common.el
   vscode/themes/<theme>-<id>-color-theme.json
   vscode/package.json                        "contributes.themes" list
   ghostty/<label>                            Ghostty theme

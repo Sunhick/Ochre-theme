@@ -2,43 +2,43 @@
   "manifest_version": 3,
   "name": "Ochre",
   "version": "3.0.0",
-  "description": "Ochre and basalt: fired-clay accents on a dark olive-gray.",
+  "description": "Ochre and basalt, washed out: fired-clay accents on olive-gray.",
   "theme": {
     "colors": {
       "frame": [
-        20,
-        20,
-        18
+        35,
+        35,
+        33
       ],
       "frame_inactive": [
-        20,
-        20,
-        18
+        35,
+        35,
+        33
       ],
       "frame_incognito": [
-        20,
-        20,
-        18
+        35,
+        35,
+        33
       ],
       "frame_incognito_inactive": [
-        20,
-        20,
-        18
+        35,
+        35,
+        33
       ],
       "background_tab": [
-        20,
-        20,
-        18
+        35,
+        35,
+        33
       ],
       "background_tab_inactive": [
-        20,
-        20,
-        18
+        35,
+        35,
+        33
       ],
       "toolbar": [
-        30,
-        30,
-        27
+        46,
+        46,
+        43
       ],
       "tab_text": [
         226,
@@ -76,9 +76,9 @@
         160
       ],
       "omnibox_background": [
-        38,
-        38,
-        34
+        55,
+        54,
+        50
       ],
       "omnibox_text": [
         226,
@@ -86,9 +86,9 @@
         217
       ],
       "ntp_background": [
-        30,
-        30,
-        27
+        46,
+        46,
+        43
       ],
       "ntp_text": [
         226,
@@ -101,9 +101,9 @@
         184
       ],
       "ntp_header": [
-        38,
-        38,
-        34
+        55,
+        54,
+        50
       ]
     }
   },

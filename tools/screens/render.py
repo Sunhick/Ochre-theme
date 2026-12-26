@@ -104,7 +104,7 @@ def capture(html_text, out_png):
 def emacs_scene(variant):
     sample = os.path.join(HERE, "samples", "notes.el")
     out = tempfile.mktemp(suffix=".json")
-    subprocess.run([EMACS, "-Q", "--fg-daemon=loam-screens",
+    subprocess.run([EMACS, "-Q", "--fg-daemon=ochre-screens",
                     "-l", os.path.join(HERE, "emacs-export.el"),
                     os.path.join(ROOT, "emacs"), variant["theme"], sample, out],
                    check=True, capture_output=True, timeout=60)
@@ -364,7 +364,7 @@ def run(cmd, cwd, env):
 
 def ansi_session(pal, short=False):
     """Run real git/ls commands in a throwaway repo; return HTML lines."""
-    repo = tempfile.mkdtemp(prefix="loam-shop-")
+    repo = tempfile.mkdtemp(prefix="ochre-shop-")
     env = dict(os.environ, GIT_AUTHOR_NAME="Ada", GIT_AUTHOR_EMAIL="ada@example.com",
                GIT_COMMITTER_NAME="Ada", GIT_COMMITTER_EMAIL="ada@example.com",
                GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_SYSTEM="/dev/null",

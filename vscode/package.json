@@ -1,7 +1,7 @@
 {
-  "name": "loam-theme",
-  "displayName": "Loam",
-  "description": "A soft twilight theme for night: warm charcoal surfaces, cream text and matte earthy accents.",
+  "name": "ochre-theme",
+  "displayName": "Ochre",
+  "description": "A soft twilight theme: matte fired-clay accents on a washed-out olive-gray.",
   "version": "3.0.0",
   "publisher": "sunhick",
   "license": "MIT",
@@ -22,9 +22,10 @@
   "keywords": [
     "theme",
     "dark",
-    "green",
-    "twilight",
-    "loam"
+    "ochre",
+    "earthy",
+    "matte",
+    "warm"
   ],
   "galleryBanner": {
     "color": "#2C2723",
@@ -32,16 +33,6 @@
   },
   "contributes": {
     "themes": [
-      {
-        "label": "Loam",
-        "uiTheme": "vs-dark",
-        "path": "./themes/loam-color-theme.json"
-      },
-      {
-        "label": "Earthenware",
-        "uiTheme": "vs-dark",
-        "path": "./themes/earthenware-color-theme.json"
-      },
       {
         "label": "Ochre",
         "uiTheme": "vs-dark",

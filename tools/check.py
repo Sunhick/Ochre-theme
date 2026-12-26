@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consistency checks across every Loam port.
+"""Consistency checks across every Ochre port.
 
   1. Each syntax role gets the same palette role in Emacs and VS Code.
   2. Emacs, VS Code, Ghostty and iTerm2 use the same 16 terminal colors.
@@ -106,9 +106,9 @@ ROLES = [
 
 
 def emacs_faces():
-    """{face: [palette roles in its plist]} from loam-common.el."""
-    text = open(os.path.join(ROOT, "emacs", "loam-common.el")).read()
-    body = text[text.index("(defconst loam-common-faces"):text.index('"Face specs')]
+    """{face: [palette roles in its plist]} from ochre-common.el."""
+    text = open(os.path.join(ROOT, "emacs", "ochre-common.el")).read()
+    body = text[text.index("(defconst ochre-common-faces"):text.index('"Face specs')]
     faces = {}
     for m in re.finditer(r"^    \(([\w-]+) (.*?)\)$", body, re.M):
         faces[m.group(1)] = m.group(2)

@@ -15,28 +15,28 @@
 (require 'hl-line)
 (require 'paren)
 
-(defun loam-screens--attr (face attr)
+(defun ochre-screens--attr (face attr)
   "Realized ATTR of FACE on the selected frame, or nil."
   (let ((v (face-attribute face attr nil t)))
     (unless (memq v '(unspecified nil)) v)))
 
-(defun loam-screens--color (face attr)
-  (let ((v (loam-screens--attr face attr)))
+(defun ochre-screens--color (face attr)
+  (let ((v (ochre-screens--attr face attr)))
     (and (stringp v) (upcase (apply #'format "#%02X%02X%02X"
                                    (mapcar (lambda (c) (/ c 257))
                                            (color-values v)))))))
 
-(defun loam-screens--faces-at (pos)
+(defun ochre-screens--faces-at (pos)
   (let ((f (get-char-property pos 'face)))
     (if (listp f) f (list f))))
 
-(defun loam-screens--style (pos attr value)
+(defun ochre-screens--style (pos attr value)
   "Non-nil if any face at POS has ATTR set to one of VALUE."
   (seq-some (lambda (f)
-              (and (facep f) (memq (loam-screens--attr f attr) value)))
-            (loam-screens--faces-at pos)))
+              (and (facep f) (memq (ochre-screens--attr f attr) value)))
+            (ochre-screens--faces-at pos)))
 
-(defun loam-screens--runs ()
+(defun ochre-screens--runs ()
   "Lines of the current buffer as lists of [text fg bold italic]."
   (let (lines)
     (goto-char (point-min))
@@ -52,8 +52,8 @@
                                                (mapcar (lambda (x) (/ x 257))
                                                        (color-values c)))))))))
             (push (vector (buffer-substring-no-properties start next) fg
-                          (and (loam-screens--style start :weight '(bold semi-bold)) t)
-                          (and (loam-screens--style start :slant '(italic oblique)) t))
+                          (and (ochre-screens--style start :weight '(bold semi-bold)) t)
+                          (and (ochre-screens--style start :slant '(italic oblique)) t))
                   runs)
             (goto-char next)))
         (push (vconcat (nreverse runs)) lines)
@@ -75,9 +75,9 @@
         (let ((buffer-file-name sample))
           (set-auto-mode))
         (font-lock-ensure)
-        (let* ((c #'loam-screens--color)
+        (let* ((c #'ochre-screens--color)
                (data
-                `((lines . ,(loam-screens--runs))
+                `((lines . ,(ochre-screens--runs))
                   (mode . ,(format-mode-line mode-name))
                   (file . ,(file-name-nondirectory sample))
                   (colors
@@ -92,7 +92,7 @@
                       (line-number-current-bg . ,(funcall c 'line-number-current-line :background))
                       (mode-line-bg . ,(funcall c 'mode-line :background))
                       (mode-line-fg . ,(funcall c 'mode-line :foreground))
-                      (mode-line-border . ,(let ((b (loam-screens--attr 'mode-line :box)))
+                      (mode-line-border . ,(let ((b (ochre-screens--attr 'mode-line :box)))
                                              (and (consp b) (plist-get b :color)
                                                   (upcase (apply #'format "#%02X%02X%02X"
                                                                  (mapcar (lambda (x) (/ x 257))

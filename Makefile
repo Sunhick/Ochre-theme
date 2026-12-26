@@ -45,24 +45,27 @@ vsix: check
 
 chrome: check
 	@mkdir -p $(DIST)
-	rm -f $(DIST)/$(NAME)-chrome-$(VERSION).zip $(DIST)/$(NAME)-light-chrome-$(VERSION).zip
+	rm -f $(DIST)/$(NAME)-chrome-$(VERSION).zip $(DIST)/$(NAME)-dim-chrome-$(VERSION).zip $(DIST)/$(NAME)-light-chrome-$(VERSION).zip
 	cd chrome/Ochre && zip -qr ../../$(DIST)/$(NAME)-chrome-$(VERSION).zip .
+	cd "chrome/Ochre Dim" && zip -qr ../../$(DIST)/$(NAME)-dim-chrome-$(VERSION).zip .
 	cd "chrome/Ochre Light" && zip -qr ../../$(DIST)/$(NAME)-light-chrome-$(VERSION).zip .
-	@echo "wrote $(DIST)/$(NAME)-chrome-$(VERSION).zip and $(DIST)/$(NAME)-light-chrome-$(VERSION).zip"
+	@echo "wrote $(DIST)/$(NAME)[-dim|-light]-chrome-$(VERSION).zip"
 
 emacs: check
 	@mkdir -p $(DIST)
 	$(EMACS) --batch -L emacs \
 	  --eval "(setq byte-compile-error-on-warn t)" \
-	  -f batch-byte-compile emacs/ochre-common.el emacs/ochre-theme.el emacs/ochre-light-theme.el
+	  -f batch-byte-compile emacs/ochre-common.el emacs/ochre-theme.el emacs/ochre-dim-theme.el emacs/ochre-light-theme.el
 	rm -f emacs/*.elc
-	tar -czf $(DIST)/$(NAME)-emacs-$(VERSION).tar.gz -C emacs ochre-common.el ochre-theme.el ochre-light-theme.el
+	tar -czf $(DIST)/$(NAME)-emacs-$(VERSION).tar.gz -C emacs ochre-common.el ochre-theme.el ochre-dim-theme.el ochre-light-theme.el
 	@echo "wrote $(DIST)/$(NAME)-emacs-$(VERSION).tar.gz"
 
 terminals: check
 	@mkdir -p $(DIST)
 	cp ghostty/Ochre $(DIST)/Ochre.ghostty
 	cp iterm/Ochre.itermcolors $(DIST)/Ochre.itermcolors
+	cp "ghostty/Ochre Dim" "$(DIST)/Ochre Dim.ghostty"
+	cp "iterm/Ochre Dim.itermcolors" "$(DIST)/Ochre Dim.itermcolors"
 	cp "ghostty/Ochre Light" "$(DIST)/Ochre Light.ghostty"
 	cp "iterm/Ochre Light.itermcolors" "$(DIST)/Ochre Light.itermcolors"
 	@echo "wrote the Ghostty themes and iTerm2 presets to $(DIST)/"

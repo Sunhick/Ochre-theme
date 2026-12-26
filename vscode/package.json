@@ -40,6 +40,11 @@
         "path": "./themes/ochre-color-theme.json"
       },
       {
+        "label": "Ochre Dim",
+        "uiTheme": "vs-dark",
+        "path": "./themes/ochre-dim-color-theme.json"
+      },
+      {
         "label": "Ochre Light",
         "uiTheme": "vs",
         "path": "./themes/ochre-light-color-theme.json"

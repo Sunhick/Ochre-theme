@@ -1,23 +1,23 @@
 # Ochre for VS Code
 
-Two themes built from old pigments, led by ochre gold: **Ochre**, on dark
-green slate for the night, and **Ochre Light**, on a buff page for the
-day.
+Three themes built from old pigments, led by ochre gold: **Ochre**, on dark
+green slate for the night; **Ochre Dim**, the same with softer text for very
+dark rooms; and **Ochre Light**, on a buff page for the day.
 
-| Role                                                 | Color     | Ochre     | Ochre Light |
-| ---------------------------------------------------- | --------- | --------- | ----------- |
-| Keywords, tags, headings, cursor, active tab, badges | Ochre     | `#EAB358` | `#6F4900`   |
-| Functions, methods, decorators                       | Verdigris | `#74BEAD` | `#0B524C`   |
-| Strings, added lines                                 | Lichen    | `#AAC688` | `#455C38`   |
-| Types, classes, namespaces, links                    | Woad      | `#90A3B3` | `#38597C`   |
-| Numbers, constants                                   | Madder    | `#D58CA6` | `#7A3054`   |
-| Escapes, regex, macros, search matches               | Sienna    | `#D79B71` | `#693118`   |
-| Errors, deleted lines                                | Cinnabar  | `#F3847A` | `#A02E33`   |
-| Comments (italic)                                    | Gray      | `#ADA490` | `#5D4E43`   |
+| Role                                                 | Color     | Ochre     | Ochre Dim | Ochre Light |
+| ---------------------------------------------------- | --------- | --------- | --------- | ----------- |
+| Keywords, tags, headings, cursor, active tab, badges | Ochre     | `#EAB358` | `#D8A246` | `#6F4900`   |
+| Functions, methods, decorators                       | Verdigris | `#74BEAD` | `#63AE9D` | `#0B524C`   |
+| Strings, added lines                                 | Lichen    | `#AAC688` | `#99B578` | `#455C38`   |
+| Types, classes, namespaces, links                    | Woad      | `#90A3B3` | `#8295A5` | `#38597C`   |
+| Numbers, constants                                   | Madder    | `#D58CA6` | `#C57E98` | `#7A3054`   |
+| Escapes, regex, macros, search matches               | Sienna    | `#D79B71` | `#C68C62` | `#693118`   |
+| Errors, deleted lines                                | Cinnabar  | `#F3847A` | `#E2746B` | `#A02E33`   |
+| Comments (italic)                                    | Gray      | `#B2A488` | `#A29579` | `#5D4E43`   |
 
 ## Follow the system appearance
 
-To switch between the two with your system's light and dark mode, add this
+To switch between dark and light with your system's light and dark mode, add this
 to `settings.json`:
 
 ```json
@@ -44,9 +44,9 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `region` | `#2C342E` | 0.315 / 0.015 / 153° | 1.3:1 | Selection, matching paren |
 | `border` | `#353E38` | 0.353 / 0.016 / 156° | 1.5:1 | Borders, dividers, whitespace marks |
 | `guide` | `#454F48` | 0.416 / 0.017 / 155° | 1.9:1 | Active indent guide, scrollbar thumb |
-| `faint` | `#958C79` | 0.643 / 0.029 / 86° | 4.8:1 | Line numbers, inlay hints |
-| `comment` | `#A29985` | 0.685 / 0.030 / 87° | 5.7:1 | Inactive tabs, hints, secondary labels |
-| `fg-dim` | `#B3A992` | 0.737 / 0.034 / 87° | 6.9:1 | Docs, operators, punctuation |
+| `faint` | `#988C74` | 0.644 / 0.037 / 85° | 4.9:1 | Line numbers, inlay hints |
+| `comment` | `#A6997F` | 0.687 / 0.040 / 85° | 5.7:1 | Inactive tabs, hints, secondary labels |
+| `fg-dim` | `#B7A98C` | 0.739 / 0.043 / 85° | 7.0:1 | Docs, operators, punctuation |
 | `fg` | `#D4C3A2` | 0.823 / 0.048 / 84° | 9.3:1 | Body text |
 | `fg-bright` | `#E4D3B2` | 0.872 / 0.048 / 84° | 11.0:1 | Emphasis, selected items |
 
@@ -60,7 +60,40 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `sienna` | 0.738 / 0.092 / 56° | `#493628` | `#5D402C` | `#B68562` | `#D79B71` | `#EDB894` | 6.8:1 | Escapes, regex, macros, search matches, bold |
 | `cinnabar` | 0.733 / 0.137 / 26° | `#4F2A26` | `#65312D` | `#CD7269` | `#F3847A` | `#FEAAA1` | 6.4:1 | Errors, deletions |
 
-Accent steps: `tint` at L 0.350 and `muted` at L 0.400 for every hue; `soft` -0.082 and `strong` +0.085 from each accent's base lightness.
+Accent steps: `tint` at L 0.350 and `muted` at L 0.400 (shifted for cinnabar -0.018, lichen +0.018, woad -0.012, madder -0.006); `soft` -0.082 and `strong` +0.085 from each accent's base lightness.
+
+#### Ochre Dim (dark)
+
+![Ochre Dim palette](https://raw.githubusercontent.com/Sunhick/Ochre-theme/master/assets/palette-ochre-dim.png)
+
+Contrast is the WCAG 2 ratio against `bg`.
+
+| Role | Hex | OKLCH L / C / H | Contrast | Used for |
+|------|-----|-----------------|----------|----------|
+| `bg-deep` | `#101913` | 0.202 / 0.018 / 155° | 1.1:1 | Sidebars, tab strip, status bar, code blocks |
+| `bg` | `#1A231D` | 0.245 / 0.017 / 156° | 1.0:1 | Editor background |
+| `bg-hl` | `#222A24` | 0.275 / 0.016 / 153° | 1.1:1 | Current line, inputs, header line |
+| `bg-raised` | `#222A24` | 0.275 / 0.016 / 153° | 1.1:1 | Popups, mode line, tooltips |
+| `region` | `#2C342E` | 0.315 / 0.015 / 153° | 1.3:1 | Selection, matching paren |
+| `border` | `#353E38` | 0.353 / 0.016 / 156° | 1.5:1 | Borders, dividers, whitespace marks |
+| `guide` | `#454F48` | 0.416 / 0.017 / 155° | 1.9:1 | Active indent guide, scrollbar thumb |
+| `faint` | `#938870` | 0.630 / 0.037 / 86° | 4.6:1 | Line numbers, inlay hints |
+| `comment` | `#9C9076` | 0.657 / 0.040 / 86° | 5.1:1 | Inactive tabs, hints, secondary labels |
+| `fg-dim` | `#A79A7D` | 0.690 / 0.043 / 87° | 5.8:1 | Docs, operators, punctuation |
+| `fg` | `#C2B291` | 0.769 / 0.049 / 85° | 7.7:1 | Body text |
+| `fg-bright` | `#D1C1A0` | 0.816 / 0.048 / 85° | 9.1:1 | Emphasis, selected items |
+
+| Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
+|--------|-----------------|---|---|---|---|---|----------|----------|
+| `ochre` | 0.746 / 0.125 / 78° | `#423114` | `#553C0F` | `#C6994F` | `#D8A246` | `#EEBF75` | 7.0:1 | Keywords, tags, headings, warnings, cursor, UI accent |
+| `verdigris` | 0.697 / 0.080 / 178° | `#213A34` | `#254941` | `#63A092` | `#63AE9D` | `#88C7B8` | 6.2:1 | Functions, methods, builtins, decorators |
+| `lichen` | 0.737 / 0.089 / 128° | `#333C28` | `#3E4B2E` | `#91A875` | `#99B578` | `#B6CF9A` | 7.1:1 | Strings, additions |
+| `woad` | 0.660 / 0.032 / 244° | `#2C3237` | `#363F47` | `#7A8A97` | `#8295A5` | `#9EAFBD` | 5.2:1 | Types, classes, namespaces, links, info |
+| `madder` | 0.674 / 0.094 / 356° | `#422B33` | `#553440` | `#B3778D` | `#C57E98` | `#DB9CB2` | 5.2:1 | Numbers, constants, enum members |
+| `sienna` | 0.688 / 0.091 / 56° | `#432F21` | `#553A26` | `#B48461` | `#C68C62` | `#DCA985` | 5.6:1 | Escapes, regex, macros, search matches, bold |
+| `cinnabar` | 0.683 / 0.138 / 26° | `#482421` | `#5E2B27` | `#CC7068` | `#E2746B` | `#F6958C` | 5.3:1 | Errors, deletions |
+
+Accent steps: `tint` at L 0.325 and `muted` at L 0.375 (shifted for cinnabar -0.018, lichen +0.018, woad -0.012, madder -0.006); `soft` -0.036 and `strong` +0.085 from each accent's base lightness.
 
 #### Ochre Light (light)
 
@@ -93,7 +126,7 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `sienna` | 0.383 / 0.088 / 43° | `#F2DAD0` | `#EDC3B2` | `#753F28` | `#693118` | `#4D1A02` | 8.0:1 | Escapes, regex, macros, search matches, bold |
 | `cinnabar` | 0.477 / 0.150 / 23° | `#FBCDCA` | `#FDB1AD` | `#AC4042` | `#A02E33` | `#7F121D` | 5.6:1 | Errors, deletions |
 
-Accent steps: `tint` at L 0.905 and `muted` at L 0.850 for every hue; `soft` +0.045 and `strong` -0.090 from each accent's base lightness.
+Accent steps: `tint` at L 0.905 and `muted` at L 0.850 (shifted for cinnabar -0.018, lichen +0.018); `soft` +0.045 and `strong` -0.090 from each accent's base lightness.
 <!-- END GENERATED PALETTE -->
 
 ## Install from source

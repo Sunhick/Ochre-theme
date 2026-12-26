@@ -7,6 +7,7 @@
   woad for types, madder for numbers, sienna for escapes and cinnabar for
   errors.
 - New **Ochre Light** theme for daytime: the same pigments on a buff page.
+- New **Ochre Dim** theme for very dark rooms: Ochre with softer text.
 - Ochre: a green slate background (`#1A231D`) instead of olive-gray.
 - Ochre: brighter comments, line numbers and inactive labels.
 - Less blue light: warmer text and page colors and grayer blues.
@@ -14,7 +15,7 @@
   and diffs; line numbers reach 4.5:1; focus outlines and input borders 3:1.
 - Debug, testing, symbol and chart icons, menus, notifications and the merge
   editor use the palette instead of VS Code's default blues and yellows.
-- Ochre: softer, more golden text, to avoid glare and blue light at night.
+- Ochre: softer, more golden text and grays, to avoid glare and blue light at night.
 - Colors for diffs, git commits, doc comments, docstrings, Markdown lists,
   quotes and links, config keys and CSS selectors.
 - Terminal black is visible on the terminal background.

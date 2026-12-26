@@ -69,23 +69,30 @@ CONTROLS = [
     ("editor.findMatchBorder", "bg"), ("editor.wordHighlightStrongBorder", "bg"),
     ("editorBracketMatch.border", "bg"), ("tab.activeBorderTop", "bg"),
 ]
-# Most contrast for body text on dark: more looks like it glows at night.
-GLARE_MAX = {"fg": 9.6, "fg-bright": 11.5}
-
-# Most linear blue (0 to 1; white is 1) for (background, body text, accent).
-BLUE_MAX = {"dark": (0.03, 0.40, 0.46), "light": (0.58, 0.03, 0.22)}
+# Limits a variant may override with its "limits" field.
+#   fg, fg-dim, comment-text   least contrast on the editor background
+#   accent     least contrast for every accent on the editor background
+#   highlight  least contrast for text on selections, matches and diffs
+#   glare      most contrast for text on dark: more looks like it glows
+#   blue       most linear blue (0 to 1; white is 1) for (background, body
+#              text, accent)
+LIMITS = {
+    "dark": {"fg": 9, "fg-dim": 6, "comment-text": 5.5, "accent": 5.5, "highlight": 4.5,
+             "glare": {"fg": 9.6, "fg-bright": 11.5}, "blue": (0.03, 0.40, 0.46)},
+    "light": {"fg": 9, "fg-dim": 6, "comment-text": 5.5, "accent": 5.5, "highlight": 4.5,
+              "glare": {}, "blue": (0.58, 0.03, 0.22)},
+}
+# Surfaces that text always sits on; anything else is a highlight.
+SURFACES = {"bg", "bg-deep", "bg-hl", "bg-raised", "ui-panel"}
 
 # Minimum contrast, as (role, background role, ratio).
 CONTRAST = [
-    ("fg", "bg", 9), ("fg-dim", "bg", 6), ("faint", "bg", 4.5),
-    ("comment-text", "bg", 5.5), ("doc-text", "bg", 4.5), ("property-text", "bg", 6),
-    ("comment-text", "region", 4.5), ("comment-text", "bg-hl", 5),
+    ("faint", "bg", 4.5), ("doc-text", "bg", 4.5), ("property-text", "bg", 6),
     ("ui-text", "ui-panel", 6), ("ui-label", "bg-deep", 4.5),
     ("ui-muted", "ui-panel", 4.5), ("ui-muted", "bg-deep", 4.5),
     ("ui-disabled", "ui-panel", 3),
     ("ui-on-accent", "ochre", 4.5), ("ui-on-accent", "ui-accent", 4.5),
 ]
-ACCENT_CONTRAST = 5.5     # every accent on the editor background
 TERMINAL_CONTRAST = 4.4   # terminal colors, on the terminal background
 TERMINAL_BLACK = 2        # black and white may be dim but not invisible
 
@@ -222,6 +229,8 @@ def main():
     faces = emacs_faces()
     for v in variants.VARIANTS:
         p = palette.build(v)
+        limits = {**LIMITS[v["kind"]], **v.get("limits", {})}
+        on_highlight = limits["highlight"]
         if v.get("vscode_source"):
             theme = json.load(open(os.path.join(ROOT, "vscode", "themes", vscode.file_name(v))))
         else:
@@ -261,18 +270,23 @@ def main():
 
         # 3. Contrast targets.
         targets = [(a, p[a], b, p[b], lo) for a, b, lo in CONTRAST]
+        targets += [(n, p[n], "bg", p["bg"], limits[n]) for n in ("fg", "fg-dim", "comment-text")]
+        targets.append(("comment-text", p["comment-text"], "bg-hl", p["bg-hl"],
+                        limits["comment-text"] - 0.5))
         for name, _, _ in palette.ACCENTS:
-            targets.append((name, p[name], "bg", p["bg"], ACCENT_CONTRAST))
+            targets.append((name, p[name], "bg", p["bg"], limits["accent"]))
             targets.append((f"{name}-strong", p[f"{name}-strong"],
                             f"{name}-muted", p[f"{name}-muted"], 4.5))
             targets.append((name, p[name], "bg-hl", p["bg-hl"], 4.5))
-            targets.append((name, p[name], f"{name}-tint", p[f"{name}-tint"], 4.5))
+            targets.append((name, p[name], f"{name}-tint", p[f"{name}-tint"], on_highlight))
         text = [n for n, _, _ in palette.ACCENTS] + ["fg", "fg-dim", *palette.SYNTAX_TEXT]
         for key in HIGHLIGHTS:
             shade = over(theme["colors"][key], p["bg"])
-            targets += [(n, p[n], key, shade, 4.5) for n in text]
-        targets += [(f"Emacs {face} ({a})", p[a], b, p[b], 4.5) for face, a, b in emacs_pairs()]
-        targets += [(n, p[n], "region", p["region"], 4.5) for n in text]
+            targets += [(n, p[n], key, shade, 4.5 if key == "editor.lineHighlightBackground"
+                         else on_highlight) for n in text]
+        targets += [(f"Emacs {face} ({a})", p[a], b, p[b], 4.5 if b in SURFACES else on_highlight)
+                    for face, a, b in emacs_pairs()]
+        targets += [(n, p[n], "region", p["region"], on_highlight) for n in text]
         for key, bg in CONTROLS:
             targets.append((key, over(theme["colors"][key], p[bg]), bg, p[bg], 3))
         for k in keys:
@@ -315,11 +329,10 @@ def main():
                 failures.append(f"{v['id']}: diff line backgrounds are {d:.3f} for {kind}")
 
         # 6. Low glare and low blue.
-        if v["kind"] == "dark":
-            for n, hi in GLARE_MAX.items():
-                if palette.ratio(p, n) > hi:
-                    failures.append(f"{v['id']}: {n} is {palette.ratio(p, n):.2f}:1 > {hi}, too glaring")
-        bg_max, fg_max, accent_max = BLUE_MAX[v["kind"]]
+        for n, hi in limits["glare"].items():
+            if palette.ratio(p, n) > hi:
+                failures.append(f"{v['id']}: {n} is {palette.ratio(p, n):.2f}:1 > {hi}, too glaring")
+        bg_max, fg_max, accent_max = limits["blue"]
         for n, hi in [("bg", bg_max), ("fg", fg_max),
                       *((n, accent_max) for n in names)]:
             if blue(p[n]) > hi:
@@ -333,6 +346,8 @@ def main():
             if hexes.get(key) != p[role]:
                 failures.append(f"{v['id']}: Chrome {key} is not {role}")
         for text, bg, lo in chrome.CONTRAST:
+            if chrome.COLORS[text] in ("fg", "fg-dim"):    # body text follows the variant
+                lo = min(lo, limits[chrome.COLORS[text]])
             r = colorspace.contrast(hexes[text], hexes[bg])
             if r < lo:
                 failures.append(f"{v['id']}: Chrome {text} on {bg} is {r:.2f}:1 < {lo}")

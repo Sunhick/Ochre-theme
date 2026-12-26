@@ -49,8 +49,9 @@ def section(variant, p, image):
         lines.append(f"| `{name}` | {L:.3f} / {C:.3f} / {hue}° | {cells} | "
                      f"{ratio(p, name):.1f}:1 | {use} |")
     st = v["accent_steps"]
+    shifted = ", ".join(f"{n} {o:+.3f}" for n, o in v.get("tint_offsets", {}).items())
     lines += ["", f"Accent steps: `tint` at L {st['tint'][0]:.3f} and `muted` at L "
-              f"{st['muted'][0]:.3f} for every hue; `soft` {st['soft'][0]:+.3f} and "
+              f"{st['muted'][0]:.3f} (shifted for {shifted}); `soft` {st['soft'][0]:+.3f} and "
               f"`strong` {st['strong'][0]:+.3f} from each accent's base lightness.", ""]
     return "\n".join(lines)
 

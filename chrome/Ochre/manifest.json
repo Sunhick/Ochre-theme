@@ -46,24 +46,24 @@
         162
       ],
       "tab_background_text": [
-        162,
+        166,
         153,
-        133
-      ],
-      "tab_background_text_inactive": [
-        156,
-        147,
         127
       ],
+      "tab_background_text_inactive": [
+        159,
+        147,
+        122
+      ],
       "tab_background_text_incognito": [
-        162,
+        166,
         153,
-        133
+        127
       ],
       "bookmark_text": [
-        179,
+        183,
         169,
-        146
+        140
       ],
       "toolbar_text": [
         212,
@@ -71,9 +71,9 @@
         162
       ],
       "toolbar_button_icon": [
-        179,
+        183,
         169,
-        146
+        140
       ],
       "omnibox_background": [
         34,

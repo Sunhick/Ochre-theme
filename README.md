@@ -8,11 +8,12 @@ by [Rob Oo](https://www.flickr.com/photos/105105658@N03/48157812427/),
 [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped and
 resized. The photo is not covered by this project's MIT license.</sub>
 
-Two themes for Emacs, VS Code, Ghostty, iTerm2 and Chrome, built from the
+Three themes for Emacs, VS Code, Ghostty, iTerm2 and Chrome, built from the
 pigments of cave walls and old dye pots: ochre, verdigris, lichen, woad,
 madder, sienna and cinnabar.
 
 - **Ochre**, pigments on dark green slate, for long sessions at night.
+- **Ochre Dim**, the same slate with softer text, for very dark rooms.
 - **Ochre Light**, the same pigments on a buff page, for daylight.
 
 #### Ochre
@@ -28,6 +29,20 @@ madder, sienna and cinnabar.
 **Ghostty**
 
 ![Ochre in Ghostty](assets/screenshot-ochre-ghostty.png)
+
+#### Ochre Dim
+
+**Emacs**
+
+![Ochre Dim in Emacs](assets/screenshot-ochre-dim-emacs.png)
+
+**VS Code**
+
+![Ochre Dim in VS Code](assets/screenshot-ochre-dim-vscode.png)
+
+**Ghostty**
+
+![Ochre Dim in Ghostty](assets/screenshot-ochre-dim-ghostty.png)
 
 #### Ochre Light
 
@@ -50,7 +65,7 @@ through the Ghostty theme.
 
 ### Design language
 
-Both themes share one set of rules and differ only in their colors.
+All three themes share one set of rules and differ only in their colors.
 
 **Ochre leads.** Ochre gold is the signature color. It marks the structure
 of the code (keywords, tags and headings) and the interface (cursor, active
@@ -67,6 +82,11 @@ white. Ochre's editor is a deep green slate (`#1A231D`) rather than near-black, 
 the screen never feels like a hole in a dark room. Ochre Light's is an
 unbleached buff page (`#F4E1C5`) rather than white, so it doesn't glare. Body
 text is 9.3:1 in Ochre and about 11:1 in Ochre Light.
+
+**A dimmer switch.** Ochre Dim is Ochre with its text and accents turned down
+by about the same factor on the same slate, so nothing changes meaning. Body
+text is 7.7:1. The cost is contrast on highlights, described below, so use
+Ochre if you want the most readable of the two.
 
 **Quiet surfaces.** Ochre's surfaces are a dark slate with a muted green tint. Ochre
 Light's carry the tint of the page, and so do its text and grays. Window
@@ -86,8 +106,8 @@ the text color.
 | Madder    | `#D58CA6` | 6.2:1    | `#7A3054`   | 6.9:1    | Numbers, constants                                   |
 | Sienna    | `#D79B71` | 6.8:1    | `#693118`   | 8.0:1    | Escapes, regex, macros, search matches               |
 | Cinnabar  | `#F3847A` | 6.4:1    | `#A02E33`   | 5.6:1    | Errors, deleted lines                                |
-| Gray      | `#ADA490` | 6.5:1    | `#5D4E43`   | 6.2:1    | Comments (italic)                                    |
-| Dim gray  | `#958C79` | 4.8:1    | `#706156`   | 4.6:1    | Line numbers                                         |
+| Gray      | `#B2A488` | 6.6:1    | `#5D4E43`   | 6.2:1    | Comments (italic)                                    |
+| Dim gray  | `#988C74` | 4.9:1    | `#706156`   | 4.6:1    | Line numbers                                         |
 
 Variables, parameters and properties stay in plain or slightly dimmed
 text, and operators use the dimmed text color, so the accents only mark
@@ -104,7 +124,8 @@ Emacs and VS Code.
 **Restrained type styles.** Italic is for comments, docs, quotes and
 Markdown italics. In code, bold is kept for warnings and errors.
 
-**Low glare, low blue.** Text on dark is capped at 9.6:1, because brighter
+**Low glare, low blue.** Text on dark is capped at 9.6:1 (8:1 in
+Ochre Dim), because brighter
 text can look like it glows at night. Text and grays are a warm, golden cream rather than white, the light
 page is buff rather than white, and the blues lean toward gray. The page
 gives off a bit over half the blue of a white one. This helps in the
@@ -123,6 +144,10 @@ contrast:
 - pairs that carry a signal (keywords and errors, functions and types,
   strings and numbers, added and removed lines) stay distinct under
   simulated protanopia, deuteranopia and tritanopia.
+
+Ochre Dim has lower limits: body text 7:1 and accents 5:1 on the editor
+background. Its text still reaches 4.5:1 there and on the current line, but
+only 4:1 on selections, search matches and diffs, just under the WCAG AA level.
 
 Disabled items, decorative borders and indent guides are exempt, as in WCAG.
 
@@ -144,9 +169,9 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `region` | `#2C342E` | 0.315 / 0.015 / 153° | 1.3:1 | Selection, matching paren |
 | `border` | `#353E38` | 0.353 / 0.016 / 156° | 1.5:1 | Borders, dividers, whitespace marks |
 | `guide` | `#454F48` | 0.416 / 0.017 / 155° | 1.9:1 | Active indent guide, scrollbar thumb |
-| `faint` | `#958C79` | 0.643 / 0.029 / 86° | 4.8:1 | Line numbers, inlay hints |
-| `comment` | `#A29985` | 0.685 / 0.030 / 87° | 5.7:1 | Inactive tabs, hints, secondary labels |
-| `fg-dim` | `#B3A992` | 0.737 / 0.034 / 87° | 6.9:1 | Docs, operators, punctuation |
+| `faint` | `#988C74` | 0.644 / 0.037 / 85° | 4.9:1 | Line numbers, inlay hints |
+| `comment` | `#A6997F` | 0.687 / 0.040 / 85° | 5.7:1 | Inactive tabs, hints, secondary labels |
+| `fg-dim` | `#B7A98C` | 0.739 / 0.043 / 85° | 7.0:1 | Docs, operators, punctuation |
 | `fg` | `#D4C3A2` | 0.823 / 0.048 / 84° | 9.3:1 | Body text |
 | `fg-bright` | `#E4D3B2` | 0.872 / 0.048 / 84° | 11.0:1 | Emphasis, selected items |
 
@@ -160,7 +185,40 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `sienna` | 0.738 / 0.092 / 56° | `#493628` | `#5D402C` | `#B68562` | `#D79B71` | `#EDB894` | 6.8:1 | Escapes, regex, macros, search matches, bold |
 | `cinnabar` | 0.733 / 0.137 / 26° | `#4F2A26` | `#65312D` | `#CD7269` | `#F3847A` | `#FEAAA1` | 6.4:1 | Errors, deletions |
 
-Accent steps: `tint` at L 0.350 and `muted` at L 0.400 for every hue; `soft` -0.082 and `strong` +0.085 from each accent's base lightness.
+Accent steps: `tint` at L 0.350 and `muted` at L 0.400 (shifted for cinnabar -0.018, lichen +0.018, woad -0.012, madder -0.006); `soft` -0.082 and `strong` +0.085 from each accent's base lightness.
+
+#### Ochre Dim (dark)
+
+![Ochre Dim palette](assets/palette-ochre-dim.png)
+
+Contrast is the WCAG 2 ratio against `bg`.
+
+| Role | Hex | OKLCH L / C / H | Contrast | Used for |
+|------|-----|-----------------|----------|----------|
+| `bg-deep` | `#101913` | 0.202 / 0.018 / 155° | 1.1:1 | Sidebars, tab strip, status bar, code blocks |
+| `bg` | `#1A231D` | 0.245 / 0.017 / 156° | 1.0:1 | Editor background |
+| `bg-hl` | `#222A24` | 0.275 / 0.016 / 153° | 1.1:1 | Current line, inputs, header line |
+| `bg-raised` | `#222A24` | 0.275 / 0.016 / 153° | 1.1:1 | Popups, mode line, tooltips |
+| `region` | `#2C342E` | 0.315 / 0.015 / 153° | 1.3:1 | Selection, matching paren |
+| `border` | `#353E38` | 0.353 / 0.016 / 156° | 1.5:1 | Borders, dividers, whitespace marks |
+| `guide` | `#454F48` | 0.416 / 0.017 / 155° | 1.9:1 | Active indent guide, scrollbar thumb |
+| `faint` | `#938870` | 0.630 / 0.037 / 86° | 4.6:1 | Line numbers, inlay hints |
+| `comment` | `#9C9076` | 0.657 / 0.040 / 86° | 5.1:1 | Inactive tabs, hints, secondary labels |
+| `fg-dim` | `#A79A7D` | 0.690 / 0.043 / 87° | 5.8:1 | Docs, operators, punctuation |
+| `fg` | `#C2B291` | 0.769 / 0.049 / 85° | 7.7:1 | Body text |
+| `fg-bright` | `#D1C1A0` | 0.816 / 0.048 / 85° | 9.1:1 | Emphasis, selected items |
+
+| Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
+|--------|-----------------|---|---|---|---|---|----------|----------|
+| `ochre` | 0.746 / 0.125 / 78° | `#423114` | `#553C0F` | `#C6994F` | `#D8A246` | `#EEBF75` | 7.0:1 | Keywords, tags, headings, warnings, cursor, UI accent |
+| `verdigris` | 0.697 / 0.080 / 178° | `#213A34` | `#254941` | `#63A092` | `#63AE9D` | `#88C7B8` | 6.2:1 | Functions, methods, builtins, decorators |
+| `lichen` | 0.737 / 0.089 / 128° | `#333C28` | `#3E4B2E` | `#91A875` | `#99B578` | `#B6CF9A` | 7.1:1 | Strings, additions |
+| `woad` | 0.660 / 0.032 / 244° | `#2C3237` | `#363F47` | `#7A8A97` | `#8295A5` | `#9EAFBD` | 5.2:1 | Types, classes, namespaces, links, info |
+| `madder` | 0.674 / 0.094 / 356° | `#422B33` | `#553440` | `#B3778D` | `#C57E98` | `#DB9CB2` | 5.2:1 | Numbers, constants, enum members |
+| `sienna` | 0.688 / 0.091 / 56° | `#432F21` | `#553A26` | `#B48461` | `#C68C62` | `#DCA985` | 5.6:1 | Escapes, regex, macros, search matches, bold |
+| `cinnabar` | 0.683 / 0.138 / 26° | `#482421` | `#5E2B27` | `#CC7068` | `#E2746B` | `#F6958C` | 5.3:1 | Errors, deletions |
+
+Accent steps: `tint` at L 0.325 and `muted` at L 0.375 (shifted for cinnabar -0.018, lichen +0.018, woad -0.012, madder -0.006); `soft` -0.036 and `strong` +0.085 from each accent's base lightness.
 
 #### Ochre Light (light)
 
@@ -193,7 +251,7 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `sienna` | 0.383 / 0.088 / 43° | `#F2DAD0` | `#EDC3B2` | `#753F28` | `#693118` | `#4D1A02` | 8.0:1 | Escapes, regex, macros, search matches, bold |
 | `cinnabar` | 0.477 / 0.150 / 23° | `#FBCDCA` | `#FDB1AD` | `#AC4042` | `#A02E33` | `#7F121D` | 5.6:1 | Errors, deletions |
 
-Accent steps: `tint` at L 0.905 and `muted` at L 0.850 for every hue; `soft` +0.045 and `strong` -0.090 from each accent's base lightness.
+Accent steps: `tint` at L 0.905 and `muted` at L 0.850 (shifted for cinnabar -0.018, lichen +0.018); `soft` +0.045 and `strong` -0.090 from each accent's base lightness.
 <!-- END GENERATED PALETTE -->
 
 ### Building
@@ -208,7 +266,7 @@ themes also use the template in `tools/sources/ochre.json`. The Makefile wraps t
 | `make check`          | Build, then run the consistency checks                       |
 | `make dist`           | Build, check and write every bundle to `dist/`               |
 | `make vsix`           | VS Code extension, `dist/ochre-theme-<version>.vsix`         |
-| `make chrome`         | Chrome themes, `dist/ochre-theme[-light]-chrome-<version>.zip` |
+| `make chrome`         | Chrome themes, `dist/ochre-theme[-dim\|-light]-chrome-<version>.zip` |
 | `make emacs`          | Byte-compile, then `dist/ochre-theme-emacs-<version>.tar.gz` |
 | `make terminals`      | Ghostty themes and iTerm2 presets in `dist/`                 |
 | `make screens`        | Re-render the README screenshots                             |
@@ -244,10 +302,10 @@ runs `make dist`, and creates a GitHub Release with the `.vsix`, the Chrome
 | ------------------------------- | -------------------------------------------------------- |
 | `Makefile`                      | Build, check and bundle targets                          |
 | `tools/sources/ochre.json`      | VS Code theme template, written against role names       |
-| `tools/variants.py`             | The colors of both themes                                |
+| `tools/variants.py`             | The colors of all three themes                           |
 | `tools/palette.py`              | Palette roles and terminal colors                        |
 | `tools/colorspace.py`           | OKLCH to sRGB, WCAG contrast, color-blindness simulation |
-| `tools/emacs.py`                | Writes `emacs/ochre-theme.el` and `ochre-light-theme.el` |
+| `tools/emacs.py`                | Writes `emacs/ochre*-theme.el`                           |
 | `tools/vscode.py`               | Fills the VS Code template                               |
 | `tools/terminals.py`            | Ghostty theme and iTerm2 color preset                    |
 | `tools/chrome.py`               | Chrome theme extension                                   |
@@ -269,7 +327,7 @@ change which color something in VS Code uses, edit
 
 ```elisp
 (add-to-list 'custom-theme-load-path "/path/to/Ochre-theme/emacs")
-(load-theme 'ochre t)        ; or 'ochre-light
+(load-theme 'ochre t)        ; or 'ochre-dim, 'ochre-light
 ```
 
 Supports built-in faces, tree-sitter font-lock (Emacs 29+), Emacs Lisp
@@ -287,7 +345,7 @@ and ANSI colors.
 make install-vscode
 ```
 
-Then pick **Ochre** or **Ochre Light** under *Preferences: Color Theme*. To
+Then pick **Ochre**, **Ochre Dim** or **Ochre Light** under *Preferences: Color Theme*. To
 follow the system's light and dark mode, add this to `settings.json`:
 
 ```json
@@ -307,19 +365,20 @@ cp ghostty/* ~/.config/ghostty/themes/
 echo 'theme = light:Ochre Light,dark:Ochre' >> ~/.config/ghostty/config
 ```
 
-This follows the system appearance; use `theme = Ochre` to stay dark.
+This follows the system appearance; use `theme = Ochre` to stay dark,
+or `Ochre Dim` for softer text.
 Reload the config with `cmd+shift+,`.
 
 ### iTerm2
 
 Run `open iterm/*.itermcolors`, or use *Settings → Profiles → Colors →
-Color Presets… → Import…*, then pick **Ochre** or **Ochre Light** from the same menu.
+Color Presets… → Import…*, then pick a theme from the same menu.
 
 ### Chrome
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and choose the `chrome/Ochre` or
-   `chrome/Ochre Light` folder.
+2. Click **Load unpacked** and choose the `chrome/Ochre`,
+   `chrome/Ochre Dim` or `chrome/Ochre Light` folder.
 
 The window frame and tab strip use the darkest surface, the active tab and
 toolbar match the editor background, and the address bar is a raised

@@ -20,6 +20,7 @@ Fields:
   terminal      optional {term-* role: color} for black and white, which
                 have no accent to follow
   terminal_ui   optional exact terminal background/foreground/cursor colors
+  limits        optional overrides for LIMITS in tools/check.py
 """
 
 # Ochre: mineral pigments on green slate, for the evening.
@@ -38,9 +39,9 @@ OCHRE = {
         "#2C342E",  # region: selection
         "#353E38",  # border
         "#454F48",  # guide: active indent guide
-        "#958C79",  # faint: line numbers
-        "#A29985",  # comment
-        "#B3A992",  # fg-dim: operators
+        "#988C74",  # faint: line numbers
+        "#A6997F",  # comment
+        "#B7A98C",  # fg-dim: operators
         "#D4C3A2",  # fg
         "#E4D3B2",  # fg-bright
     ],
@@ -61,13 +62,13 @@ OCHRE = {
     },
     # Diff lines differ in lightness as well as hue, for color blindness.
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018, "woad": -0.012, "madder": -0.006},
-    "syntax_text": {"comment-text": "#ADA490", "property-text": "#C7B899"},
+    "syntax_text": {"comment-text": "#B2A488", "property-text": "#C7B899"},
     "ui": {
         "ui-panel":     "#151E18",   # sidebar, panel, terminal
         "ui-text":      "#C7B899",   # sidebar and widget text
-        "ui-label":     "#A99F88",   # section titles, status bar
-        "ui-muted":     "#9C937F",   # inactive icons, placeholders
-        "ui-disabled":  "#867E6B",   # disabled and git-ignored items
+        "ui-label":     "#AC9F84",   # section titles, status bar
+        "ui-muted":     "#9F937A",   # inactive icons, placeholders
+        "ui-disabled":  "#897E68",   # disabled and git-ignored items
         "ui-control":   "#727B71",   # input borders, scrollbar
         "ui-divider":   "#202923",
         "ui-guide":     "#27302A",
@@ -80,7 +81,7 @@ OCHRE = {
     },
     "terminal": {
         "term-black": "#475049",
-        "term-bright-black": "#9C937F",
+        "term-bright-black": "#9F937A",
         "term-white": "#C7B899",
         "term-bright-white": "#E4D3B2",
     },
@@ -88,6 +89,82 @@ OCHRE = {
         "background": "#151E18",
         "cursor-text": "#101913",
         "selection-foreground": "#D4C3A2",
+    },
+}
+
+# Ochre Dim: Ochre with every text color turned down by the same factor, for
+# very dark rooms.  The slate is the same.
+OCHRE_DIM = {
+    "id": "ochre-dim",
+    "theme": "ochre-dim",
+    "label": "Ochre Dim",
+    "kind": "dark",
+    "description": "Ochre with softer text, for very dark rooms",
+    "vscode_source": "tools/sources/ochre.json",
+    "neutrals": [
+        "#101913",  # bg-deep: activity bar, status bar, title bar
+        "#1A231D",  # bg: editor
+        "#222A24",  # bg-hl: current line
+        "#222A24",  # bg-raised: widgets, popups
+        "#2C342E",  # region: selection
+        "#353E38",  # border
+        "#454F48",  # guide: active indent guide
+        "#938870",  # faint: line numbers
+        "#9C9076",  # comment
+        "#A79A7D",  # fg-dim: operators
+        "#C2B291",  # fg
+        "#D1C1A0",  # fg-bright
+    ],
+    "accents": {
+        "ochre":     "#D8A246",
+        "verdigris": "#63AE9D",
+        "lichen":    "#99B578",
+        "woad":      "#8295A5",
+        "madder":    "#C57E98",
+        "sienna":    "#C68C62",
+        "cinnabar":  "#E2746B",
+    },
+    "accent_steps": {
+        "tint":   (0.325, 0.40),
+        "muted":  (0.375, 0.55),
+        "soft":   (-0.036, 0.85),
+        "strong": (0.085, 0.85),
+    },
+    # Diff lines differ in lightness as well as hue, for color blindness.
+    "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018, "woad": -0.012, "madder": -0.006},
+    "syntax_text": {"comment-text": "#A29579", "property-text": "#B6A889"},
+    "ui": {
+        "ui-panel":     "#151E18",   # sidebar, panel, terminal
+        "ui-text":      "#B6A889",   # sidebar and widget text
+        "ui-label":     "#9C9075",   # section titles, status bar
+        "ui-muted":     "#958A71",   # inactive icons, placeholders
+        "ui-disabled":  "#7D725C",   # disabled and git-ignored items
+        "ui-control":   "#727B71",   # input borders, scrollbar
+        "ui-divider":   "#202923",
+        "ui-guide":     "#27302A",
+        "ui-hover":     "#1E2721",
+        "ui-inactive":  "#212923",   # selection in an unfocused list
+        "ui-button":    "#2A332D",   # secondary button
+        "ui-accent":    "#C5933B",   # primary button
+        "ui-on-accent": "#101913",   # text on an accent
+        "ui-shadow":    "#030804",
+    },
+    "terminal": {
+        "term-black": "#475049",
+        "term-bright-black": "#958A71",
+        "term-white": "#B6A889",
+        "term-bright-white": "#D1C1A0",
+    },
+    # Softer than Ochre's limits; see LIMITS in tools/check.py.
+    "limits": {
+        "fg": 7, "fg-dim": 5.5, "comment-text": 5, "accent": 5,
+        "highlight": 4, "glare": {"fg": 8, "fg-bright": 9.5},
+        "blue": (0.03, 0.34, 0.40),
+    },
+    "terminal_ui": {
+        "background": "#151E18",
+        "cursor-text": "#101913",
+        "selection-foreground": "#C2B291",
     },
 }
 
@@ -159,4 +236,4 @@ OCHRE_LIGHT = {
     },
 }
 
-VARIANTS = [OCHRE, OCHRE_LIGHT]
+VARIANTS = [OCHRE, OCHRE_DIM, OCHRE_LIGHT]

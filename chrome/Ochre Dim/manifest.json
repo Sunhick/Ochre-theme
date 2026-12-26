@@ -1,0 +1,113 @@
+{
+  "manifest_version": 3,
+  "name": "Ochre Dim",
+  "version": "3.1.0",
+  "description": "Ochre with softer text, for very dark rooms.",
+  "theme": {
+    "colors": {
+      "frame": [
+        16,
+        25,
+        19
+      ],
+      "frame_inactive": [
+        16,
+        25,
+        19
+      ],
+      "frame_incognito": [
+        16,
+        25,
+        19
+      ],
+      "frame_incognito_inactive": [
+        16,
+        25,
+        19
+      ],
+      "background_tab": [
+        16,
+        25,
+        19
+      ],
+      "background_tab_inactive": [
+        16,
+        25,
+        19
+      ],
+      "toolbar": [
+        26,
+        35,
+        29
+      ],
+      "tab_text": [
+        194,
+        178,
+        145
+      ],
+      "tab_background_text": [
+        156,
+        144,
+        118
+      ],
+      "tab_background_text_inactive": [
+        149,
+        138,
+        113
+      ],
+      "tab_background_text_incognito": [
+        156,
+        144,
+        118
+      ],
+      "bookmark_text": [
+        167,
+        154,
+        125
+      ],
+      "toolbar_text": [
+        194,
+        178,
+        145
+      ],
+      "toolbar_button_icon": [
+        167,
+        154,
+        125
+      ],
+      "omnibox_background": [
+        34,
+        42,
+        36
+      ],
+      "omnibox_text": [
+        194,
+        178,
+        145
+      ],
+      "ntp_background": [
+        26,
+        35,
+        29
+      ],
+      "ntp_text": [
+        194,
+        178,
+        145
+      ],
+      "ntp_link": [
+        130,
+        149,
+        165
+      ],
+      "ntp_header": [
+        34,
+        42,
+        36
+      ]
+    }
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

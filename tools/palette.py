@@ -1,136 +1,124 @@
-"""Midnight palette, defined in OKLCH.
+"""Palette roles shared by every Loam variant.
 
-OKLCH is a perceptual color space: equal steps in L (lightness) look like
-equal steps to the eye, and colors with the same L look equally bright
-whatever their hue.  The palette uses that in two ways:
+A variant (tools/variants.py) says how light, how saturated and, for
+neutrals, which hue each step is.  The roles below and the accent hues are
+the same for every variant, so editor templates are written once against
+role names.
 
-* Neutrals are a 12-step ramp on one green hue.  Background steps are small
-  and even, so surfaces layer smoothly; text steps are wider, so each text
-  level is clearly distinct.  Chroma fades as lightness rises, so text is
-  near-neutral while backgrounds keep their green tint.
-* Accents share one lightness and chroma and differ only in hue, so no
-  syntax color shouts louder than another.  Each accent has a 5-step scale
-  (tint, muted, dim, base, bright) on the same hue for backgrounds, borders
-  and terminal colors.
+Neutral roles, from the editor's background toward its text:
 
-Run tools/build.py after editing this file.
+  bg-deep    window chrome: sidebars, tab strip, status bar, code blocks
+  bg         editor background
+  bg-hl      current line, inputs, header line
+  bg-raised  popups, mode line, tooltips
+  region     selection
+  border     borders and dividers
+  guide      active indent guide, scrollbar thumb
+  faint      line numbers, inlay hints
+  comment    comments
+  fg-dim     docs, operators, punctuation
+  fg         body text
+  fg-bright  emphasis, selected items
+
+Accent steps, from the background toward the text:
+
+  NAME-tint    subtle background (diff lines, lazy search matches)
+  NAME-muted   stronger background (changed words, badges)
+  NAME-soft    secondary text (gutters, hints, inactive accents)
+  NAME         syntax color
+  NAME-strong  emphasis text (terminal bright colors, text on muted)
 """
 
-import math
+from colorspace import contrast, oklch
 
-NEUTRAL_HUE = 165
-
-# (name, L, C) from darkest to lightest.
-NEUTRALS = [
-    ("n0",  0.160, 0.018),  # bg-deep: sidebars, inactive mode line, code blocks
-    ("n1",  0.190, 0.020),  # bg: editor background
-    ("n2",  0.220, 0.021),  # bg-hl: current line, header line
-    ("n3",  0.255, 0.022),  # bg-raised: mode line, popups
-    ("n4",  0.300, 0.024),  # region: selection
-    ("n5",  0.350, 0.024),  # border
-    ("n6",  0.420, 0.022),  # guide: active indent guide, scrollbar
-    ("n7",  0.520, 0.020),  # faint: line numbers
-    ("n8",  0.630, 0.018),  # comment
-    ("n9",  0.750, 0.015),  # fg-dim: docs, punctuation
-    ("n10", 0.860, 0.012),  # fg: body text
-    ("n11", 0.940, 0.008),  # fg-bright: emphasis, bright white
+NEUTRAL_ROLES = [
+    "bg-deep", "bg", "bg-hl", "bg-raised", "region", "border",
+    "guide", "faint", "comment", "fg-dim", "fg", "fg-bright",
 ]
 
-NEUTRAL_ROLES = {
-    "bg-deep": "n0", "bg": "n1", "bg-hl": "n2", "bg-raised": "n3",
-    "region": "n4", "border": "n5", "guide": "n6", "faint": "n7",
-    "comment": "n8", "fg-dim": "n9", "fg": "n10", "fg-bright": "n11",
-}
+ACCENT_STEPS = ["tint", "muted", "soft", "base", "strong"]
 
-# Accent hues in degrees, ordered around the color wheel.
+# (name, OKLCH hue, role).  Warm earthy hues: keywords in the red family,
+# functions yellow-green, strings green, types yellow, constants mauve,
+# builtins and special characters orange, properties a muted blue.  Each hue
+# keeps its meaning in every editor and every language.
 ACCENTS = [
-    ("rose",    22, "errors, deletions"),
-    ("ember",   45, "constants, numbers"),
-    ("horizon", 75, "functions, cursor, headings"),
-    ("lantern", 92, "warnings, escapes"),
-    ("meadow", 140, "strings, additions"),
-    ("lagoon", 190, "types, regex"),
-    ("sky",    255, "variables, parameters, properties, links"),
-    ("dusk",   295, "keywords, tags, prompts"),
-    ("heather", 340, "builtins, preprocessor, decorators"),
-]
-
-# (step, L, C): one tonal scale applied to every accent hue.
-ACCENT_STEPS = [
-    ("tint",   0.265, 0.040),  # diff line background, search lazy match
-    ("muted",  0.370, 0.075),  # refined diff, strong highlight
-    ("dim",    0.680, 0.125),  # secondary accent, hover
-    ("base",   0.820, 0.135),  # syntax color
-    ("bright", 0.905, 0.075),  # terminal bright colors, active emphasis
+    ("rose",  28, "Errors, deletions"),
+    ("clay",  14, "Keywords, tags, prompts"),
+    ("copper",  56, "Builtins, macros, decorators, escapes, self"),
+    ("amber",  84, "Types, classes, warnings, cursor, headings"),
+    ("moss", 120, "Functions and methods"),
+    ("sage", 160, "Strings, additions"),
+    ("slate", 225, "Parameters, properties, links, info"),
+    ("plum", 322, "Numbers, constants, enum members"),
 ]
 
 
-# --- OKLCH -> sRGB ---------------------------------------------------------
-
-def _oklab_to_linear(L, a, b):
-    l_ = L + 0.3963377774 * a + 0.2158037573 * b
-    m_ = L - 0.1055613458 * a - 0.0638541728 * b
-    s_ = L - 0.0894841775 * a - 1.2914855480 * b
-    l, m, s = l_ ** 3, m_ ** 3, s_ ** 3
-    return (
-        +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-        -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-        -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
-    )
-
-
-def _in_gamut(rgb):
-    return all(-1e-4 <= c <= 1 + 1e-4 for c in rgb)
-
-
-def _encode(c):
-    c = min(max(c, 0.0), 1.0)
-    return 12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
+# Terminal ANSI colors, shared by Emacs, VS Code, Ghostty and iTerm2 so every
+# terminal shows the same 16 colors.  Green is the yellow-green moss and
+# cyan is sage, so terminal greens match the editor's functions and strings.  Bright colors are each accent's strong
+# step.  Black is `faint` rather than a surface color, so text printed in
+# black stays readable.
+TERMINAL = [
+    ("black", "faint", "comment"),
+    ("red", "rose", "rose-strong"),
+    ("green", "moss", "moss-strong"),
+    ("yellow", "amber", "amber-strong"),
+    ("blue", "slate", "slate-strong"),
+    ("magenta", "plum", "plum-strong"),
+    ("cyan", "sage", "sage-strong"),
+    ("white", "fg-dim", "fg-bright"),
+]
 
 
-def oklch(L, C, h):
-    """Return #RRGGBB, lowering chroma until the color fits in sRGB."""
-    rad = math.radians(h)
-    while True:
-        rgb = _oklab_to_linear(L, C * math.cos(rad), C * math.sin(rad))
-        if _in_gamut(rgb) or C <= 0:
-            break
-        C -= 0.002
-    return "#" + "".join(f"{round(_encode(c) * 255):02X}" for c in rgb)
+def terminal_keys():
+    """The 16 ANSI palette keys in index order (0-7 normal, 8-15 bright)."""
+    return ([f"term-{n}" for n, *_ in TERMINAL]
+            + [f"term-bright-{n}" for n, *_ in TERMINAL])
 
 
-def luminance(hex_):
-    rgb = [int(hex_[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
-    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+def accent_key(name, step):
+    return name if step == "base" else f"{name}-{step}"
 
 
-def contrast(a, b):
-    hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
-    return (hi + 0.05) / (lo + 0.05)
+def build(variant):
+    """Resolve a variant into {role: '#RRGGBB'}.
 
-
-# --- Resolved palette ------------------------------------------------------
-
-def build():
-    """Return {name: hex} for every neutral step, role and accent step."""
+    Neutrals are (L, C, hue).  Accent backgrounds (tint, muted) use one
+    lightness for every hue so diff and search backgrounds line up; text
+    steps (soft, strong) are offsets from each accent's own base.
+    """
     p = {}
-    for name, L, C in NEUTRALS:
-        p[name] = oklch(L, C, NEUTRAL_HUE)
-    for role, step in NEUTRAL_ROLES.items():
-        p[role] = p[step]
+    for role, (L, C, h) in zip(NEUTRAL_ROLES, variant["neutrals"]):
+        p[role] = oklch(L, C, h)
+    steps = variant["accent_steps"]
     for name, hue, _ in ACCENTS:
-        for step, L, C in ACCENT_STEPS:
-            hexv = oklch(L, C, hue)
-            p[name if step == "base" else f"{name}-{step}"] = hexv
+        L, C = variant["accents"][name]
+        for step in ACCENT_STEPS:
+            if step == "base":
+                sL, sC = L, C
+            elif step in ("tint", "muted"):
+                sL, sC = steps[step][0], C * steps[step][1]
+            else:
+                sL, sC = L + steps[step][0], C * steps[step][1]
+            p[accent_key(name, step)] = oklch(sL, sC, hue)
+    for name, normal, bright in TERMINAL:
+        p[f"term-{name}"] = p[normal]
+        p[f"term-bright-{name}"] = p[bright]
     return p
 
 
+def ratio(p, name, against="bg"):
+    return contrast(p[name], p[against])
+
+
 if __name__ == "__main__":
-    p = build()
-    bg = p["bg"]
-    for name, *_ in NEUTRALS:
-        print(f"{name:4} {p[name]}  {contrast(p[name], bg):5.2f}:1")
-    for name, *_ in ACCENTS:
-        steps = "  ".join(p[name if s == 'base' else f'{name}-{s}'] for s, *_ in ACCENT_STEPS)
-        print(f"{name:8} {steps}  base {contrast(p[name], bg):5.2f}:1")
+    import variants
+    for v in variants.VARIANTS:
+        p = build(v)
+        print(f"# {v['label']}")
+        for role in NEUTRAL_ROLES:
+            print(f"  {role:10} {p[role]}  {ratio(p, role):5.2f}:1")
+        for name, *_ in ACCENTS:
+            steps = "  ".join(p[accent_key(name, s)] for s in ACCENT_STEPS)
+            print(f"  {name:8} {steps}  base {ratio(p, name):5.2f}:1")

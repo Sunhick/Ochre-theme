@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Generate every Loam artifact for every variant in tools/variants.py.
+
+  emacs/<theme>-theme.el                     palette + call into loam-common.el
+  vscode/themes/<theme>-<id>-color-theme.json
+  vscode/package.json                        "contributes.themes" list
+  ghostty/<label>                            Ghostty theme
+  iterm/<label>.itermcolors                  iTerm2 color preset
+  assets/palette-<id>.svg / .png             swatches (PNG needs rsvg-convert)
+  README.md, vscode/README.md                palette tables between markers
+
+Usage: python3 tools/build.py
+"""
+
+import json
+import os
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import docs  # noqa: E402
+import emacs  # noqa: E402
+import palette  # noqa: E402
+import swatches  # noqa: E402
+import terminals  # noqa: E402
+import variants  # noqa: E402
+import vscode  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW = "https://raw.githubusercontent.com/Sunhick/midnight-theme/master/"
+
+
+def path(*parts):
+    return os.path.join(ROOT, *parts)
+
+
+def write(rel, text):
+    os.makedirs(os.path.dirname(path(rel)), exist_ok=True)
+    with open(path(rel), "w") as f:
+        f.write(text)
+
+
+def main():
+    root_docs, vscode_docs, contributes = [], [], []
+    for v in variants.VARIANTS:
+        p = palette.build(v)
+
+        write(os.path.join("emacs", emacs.file_name(v)), emacs.render(v, p))
+
+        theme = vscode.theme(v, p)
+        rel = os.path.join("themes", vscode.file_name(v))
+        write(os.path.join("vscode", rel), json.dumps(theme, indent=2) + "\n")
+        contributes.append({"label": v["label"],
+                            "uiTheme": "vs-dark" if v["kind"] == "dark" else "vs",
+                            "path": "./" + rel})
+
+        write(os.path.join("ghostty", terminals.ghostty_file(v)), terminals.ghostty(v, p))
+        os.makedirs(path("iterm"), exist_ok=True)
+        with open(path("iterm", terminals.iterm_file(v)), "wb") as f:
+            f.write(terminals.iterm(v, p))
+
+        stem = swatches.file_stem(v)
+        os.makedirs(path("assets"), exist_ok=True)
+        swatches.write(v, p, path("assets", stem + ".svg"), path("assets", stem + ".png"))
+
+        root_docs.append(docs.section(v, p, f"assets/{stem}.png"))
+        vscode_docs.append(docs.section(v, p, f"{RAW}assets/{stem}.png"))
+
+        print(f"{v['label']}: {len(theme['colors'])} workbench colors, "
+              f"{len(theme['tokenColors'])} token rules, "
+              f"{len(theme['semanticTokenColors'])} semantic rules")
+
+    pkg_path = path("vscode", "package.json")
+    pkg = json.load(open(pkg_path))
+    pkg["contributes"]["themes"] = contributes
+    write(pkg_path, json.dumps(pkg, indent=2) + "\n")
+
+    for rel, sections in (("README.md", root_docs), ("vscode/README.md", vscode_docs)):
+        text = open(path(rel)).read()
+        write(rel, docs.replace_block(text, "".join(sections)))
+
+
+if __name__ == "__main__":
+    main()

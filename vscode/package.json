@@ -1,8 +1,8 @@
 {
-  "name": "midnight-theme",
-  "displayName": "Midnight",
-  "description": "A soft twilight dark theme: dark forest-green background with bright, easy-to-read accents.",
-  "version": "2.0.0",
+  "name": "loam-theme",
+  "displayName": "Loam",
+  "description": "A soft twilight theme for night: warm charcoal surfaces, cream text and matte earthy accents.",
+  "version": "3.0.0",
   "publisher": "sunhick",
   "license": "MIT",
   "author": {
@@ -24,18 +24,18 @@
     "dark",
     "green",
     "twilight",
-    "midnight"
+    "loam"
   ],
   "galleryBanner": {
-    "color": "#0F1714",
+    "color": "#2C2723",
     "theme": "dark"
   },
   "contributes": {
     "themes": [
       {
-        "label": "Midnight",
+        "label": "Loam",
         "uiTheme": "vs-dark",
-        "path": "./themes/midnight-color-theme.json"
+        "path": "./themes/loam-dark-color-theme.json"
       }
     ]
   }

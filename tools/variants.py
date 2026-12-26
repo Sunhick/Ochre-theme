@@ -14,6 +14,7 @@ Fields:
   accents       {name: (L, C)} base syntax color per accent
   accent_steps  tint/muted: (L, chroma factor), same L for every hue;
                 soft/strong: (L offset from base, chroma factor)
+  tint_offsets  optional {name: L offset} for tint/muted of one accent
 """
 
 DARK = {
@@ -42,20 +43,27 @@ DARK = {
         (0.880, 0.038, 88),   # fg
         (0.940, 0.032, 90),   # fg-bright
     ],
-    # Lightness is graded by hue, the way natural pigments differ in value:
-    # yellow brightest, red deepest.  Chroma is low and lightness slightly held back, so the
-    # accents read as matte paint rather than light: flat, calm and free of
-    # glow at night.  Errors keep the most chroma so they stay urgent.
+    # Matte: chroma is low and lightness held back, so the accents read as
+    # flat paint rather than light.  Lightness is graded by hue, the way
+    # natural pigments differ in value: amber and sage brightest, the reds
+    # and moss deepest.  The grading also keeps the pairs that sit side by
+    # side in code (keyword/function, function/string, function/type,
+    # parameter/string) apart for red-green and blue-yellow color blindness,
+    # where lightness is the cue that survives.  tools/check.py enforces it.
     "accents": {
         "rose":   (0.755, 0.115),
-        "clay":   (0.790, 0.064),
+        "clay":   (0.785, 0.064),
         "copper": (0.785, 0.085),
-        "amber":  (0.830, 0.088),
-        "moss":   (0.805, 0.082),
-        "sage":   (0.790, 0.064),
-        "slate":  (0.785, 0.052),
+        "amber":  (0.860, 0.088),
+        "moss":   (0.765, 0.082),
+        "sage":   (0.855, 0.064),
+        "slate":  (0.770, 0.052),
         "plum":   (0.780, 0.064),
     },
+    # Diff backgrounds: removed lines a little darker, added lines a little
+    # lighter, so they differ in lightness as well as hue.  Every other
+    # tint and muted step keeps the shared lightness.
+    "tint_offsets": {"rose": -0.015, "sage": 0.020},
     "accent_steps": {
         "tint":   (0.340, 0.35),
         "muted":  (0.435, 0.60),

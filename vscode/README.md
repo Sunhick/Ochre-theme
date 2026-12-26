@@ -2,7 +2,7 @@
 
 A soft twilight theme made for long sessions at night: warm charcoal
 surfaces, warm cream text, and matte earthy accents. Body text
-is about 10:1 against the background, syntax accents are 7.2 to 8.7:1 and
+is about 10:1 against the background, syntax accents are 7.1 to 9.8:1 and
 comments are about 5:1.
 
 This is the VS Code port of the
@@ -65,11 +65,11 @@ Contrast is the WCAG 2 ratio against `bg`.
 |------|-----|-----------------|----------|----------|
 | `bg-deep` | `#241F1C` | 0.245 / 0.010 / 55° | 1.1:1 | Sidebars, tab strip, status bar, code blocks |
 | `bg` | `#2C2723` | 0.277 / 0.011 / 58° | 1.0:1 | Editor background |
-| `bg-hl` | `#342E2A` | 0.307 / 0.012 / 60° | 1.1:1 | Current line, inputs, header line |
-| `bg-raised` | `#3C3630` | 0.337 / 0.013 / 62° | 1.2:1 | Popups, mode line, tooltips |
+| `bg-hl` | `#342E29` | 0.307 / 0.012 / 60° | 1.1:1 | Current line, inputs, header line |
+| `bg-raised` | `#3C3631` | 0.337 / 0.013 / 62° | 1.2:1 | Popups, mode line, tooltips |
 | `region` | `#474039` | 0.377 / 0.015 / 65° | 1.4:1 | Selection, matching paren |
 | `border` | `#534C44` | 0.420 / 0.016 / 68° | 1.7:1 | Borders, dividers, whitespace marks |
-| `guide` | `#675F55` | 0.490 / 0.018 / 72° | 2.4:1 | Active indent guide, scrollbar thumb |
+| `guide` | `#675F56` | 0.490 / 0.018 / 72° | 2.4:1 | Active indent guide, scrollbar thumb |
 | `faint` | `#837A6F` | 0.585 / 0.020 / 76° | 3.5:1 | Line numbers, inlay hints |
 | `comment` | `#A09788` | 0.680 / 0.024 / 80° | 5.1:1 | Comments (italic) |
 | `fg-dim` | `#C2B8A4` | 0.785 / 0.030 / 84° | 7.5:1 | Docs, operators, punctuation |
@@ -78,14 +78,14 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 | Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
 |--------|-----------------|---|---|---|---|---|----------|----------|
-| `rose` | 0.755 / 0.115 / 28° | `#4B302C` | `#72423C` | `#BF7369` | `#F09286` | `#FFAEA2` | 6.4:1 | Errors, deletions |
-| `clay` | 0.790 / 0.064 / 14° | `#433334` | `#65494B` | `#B4888B` | `#E1AAAE` | `#F3C3C6` | 7.4:1 | Keywords, tags, prompts |
+| `rose` | 0.755 / 0.115 / 28° | `#472C28` | `#6E3E38` | `#BF7369` | `#F09286` | `#FFAEA3` | 6.4:1 | Errors, deletions |
+| `clay` | 0.785 / 0.064 / 4° | `#423336` | `#64484E` | `#B18690` | `#DDA8B4` | `#F0C1CB` | 7.3:1 | Keywords, tags, prompts |
 | `copper` | 0.785 / 0.085 / 56° | `#443429` | `#674A35` | `#B78868` | `#E4AB84` | `#F5C4A2` | 7.4:1 | Builtins, macros, decorators, escapes, self |
-| `amber` | 0.830 / 0.088 / 84° | `#403725` | `#5F4F2E` | `#B89E6B` | `#E2C384` | `#F6DBA5` | 8.7:1 | Types, classes, warnings, cursor, headings |
-| `moss` | 0.805 / 0.082 / 120° | `#363A2A` | `#4D5536` | `#94A170` | `#B8C88C` | `#D0DDAA` | 8.2:1 | Functions and methods |
-| `sage` | 0.790 / 0.064 / 160° | `#2E3C34` | `#3F584A` | `#78A08A` | `#97C8AD` | `#B3DDC5` | 7.9:1 | Strings, additions |
-| `slate` | 0.785 / 0.052 / 225° | `#2E3A3F` | `#3F555E` | `#779AA8` | `#96C1D2` | `#B1D6E5` | 7.6:1 | Parameters, properties, links, info |
-| `plum` | 0.780 / 0.064 / 322° | `#3E343F` | `#5B4A5E` | `#A288A6` | `#CBAAD0` | `#DFC3E3` | 7.2:1 | Numbers, constants, enum members |
+| `amber` | 0.860 / 0.088 / 84° | `#3F3726` | `#5F4F2E` | `#C1A774` | `#ECCD8E` | `#FEE5B3` | 9.6:1 | Types, classes, warnings, cursor, headings |
+| `moss` | 0.765 / 0.082 / 110° | `#393928` | `#525434` | `#909260` | `#B5B87A` | `#CBCE99` | 7.1:1 | Functions and methods |
+| `sage` | 0.855 / 0.064 / 160° | `#334139` | `#445D4F` | `#8CB49D` | `#ACDDC1` | `#C8F2DA` | 9.8:1 | Strings, additions |
+| `slate` | 0.770 / 0.052 / 225° | `#2E3A3F` | `#3F555E` | `#7395A3` | `#91BCCE` | `#ADD1E0` | 7.2:1 | Parameters, properties, links, info |
+| `plum` | 0.780 / 0.064 / 305° | `#3B3541` | `#564C62` | `#9A8AAD` | `#C1AED9` | `#D6C5EB` | 7.3:1 | Numbers, constants, enum members |
 
 Accent steps: `tint` at L 0.340 and `muted` at L 0.435 for every hue; `soft` -0.120 and `strong` +0.070 from each accent's base lightness.
 <!-- END GENERATED PALETTE -->

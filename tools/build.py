@@ -6,6 +6,7 @@
   vscode/package.json                        "contributes.themes" list
   ghostty/<label>                            Ghostty theme
   iterm/<label>.itermcolors                  iTerm2 color preset
+  chrome/<label>/manifest.json, icon.png      Chrome theme extension
   assets/palette-<id>.svg / .png             swatches (PNG needs rsvg-convert)
   README.md, vscode/README.md                palette tables between markers
 
@@ -19,6 +20,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import chrome  # noqa: E402
 import docs  # noqa: E402
 import emacs  # noqa: E402
 import palette  # noqa: E402
@@ -43,6 +45,7 @@ def write(rel, text):
 
 def main():
     root_docs, vscode_docs, contributes = [], [], []
+    version = json.load(open(path("vscode", "package.json")))["version"]
     for v in variants.VARIANTS:
         p = palette.build(v)
 
@@ -59,6 +62,12 @@ def main():
         os.makedirs(path("iterm"), exist_ok=True)
         with open(path("iterm", terminals.iterm_file(v)), "wb") as f:
             f.write(terminals.iterm(v, p))
+
+        cdir = path("chrome", chrome.folder(v))
+        os.makedirs(cdir, exist_ok=True)
+        has_icon = chrome.write_icon(p, os.path.join(cdir, "icon.png"))
+        write(os.path.join("chrome", chrome.folder(v), "manifest.json"),
+              chrome.manifest(v, p, version, has_icon))
 
         stem = swatches.file_stem(v)
         os.makedirs(path("assets"), exist_ok=True)

@@ -4,6 +4,10 @@
   1. Each syntax role gets the same palette role in Emacs and VS Code.
   2. Emacs, VS Code, Ghostty and iTerm2 use the same 16 terminal colors.
   3. Contrast stays within the design targets.
+  4. The Chrome theme uses palette colors and readable text pairs.
+  5. Harmony: the neutral ramp rises steadily and keeps its hue, accents
+     stay distinct, and the pairs that carry meaning stay distinct for
+     protanopia, deuteranopia and tritanopia.
 
 Run after tools/build.py.  Exits non-zero on any failure.
 Usage: python3 tools/check.py
@@ -18,12 +22,30 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import chrome  # noqa: E402
+import colorspace  # noqa: E402
 import palette  # noqa: E402
 import terminals  # noqa: E402
 import variants  # noqa: E402
 import vscode  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Pairs that sit side by side in code or carry a signal, as (a, b, label).
+# They must stay apart under every simulated color-vision deficiency.
+CVD_PAIRS = [
+    ("clay", "moss", "keyword vs function"),
+    ("moss", "sage", "function vs string"),
+    ("moss", "amber", "function vs type"),
+    ("slate", "sage", "parameter vs string"),
+    ("clay", "sage", "keyword vs string"),
+    ("rose", "sage", "removed vs added text"),
+    ("rose-soft", "sage-soft", "removed vs added gutter"),
+    ("amber", "rose", "warning vs error"),
+]
+CVD_MIN = 0.05
+DIFF_TINT_MIN = 0.03      # removed vs added line backgrounds
+ACCENT_MIN = 0.055        # any two accents, normal vision
 
 # (role, Emacs face, VS Code scope).  The scope is a typical grammar scope
 # for that role; the check resolves it the way TextMate does (longest
@@ -164,8 +186,49 @@ def main():
             if palette.ratio(p, name) < lo:
                 failures.append(f"{v['id']}: {name} contrast {palette.ratio(p, name):.2f} < {lo}")
 
+        # 5. Harmony.
+        prev = None
+        for role, (L, C, h) in zip(palette.NEUTRAL_ROLES, v["neutrals"]):
+            aL, aC, ah = colorspace.oklch_of(p[role])
+            if prev is not None and aL <= prev:
+                failures.append(f"{v['id']}: neutral {role} is not lighter than the step before")
+            if abs((ah - h + 180) % 360 - 180) > 4:
+                failures.append(f"{v['id']}: neutral {role} hue {ah:.0f} is off target {h}")
+            prev = aL
+        names = [n for n, _, _ in palette.ACCENTS]
+        for i, a in enumerate(names):
+            for b in names[i + 1:]:
+                if colorspace.delta_e(p[a], p[b]) < ACCENT_MIN:
+                    failures.append(f"{v['id']}: {a} and {b} are too close "
+                                    f"({colorspace.delta_e(p[a], p[b]):.3f})")
+        import math
+        for a, b, label in CVD_PAIRS:
+            for kind in colorspace.CVD:
+                d = math.dist(colorspace.simulate(p[a], kind), colorspace.simulate(p[b], kind))
+                if d < CVD_MIN:
+                    failures.append(f"{v['id']}: {label} ({a}/{b}) is {d:.3f} for {kind}")
+        for kind in colorspace.CVD:
+            d = math.dist(colorspace.simulate(p["rose-tint"], kind),
+                          colorspace.simulate(p["sage-tint"], kind))
+            if d < DIFF_TINT_MIN:
+                failures.append(f"{v['id']}: diff line backgrounds are {d:.3f} for {kind}")
+
+        # 4. Chrome theme.
+        cpath = os.path.join(ROOT, "chrome", chrome.folder(v), "manifest.json")
+        colors = json.load(open(cpath))["theme"]["colors"]
+        hexes = {k: "#" + "".join(f"{c:02X}" for c in rgb) for k, rgb in colors.items()}
+        for key, role in chrome.COLORS.items():
+            if hexes.get(key) != p[role]:
+                failures.append(f"{v['id']}: Chrome {key} is not {role}")
+        for text, bg, lo in chrome.CONTRAST:
+            r = colorspace.contrast(hexes[text], hexes[bg])
+            if r < lo:
+                failures.append(f"{v['id']}: Chrome {text} on {bg} is {r:.2f}:1 < {lo}")
+
         print(f"{v['label']}: checked {len(ROLES)} syntax roles, 16 terminal colors "
-              f"in 4 ports, {4 + len(palette.ACCENTS)} contrast targets")
+              f"in 4 ports, {4 + len(palette.ACCENTS)} contrast targets, "
+              f"{len(chrome.CONTRAST)} Chrome contrast pairs, "
+              f"{len(CVD_PAIRS) + 1} pairs under 3 color-vision deficiencies")
 
     for f in failures:
         print("FAIL", f)

@@ -1,6 +1,6 @@
 ### Loam theme
 
-A soft twilight theme for Emacs, VS Code, Ghostty and iTerm2, made for long
+A soft twilight theme for Emacs, VS Code, Ghostty, iTerm2 and Chrome, made for long
 sessions at night. Surfaces are a warm charcoal, text is a warm cream, and
 the accents are matte earthy colors: clay, copper, amber, moss, sage, slate
 and plum.
@@ -51,14 +51,12 @@ step lighter than anything it can sit on.
 
 **Matte earthy accents, graded lightness.** Warm and matte are separate
 choices. Warm is about hue: the accents stay in a warm, earthy range, with
-no neon blue or violet, and blue is a muted slate. Matte is about
-saturation and glow: chroma is about a quarter lower than a typical pastel
-theme and lightness is held back slightly, so the colors look like flat
-paint rather than light and nothing glows at night. Lightness is graded by
-hue, with amber brightest and the reds deepest, the way natural pigments
-differ in value. Hues are
-spaced so even at low chroma every pair stays easy to tell apart. Errors
-keep the most chroma so they stay urgent.
+no neon blue, and blue is a muted slate. Matte is about saturation and
+glow: chroma is about a quarter lower than a typical pastel theme, so the
+colors look like flat paint rather than light and nothing glows at night.
+Lightness is graded by hue, the way natural pigments differ in value: amber
+and sage are the lightest, moss and the reds the deepest. Errors keep the
+most chroma so they stay urgent.
 
 **Hue carries meaning.** Each hue has one job, and keeps it in every
 language and in both editors. Grammars name
@@ -68,11 +66,11 @@ that map them back onto these roles.
 
 | Accent   | Hue  | Role                                        | Why this color |
 | -------- | ---- | ------------------------------------------- | -------------- |
-| `clay`   | 14°  | Keywords, tags, prompts                     | Keywords are everywhere, so they get a smooth, muted clay rather than a hot red that would tire the eye. |
-| `moss`   | 120° | Functions and methods                       | Yellow-green marks the names you navigate by without competing with keywords. |
-| `sage`   | 160° | Strings, additions                          | A soft green reads as literal text, and as "added" in diffs. |
-| `amber`  | 84°  | Types, warnings, cursor, headings, search   | The brightest accent, for structure and for the cursor and search, where the eye should land. |
-| `plum`   | 322° | Numbers, constants, enum members            | A dusty mauve sets fixed values apart from the warm reds and oranges. |
+| `clay`   | 4°  | Keywords, tags, prompts                     | Keywords are everywhere, so they get a smooth, muted clay rather than a hot red that would tire the eye. |
+| `moss`   | 110° | Functions and methods                       | A deeper olive marks the names you navigate by without competing with keywords. |
+| `sage`   | 160° | Strings, additions                          | A light, soft green reads as literal text, and as "added" in diffs. |
+| `amber`  | 84°  | Types, warnings, cursor, headings, search   | The lightest accent, for structure and for the cursor and search, where the eye should land. |
+| `plum`   | 305° | Numbers, constants, enum members            | A dusty violet-mauve, the one cool hue besides slate, sets fixed values apart from the warm reds and oranges. |
 | `copper` | 56°  | Builtins, macros, decorators, escapes, self | Orange marks what the language and runtime provide, and special characters inside strings. |
 | `slate`  | 225° | Parameters, properties, links, info         | A muted blue keeps data visible without a cold glare. |
 | `rose`   | 28°  | Errors, deletions                           | The most saturated color, kept for problems. |
@@ -108,9 +106,20 @@ editor, every language and every terminal:
 - The 16 terminal colors are defined once (`term-*` roles) and shared by
   Emacs, the VS Code terminal, Ghostty and iTerm2.
 
-`tools/check.py` enforces this: it compares every syntax role between
-Emacs and VS Code, the terminal colors across all four ports, and the
-contrast targets below.
+**Readable with color blindness.** With red-green or blue-yellow color
+blindness, hue differences fade and lightness is what remains. The
+lightness grading is chosen so the colors that sit side by side in code
+stay apart under simulated protanopia, deuteranopia and tritanopia:
+keyword vs function, function vs string, function vs type, parameter vs
+string, error vs warning, and added vs removed text and gutters. Diff line
+backgrounds also differ in lightness (removed slightly darker, added
+slightly lighter) for the same reason.
+
+`tools/check.py` enforces all of this: it compares every syntax role
+between Emacs and VS Code and the terminal colors across all four ports,
+checks the contrast targets below, and checks harmony: the neutral ramp
+rises steadily and holds its hue, every pair of accents stays distinct, and
+the pairs above stay distinct under each simulated color-vision deficiency.
 
 **Restrained type styles.** Italic is only for comments, docs and
 `self`/`this`. Bold is only for headings, the buffer name, the current line
@@ -121,7 +130,7 @@ number and search matches. Everything else is regular weight.
 | Text                      | Target  | Actual |
 | ------------------------- | ------- | ------ |
 | Body text                 | 10–12:1 | 10.3:1 |
-| Syntax accents            | ≥ 7:1   | 7.2–8.7:1 |
+| Syntax accents            | ≥ 7:1   | 7.1–9.8:1 |
 | Errors                    | ≥ 6:1   | 6.4:1  |
 | Docs, operators           | ≥ 7:1   | 7.5:1  |
 | Comments                  | ≥ 4.5:1 | 5.1:1  |
@@ -140,11 +149,11 @@ Contrast is the WCAG 2 ratio against `bg`.
 |------|-----|-----------------|----------|----------|
 | `bg-deep` | `#241F1C` | 0.245 / 0.010 / 55° | 1.1:1 | Sidebars, tab strip, status bar, code blocks |
 | `bg` | `#2C2723` | 0.277 / 0.011 / 58° | 1.0:1 | Editor background |
-| `bg-hl` | `#342E2A` | 0.307 / 0.012 / 60° | 1.1:1 | Current line, inputs, header line |
-| `bg-raised` | `#3C3630` | 0.337 / 0.013 / 62° | 1.2:1 | Popups, mode line, tooltips |
+| `bg-hl` | `#342E29` | 0.307 / 0.012 / 60° | 1.1:1 | Current line, inputs, header line |
+| `bg-raised` | `#3C3631` | 0.337 / 0.013 / 62° | 1.2:1 | Popups, mode line, tooltips |
 | `region` | `#474039` | 0.377 / 0.015 / 65° | 1.4:1 | Selection, matching paren |
 | `border` | `#534C44` | 0.420 / 0.016 / 68° | 1.7:1 | Borders, dividers, whitespace marks |
-| `guide` | `#675F55` | 0.490 / 0.018 / 72° | 2.4:1 | Active indent guide, scrollbar thumb |
+| `guide` | `#675F56` | 0.490 / 0.018 / 72° | 2.4:1 | Active indent guide, scrollbar thumb |
 | `faint` | `#837A6F` | 0.585 / 0.020 / 76° | 3.5:1 | Line numbers, inlay hints |
 | `comment` | `#A09788` | 0.680 / 0.024 / 80° | 5.1:1 | Comments (italic) |
 | `fg-dim` | `#C2B8A4` | 0.785 / 0.030 / 84° | 7.5:1 | Docs, operators, punctuation |
@@ -153,14 +162,14 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 | Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
 |--------|-----------------|---|---|---|---|---|----------|----------|
-| `rose` | 0.755 / 0.115 / 28° | `#4B302C` | `#72423C` | `#BF7369` | `#F09286` | `#FFAEA2` | 6.4:1 | Errors, deletions |
-| `clay` | 0.790 / 0.064 / 14° | `#433334` | `#65494B` | `#B4888B` | `#E1AAAE` | `#F3C3C6` | 7.4:1 | Keywords, tags, prompts |
+| `rose` | 0.755 / 0.115 / 28° | `#472C28` | `#6E3E38` | `#BF7369` | `#F09286` | `#FFAEA3` | 6.4:1 | Errors, deletions |
+| `clay` | 0.785 / 0.064 / 4° | `#423336` | `#64484E` | `#B18690` | `#DDA8B4` | `#F0C1CB` | 7.3:1 | Keywords, tags, prompts |
 | `copper` | 0.785 / 0.085 / 56° | `#443429` | `#674A35` | `#B78868` | `#E4AB84` | `#F5C4A2` | 7.4:1 | Builtins, macros, decorators, escapes, self |
-| `amber` | 0.830 / 0.088 / 84° | `#403725` | `#5F4F2E` | `#B89E6B` | `#E2C384` | `#F6DBA5` | 8.7:1 | Types, classes, warnings, cursor, headings |
-| `moss` | 0.805 / 0.082 / 120° | `#363A2A` | `#4D5536` | `#94A170` | `#B8C88C` | `#D0DDAA` | 8.2:1 | Functions and methods |
-| `sage` | 0.790 / 0.064 / 160° | `#2E3C34` | `#3F584A` | `#78A08A` | `#97C8AD` | `#B3DDC5` | 7.9:1 | Strings, additions |
-| `slate` | 0.785 / 0.052 / 225° | `#2E3A3F` | `#3F555E` | `#779AA8` | `#96C1D2` | `#B1D6E5` | 7.6:1 | Parameters, properties, links, info |
-| `plum` | 0.780 / 0.064 / 322° | `#3E343F` | `#5B4A5E` | `#A288A6` | `#CBAAD0` | `#DFC3E3` | 7.2:1 | Numbers, constants, enum members |
+| `amber` | 0.860 / 0.088 / 84° | `#3F3726` | `#5F4F2E` | `#C1A774` | `#ECCD8E` | `#FEE5B3` | 9.6:1 | Types, classes, warnings, cursor, headings |
+| `moss` | 0.765 / 0.082 / 110° | `#393928` | `#525434` | `#909260` | `#B5B87A` | `#CBCE99` | 7.1:1 | Functions and methods |
+| `sage` | 0.855 / 0.064 / 160° | `#334139` | `#445D4F` | `#8CB49D` | `#ACDDC1` | `#C8F2DA` | 9.8:1 | Strings, additions |
+| `slate` | 0.770 / 0.052 / 225° | `#2E3A3F` | `#3F555E` | `#7395A3` | `#91BCCE` | `#ADD1E0` | 7.2:1 | Parameters, properties, links, info |
+| `plum` | 0.780 / 0.064 / 305° | `#3B3541` | `#564C62` | `#9A8AAD` | `#C1AED9` | `#D6C5EB` | 7.3:1 | Numbers, constants, enum members |
 
 Accent steps: `tint` at L 0.340 and `muted` at L 0.435 for every hue; `soft` -0.120 and `strong` +0.070 from each accent's base lightness.
 <!-- END GENERATED PALETTE -->
@@ -175,6 +184,7 @@ Accent steps: `tint` at L 0.340 and `muted` at L 0.435 for every hue; `soft` -0.
 | `tools/emacs.py`           | Writes `emacs/<theme>-theme.el` per variant       |
 | `tools/vscode.py`          | VS Code workbench, syntax and semantic rules      |
 | `tools/terminals.py`       | Ghostty theme and iTerm2 color preset             |
+| `tools/chrome.py`          | Chrome theme extension                            |
 | `tools/swatches.py`        | Palette images in `assets/`                       |
 | `tools/docs.py`            | Palette tables in the READMEs                     |
 | `tools/build.py`           | Runs all of the above for every variant           |
@@ -183,7 +193,7 @@ Accent steps: `tint` at L 0.340 and `muted` at L 0.435 for every hue; `soft` -0.
 | `emacs/loam-common.el` | Emacs faces, written against role names           |
 | `emacs/loam-theme.el`  | Generated: dark palette + `loam-common-apply` |
 | `vscode/`                  | VS Code extension; `themes/` is generated         |
-| `ghostty/`, `iterm/`         | Terminal themes; generated                        |
+| `ghostty/`, `iterm/`, `chrome/` | Terminal and browser themes; generated      |
 
 To change a color, edit `tools/variants.py` (lightness, chroma) or
 `tools/palette.py` (hues, roles), then run `python3 tools/build.py` and
@@ -243,3 +253,13 @@ Reload the config with `cmd+shift+,`.
 Open *Settings → Profiles → Colors → Color Presets… → Import…*, choose
 `iterm/Loam.itermcolors`, then pick **Loam** from the same menu. Or
 run `open iterm/Loam.itermcolors` to import it.
+
+### Chrome
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and choose the `chrome/Loam` folder.
+
+The window frame and tab strip use the deepest surface, the active tab and
+toolbar match the editor background, and the address bar is a raised
+input. To go back to the default look, open `chrome://settings/appearance`
+and click **Reset to default**.

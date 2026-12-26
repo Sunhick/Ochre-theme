@@ -160,7 +160,7 @@ def workbench(p):
 
         # Window chrome: deep surfaces around the editor.
         "titleBar.activeBackground": g("bg-deep"), "titleBar.activeForeground": g("fg-dim"),
-        "titleBar.inactiveBackground": g("bg-deep"), "titleBar.inactiveForeground": g("faint"),
+        "titleBar.inactiveBackground": g("bg-deep"), "titleBar.inactiveForeground": g("comment"),
         "titleBar.border": g("bg-hl"),
         "commandCenter.background": g("bg-hl"), "commandCenter.foreground": g("fg-dim"),
         "commandCenter.border": g("border"),

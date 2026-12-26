@@ -44,13 +44,13 @@ ACCENT_STEPS = ["tint", "muted", "soft", "base", "strong"]
 # keeps its meaning in every editor and every language.
 ACCENTS = [
     ("rose",  28, "Errors, deletions"),
-    ("clay",  14, "Keywords, tags, prompts"),
+    ("clay",   4, "Keywords, tags, prompts"),
     ("copper",  56, "Builtins, macros, decorators, escapes, self"),
     ("amber",  84, "Types, classes, warnings, cursor, headings"),
-    ("moss", 120, "Functions and methods"),
+    ("moss", 110, "Functions and methods"),
     ("sage", 160, "Strings, additions"),
     ("slate", 225, "Parameters, properties, links, info"),
-    ("plum", 322, "Numbers, constants, enum members"),
+    ("plum", 305, "Numbers, constants, enum members"),
 ]
 
 
@@ -99,6 +99,7 @@ def build(variant):
                 sL, sC = L, C
             elif step in ("tint", "muted"):
                 sL, sC = steps[step][0], C * steps[step][1]
+                sL += variant.get("tint_offsets", {}).get(name, 0.0)
             else:
                 sL, sC = L + steps[step][0], C * steps[step][1]
             p[accent_key(name, step)] = oklch(sL, sC, hue)

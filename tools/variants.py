@@ -25,7 +25,7 @@ Fields:
 
 # Ochre: the "Ochre & Basalt" theme as given, with its surfaces washed out:
 # every background and border is lifted by one OKLCH lightness step
-# (+0.066) so the editor sits at L 0.300; text, comments, line numbers and
+# (+0.046) so the editor sits at L 0.280; text, comments, line numbers and
 # accents are unchanged.  VS Code uses tools/sources/ochre.json verbatim and
 # the colors below are its hex values, so Emacs, Chrome and the terminals
 # match it.  It is not tuned to the contrast, color-blindness or
@@ -39,13 +39,13 @@ OCHRE = {
     "exact": True,
     "vscode_source": "tools/sources/ochre.json",
     "neutrals": [
-        "#232321",  # bg-deep: activity bar, status bar, title bar
-        "#2E2E2B",  # bg: editor
-        "#373632",  # bg-hl: current line
-        "#373632",  # bg-raised: widgets, popups
-        "#41413C",  # region: selection
-        "#4C4B45",  # border
-        "#5C5C55",  # guide: active indent guide
+        "#1E1F1D",  # bg-deep: activity bar, status bar, title bar
+        "#292926",  # bg: editor
+        "#32312D",  # bg-hl: current line
+        "#32312D",  # bg-raised: widgets, popups
+        "#3C3C37",  # region: selection
+        "#464640",  # border
+        "#565750",  # guide: active indent guide
         "#595750",  # faint: line numbers
         "#807C73",  # comment
         "#B0ABA0",  # fg-dim: operators
@@ -87,10 +87,10 @@ OCHRE = {
         "#F0EFE9",
     ],
     "terminal_ui": {
-        "background": "#292926",
+        "background": "#242421",
         "foreground": "#E2E1D9",
         "cursor": "#DFAC68",
-        "cursor-text": "#232321",
+        "cursor-text": "#1E1F1D",
         "selection-foreground": "#E2E1D9",
     },
 }

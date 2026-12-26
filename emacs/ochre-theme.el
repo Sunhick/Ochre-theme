@@ -43,13 +43,13 @@
 (defconst ochre-palette
   '(
     ;; Neutrals
-    (bg-deep         . "#232321")
-    (bg              . "#2E2E2B")
-    (bg-hl           . "#373632")
-    (bg-raised       . "#373632")
-    (region          . "#41413C")
-    (border          . "#4C4B45")
-    (guide           . "#5C5C55")
+    (bg-deep         . "#1E1F1D")
+    (bg              . "#292926")
+    (bg-hl           . "#32312D")
+    (bg-raised       . "#32312D")
+    (region          . "#3C3C37")
+    (border          . "#464640")
+    (guide           . "#565750")
     (faint           . "#595750")
     (comment         . "#807C73")
     (fg-dim          . "#B0ABA0")

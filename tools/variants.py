@@ -31,27 +31,27 @@ OCHRE = {
     "description": "Mineral pigments on green slate, led by ochre gold",
     "vscode_source": "tools/sources/ochre.json",
     "neutrals": [
-        "#1C211D",  # bg-deep: activity bar, status bar, title bar
-        "#262B27",  # bg: editor
-        "#2E332F",  # bg-hl: current line
-        "#2E332F",  # bg-raised: widgets, popups
-        "#393E3A",  # region: selection
-        "#434844",  # border
-        "#535955",  # guide: active indent guide
-        "#757469",  # faint: line numbers
-        "#938F86",  # comment
-        "#B0ABA0",  # fg-dim: operators
-        "#E2E1D9",  # fg
-        "#F0EFE9",  # fg-bright
+        "#141D17",  # bg-deep: activity bar, status bar, title bar
+        "#1E2721",  # bg: editor
+        "#252F29",  # bg-hl: current line
+        "#252F29",  # bg-raised: widgets, popups
+        "#303933",  # region: selection
+        "#3A433D",  # border
+        "#4A544D",  # guide: active indent guide
+        "#958C79",  # faint: line numbers
+        "#A29985",  # comment
+        "#B3A992",  # fg-dim: operators
+        "#E9DEC6",  # fg
+        "#F7ECD4",  # fg-bright
     ],
     "accents": {
-        "ochre":     "#EEBA61",
-        "verdigris": "#71C3BE",
-        "lichen":    "#B7C792",
-        "woad":      "#8BAAD3",
-        "madder":    "#CF85AA",
-        "sienna":    "#DA9F79",
-        "cinnabar":  "#EC7364",
+        "ochre":     "#EDB960",
+        "verdigris": "#77C3B7",
+        "lichen":    "#B8C88F",
+        "woad":      "#8FA7BC",
+        "madder":    "#D990AC",
+        "sienna":    "#DCA077",
+        "cinnabar":  "#F2857A",
     },
     "accent_steps": {
         "tint":   (0.350, 0.40),
@@ -61,32 +61,33 @@ OCHRE = {
     },
     # Diff lines differ in lightness as well as hue, for color blindness.
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018},
-    "syntax_text": {"comment-text": "#A8A398", "property-text": "#CFCAC0"},
+    "syntax_text": {"comment-text": "#ADA490", "property-text": "#D2C8B1"},
     "ui": {
-        "ui-panel":     "#212622",   # sidebar, panel, terminal
-        "ui-text":      "#CFCAC0",   # sidebar and widget text
-        "ui-label":     "#A6A197",   # section titles, status bar
-        "ui-muted":     "#8E8C83",   # inactive icons, placeholders
-        "ui-disabled":  "#7F7C73",   # disabled and git-ignored items
-        "ui-divider":   "#2C312D",
-        "ui-guide":     "#343935",
-        "ui-hover":     "#2A2F2B",
-        "ui-inactive":  "#2D322E",   # selection in an unfocused list
-        "ui-button":    "#373C38",   # secondary button
+        "ui-panel":     "#19221C",   # sidebar, panel, terminal
+        "ui-text":      "#D2C8B1",   # sidebar and widget text
+        "ui-label":     "#A99F88",   # section titles, status bar
+        "ui-muted":     "#9C937F",   # inactive icons, placeholders
+        "ui-disabled":  "#867E6B",   # disabled and git-ignored items
+        "ui-control":   "#727B71",   # input borders, scrollbar
+        "ui-divider":   "#242D27",
+        "ui-guide":     "#2C342E",
+        "ui-hover":     "#222B25",
+        "ui-inactive":  "#252E28",   # selection in an unfocused list
+        "ui-button":    "#2F3731",   # secondary button
         "ui-accent":    "#D6A34C",   # primary button
-        "ui-on-accent": "#1C211D",   # text on an accent
-        "ui-shadow":    "#0A0F0C",
+        "ui-on-accent": "#141D17",   # text on an accent
+        "ui-shadow":    "#050B06",
     },
     "terminal": {
-        "term-black": "#555A56",
-        "term-bright-black": "#8E8C83",
-        "term-white": "#CFCAC0",
-        "term-bright-white": "#F0EFE9",
+        "term-black": "#4C554E",
+        "term-bright-black": "#9C937F",
+        "term-white": "#D2C8B1",
+        "term-bright-white": "#F7ECD4",
     },
     "terminal_ui": {
-        "background": "#212622",
-        "cursor-text": "#1C211D",
-        "selection-foreground": "#E2E1D9",
+        "background": "#19221C",
+        "cursor-text": "#141D17",
+        "selection-foreground": "#E9DEC6",
     },
 }
 
@@ -99,27 +100,27 @@ OCHRE_LIGHT = {
     "description": "Mineral pigments on a buff page, led by ochre",
     "vscode_source": "tools/sources/ochre.json",
     "neutrals": [
-        "#E4D6C7",  # bg-deep
-        "#F4E6D7",  # bg
-        "#EADCCD",  # bg-hl
-        "#EADCCD",  # bg-raised
-        "#D9CBBC",  # region
-        "#CCBEAF",  # border
-        "#B3A49B",  # guide
-        "#8D7E75",  # faint
-        "#695B53",  # comment
-        "#584C44",  # fg-dim
-        "#382C24",  # fg
-        "#231811",  # fg-bright
+        "#E5D1B4",  # bg-deep
+        "#F4E1C5",  # bg
+        "#EBD7BA",  # bg-hl
+        "#EBD7BA",  # bg-raised
+        "#DAC6A9",  # region
+        "#CDB99C",  # border
+        "#B0A093",  # guide
+        "#706156",  # faint
+        "#66574C",  # comment
+        "#56483D",  # fg-dim
+        "#35281E",  # fg
+        "#20150B",  # fg-bright
     ],
     "accents": {
-        "ochre":     "#7E5300",
-        "verdigris": "#0F6E71",
-        "lichen":    "#4D663C",
-        "woad":      "#395786",
-        "madder":    "#833354",
-        "sienna":    "#753C22",
-        "cinnabar":  "#B3353A",
+        "ochre":     "#6F4900",
+        "verdigris": "#0B524C",
+        "lichen":    "#455C38",
+        "woad":      "#38597C",
+        "madder":    "#7A3054",
+        "sienna":    "#693118",
+        "cinnabar":  "#A02E33",
     },
     "accent_steps": {
         "tint":   (0.905, 0.35),
@@ -128,32 +129,33 @@ OCHRE_LIGHT = {
         "strong": (-0.090, 0.95),
     },
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018},
-    "syntax_text": {"comment-text": "#5E5149", "property-text": "#4D4139"},
+    "syntax_text": {"comment-text": "#5D4E43", "property-text": "#4B3D32"},
     "ui": {
-        "ui-panel":     "#EDDFD0",
-        "ui-text":      "#4D4139",
-        "ui-label":     "#60534A",
-        "ui-muted":     "#6B5D54",
-        "ui-disabled":  "#84766D",
-        "ui-divider":   "#D8CABB",
-        "ui-guide":     "#DDCFC0",
-        "ui-hover":     "#E8DACB",
-        "ui-inactive":  "#E1D3C4",
-        "ui-button":    "#D5C7B8",
-        "ui-accent":    "#6B4500",
-        "ui-on-accent": "#FDEDDE",
-        "ui-shadow":    "#B3A49B",
+        "ui-panel":     "#EEDABD",
+        "ui-text":      "#4B3D32",
+        "ui-label":     "#5D4F44",
+        "ui-muted":     "#625348",
+        "ui-disabled":  "#7E6E62",
+        "ui-control":   "#82715E",   # input borders, scrollbar
+        "ui-divider":   "#D9C5A8",
+        "ui-guide":     "#DECAAD",
+        "ui-hover":     "#E9D5B8",
+        "ui-inactive":  "#E2CEB1",
+        "ui-button":    "#D6C2A5",
+        "ui-accent":    "#5E3D00",
+        "ui-on-accent": "#FDE8CA",
+        "ui-shadow":    "#B0A093",
     },
     "terminal": {
-        "term-black": "#382C24",
-        "term-bright-black": "#695B53",
-        "term-white": "#7B6D64",
-        "term-bright-white": "#877970",
+        "term-black": "#35281E",
+        "term-bright-black": "#66574C",
+        "term-white": "#6F6055",
+        "term-bright-white": "#7B6C60",
     },
     "terminal_ui": {
-        "background": "#EDDFD0",
-        "cursor-text": "#FDEDDE",
-        "selection-foreground": "#382C24",
+        "background": "#EEDABD",
+        "cursor-text": "#FDE8CA",
+        "selection-foreground": "#35281E",
     },
 }
 

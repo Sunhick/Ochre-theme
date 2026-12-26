@@ -7,8 +7,11 @@
   woad for types, madder for numbers, sienna for escapes and cinnabar for
   errors.
 - New **Ochre Light** theme for daytime: the same pigments on a buff page.
-- Ochre: a green slate background (`#262B27`) instead of olive-gray.
+- Ochre: a green slate background (`#1E2721`) instead of olive-gray.
 - Ochre: brighter comments, line numbers and inactive labels.
+- Less blue light: warmer text and page colors and grayer blues.
+- Accessibility: text keeps 4.5:1 contrast on selections, search matches
+  and diffs; line numbers reach 4.5:1; focus outlines and input borders 3:1.
 - Colors for diffs, git commits, doc comments, docstrings, Markdown lists,
   quotes and links, config keys and CSS selectors.
 - Terminal black is visible on the terminal background.

@@ -4,10 +4,14 @@
   1. Each syntax role gets the same palette role in Emacs and VS Code.
   2. Emacs, VS Code, Ghostty and iTerm2 use the same 16 terminal colors.
   3. Contrast stays within the design targets.
+     This includes text on selections, search matches and diffs, and the
+     3:1 that WCAG asks of focus outlines and input borders.
   4. The Chrome theme uses palette colors and readable text pairs.
   5. Harmony: the neutral ramp runs steadily from background to text,
      accents stay distinct, and the pairs that carry meaning stay distinct
      for protanopia, deuteranopia and tritanopia.
+  6. Low blue: backgrounds and body text stay warm enough to limit the blue
+     light a screen full of this theme gives off.
 
 Run after tools/build.py.  Exits non-zero on any failure.
 Usage: python3 tools/check.py
@@ -48,17 +52,37 @@ CVD_MIN = 0.045
 DIFF_TINT_MIN = 0.03      # removed vs added line backgrounds
 ACCENT_MIN = 0.070        # any two accents, normal vision
 
+# VS Code highlights that sit behind text; all text on them needs 4.5:1.
+HIGHLIGHTS = [
+    "editor.selectionBackground", "editor.inactiveSelectionBackground",
+    "editor.selectionHighlightBackground", "editor.wordHighlightBackground",
+    "editor.wordHighlightStrongBackground", "editor.findMatchBackground",
+    "editor.findMatchHighlightBackground", "editor.lineHighlightBackground",
+    "editorBracketMatch.background", "diffEditor.insertedTextBackground",
+    "diffEditor.removedTextBackground",
+]
+# VS Code controls and the surface behind them; these need 3:1.
+CONTROLS = [
+    ("focusBorder", "bg"), ("focusBorder", "ui-panel"), ("list.focusOutline", "ui-panel"),
+    ("input.border", "ui-panel"), ("input.border", "bg-hl"), ("dropdown.border", "bg-hl"),
+    ("checkbox.border", "bg-hl"), ("editorCursor.foreground", "bg"),
+    ("editor.findMatchBorder", "bg"), ("editor.wordHighlightStrongBorder", "bg"),
+    ("editorBracketMatch.border", "bg"), ("tab.activeBorderTop", "bg"),
+]
+# Most linear blue (0 to 1; white is 1) for (background, body text, accent).
+BLUE_MAX = {"dark": (0.03, 0.60, 0.52), "light": (0.58, 0.03, 0.22)}
+
 # Minimum contrast, as (role, background role, ratio).
 CONTRAST = [
-    ("fg", "bg", 9), ("fg-dim", "bg", 6), ("faint", "bg", 3),
+    ("fg", "bg", 9), ("fg-dim", "bg", 6), ("faint", "bg", 4.5),
     ("comment-text", "bg", 5.5), ("doc-text", "bg", 4.5), ("property-text", "bg", 6),
-    ("comment-text", "region", 4), ("comment-text", "bg-hl", 4.8),
+    ("comment-text", "region", 4.5), ("comment-text", "bg-hl", 5),
     ("ui-text", "ui-panel", 6), ("ui-label", "bg-deep", 4.5),
-    ("ui-muted", "ui-panel", 4.5), ("ui-muted", "bg-deep", 4.3),
+    ("ui-muted", "ui-panel", 4.5), ("ui-muted", "bg-deep", 4.5),
     ("ui-disabled", "ui-panel", 3),
     ("ui-on-accent", "ochre", 4.5), ("ui-on-accent", "ui-accent", 4.5),
 ]
-ACCENT_CONTRAST = 4.8     # every accent on the editor background
+ACCENT_CONTRAST = 5.5     # every accent on the editor background
 TERMINAL_CONTRAST = 4.4   # terminal colors, on the terminal background
 TERMINAL_BLACK = 2        # black and white may be dim but not invisible
 
@@ -114,6 +138,20 @@ ROLES = [
     ("elisp quoted symbol", "highlight-quoted-symbol", "constant.other.symbol.lisp"),
     ("link", "link", "markup.underline.link.markdown"),
 ]
+
+
+def over(color, bg):
+    """A #RRGGBB or #RRGGBBAA color drawn over an opaque background."""
+    a = int(color[7:9], 16) / 255 if len(color) == 9 else 1
+    return "#" + "".join(
+        f"{round(int(color[i:i + 2], 16) * a + int(bg[i:i + 2], 16) * (1 - a)):02X}"
+        for i in (1, 3, 5))
+
+
+def blue(hex_):
+    """Linear blue channel, 0 to 1."""
+    c = int(hex_[5:7], 16) / 255
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 
 
 def emacs_faces():
@@ -202,6 +240,14 @@ def main():
             targets.append((name, p[name], "bg", p["bg"], ACCENT_CONTRAST))
             targets.append((f"{name}-strong", p[f"{name}-strong"],
                             f"{name}-muted", p[f"{name}-muted"], 4.5))
+            targets.append((name, p[name], "bg-hl", p["bg-hl"], 4.5))
+            targets.append((name, p[name], f"{name}-tint", p[f"{name}-tint"], 4.5))
+        text = [n for n, _, _ in palette.ACCENTS] + ["fg", "fg-dim", *palette.SYNTAX_TEXT]
+        for key in HIGHLIGHTS:
+            shade = over(theme["colors"][key], p["bg"])
+            targets += [(n, p[n], key, shade, 4.5) for n in text]
+        for key, bg in CONTROLS:
+            targets.append((key, over(theme["colors"][key], p[bg]), bg, p[bg], 3))
         for k in keys:
             lo = TERMINAL_BLACK if k.endswith(("black", "white")) else TERMINAL_CONTRAST
             targets.append((k, p[k], "terminal background", term_bg, lo))
@@ -237,6 +283,13 @@ def main():
                           colorspace.simulate(p["lichen-tint"], kind))
             if d < DIFF_TINT_MIN:
                 failures.append(f"{v['id']}: diff line backgrounds are {d:.3f} for {kind}")
+
+        # 6. Low blue.
+        bg_max, fg_max, accent_max = BLUE_MAX[v["kind"]]
+        for n, hi in [("bg", bg_max), ("fg", fg_max),
+                      *((n, accent_max) for n in names)]:
+            if blue(p[n]) > hi:
+                failures.append(f"{v['id']}: {n} blue is {blue(p[n]):.3f} > {hi}")
 
         # 4. Chrome theme.
         cpath = os.path.join(ROOT, "chrome", chrome.folder(v), "manifest.json")

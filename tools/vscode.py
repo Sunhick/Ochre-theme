@@ -698,4 +698,4 @@ def theme(variant, p):
 
 
 def file_name(variant):
-    return f"{variant['theme']}-{variant['id']}-color-theme.json"
+    return f"{variant['theme']}-color-theme.json"

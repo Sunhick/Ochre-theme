@@ -11,7 +11,8 @@ Fields:
   label         display name (VS Code theme picker, README)
   kind          "dark" or "light" (VS Code uiTheme and theme type)
   neutrals      (L, C, hue) per role in palette.NEUTRAL_ROLES order
-  accents       {name: (L, C)} base syntax color per accent
+  accents       {name: (L, C)} or {name: (L, C, hue)} base syntax color per
+                accent; a hue here overrides the shared one in palette.py
   accent_steps  tint/muted: (L, chroma factor), same L for every hue;
                 soft/strong: (L offset from base, chroma factor)
   tint_offsets  optional {name: L offset} for tint/muted of one accent
@@ -72,4 +73,31 @@ DARK = {
     },
 }
 
-VARIANTS = [DARK]
+# Saltglaze: Loam's surfaces with the warmer, more saturated accents of a
+# fired-clay palette: terracotta keywords, amber functions, teal strings,
+# khaki types, rose constants, blue parameters and green builtins.  Every
+# neutral (surfaces and text) is Loam's.  Accent lightness is raised to meet the same contrast
+# and color-vision targets as Loam (tools/check.py).
+SALTGLAZE = {
+    "id": "saltglaze",
+    "theme": "saltglaze",
+    "label": "Saltglaze",
+    "kind": "dark",
+    "description": "Fired-clay accents on Loam's warm charcoal",
+    # Loam's full neutral ramp: surfaces, grays and text are identical.
+    "neutrals": DARK["neutrals"],
+    "accents": {
+        "rose":   (0.742, 0.147, 27),    # errors
+        "clay":   (0.794, 0.108, 31),    # keywords: terracotta
+        "copper": (0.757, 0.079, 140),   # builtins, escapes: green
+        "amber":  (0.810, 0.062, 92),    # types, cursor: khaki
+        "moss":   (0.767, 0.109, 85),    # functions: amber
+        "sage":   (0.816, 0.048, 173),   # strings: teal
+        "slate":  (0.763, 0.059, 243),   # parameters, links: blue
+        "plum":   (0.782, 0.090, 0),     # constants: rose
+    },
+    "accent_steps": DARK["accent_steps"],
+    "tint_offsets": DARK["tint_offsets"],
+}
+
+VARIANTS = [DARK, SALTGLAZE]

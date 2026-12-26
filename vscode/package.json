@@ -35,7 +35,12 @@
       {
         "label": "Loam",
         "uiTheme": "vs-dark",
-        "path": "./themes/loam-dark-color-theme.json"
+        "path": "./themes/loam-color-theme.json"
+      },
+      {
+        "label": "Saltglaze",
+        "uiTheme": "vs-dark",
+        "path": "./themes/saltglaze-color-theme.json"
       }
     ]
   }

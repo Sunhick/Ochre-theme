@@ -1,0 +1,113 @@
+{
+  "manifest_version": 3,
+  "name": "Saltglaze",
+  "version": "3.0.0",
+  "description": "Fired-clay accents on Loam's warm charcoal.",
+  "theme": {
+    "colors": {
+      "frame": [
+        36,
+        31,
+        28
+      ],
+      "frame_inactive": [
+        36,
+        31,
+        28
+      ],
+      "frame_incognito": [
+        36,
+        31,
+        28
+      ],
+      "frame_incognito_inactive": [
+        36,
+        31,
+        28
+      ],
+      "background_tab": [
+        36,
+        31,
+        28
+      ],
+      "background_tab_inactive": [
+        36,
+        31,
+        28
+      ],
+      "toolbar": [
+        44,
+        39,
+        35
+      ],
+      "tab_text": [
+        226,
+        215,
+        188
+      ],
+      "tab_background_text": [
+        160,
+        151,
+        136
+      ],
+      "tab_background_text_inactive": [
+        131,
+        122,
+        111
+      ],
+      "tab_background_text_incognito": [
+        160,
+        151,
+        136
+      ],
+      "bookmark_text": [
+        194,
+        184,
+        164
+      ],
+      "toolbar_text": [
+        226,
+        215,
+        188
+      ],
+      "toolbar_button_icon": [
+        194,
+        184,
+        164
+      ],
+      "omnibox_background": [
+        52,
+        46,
+        41
+      ],
+      "omnibox_text": [
+        226,
+        215,
+        188
+      ],
+      "ntp_background": [
+        44,
+        39,
+        35
+      ],
+      "ntp_text": [
+        226,
+        215,
+        188
+      ],
+      "ntp_link": [
+        146,
+        183,
+        213
+      ],
+      "ntp_header": [
+        60,
+        54,
+        49
+      ]
+    }
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

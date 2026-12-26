@@ -67,7 +67,7 @@ def page(body, bg, extra_css=""):
 html,body{{margin:0;padding:0;background:transparent}}
 body{{width:{WIDTH}px;height:{HEIGHT}px;display:flex;align-items:center;justify-content:center;
      font-family:{FONT};font-size:13.5px;line-height:19px;-webkit-font-smoothing:antialiased}}
-.win{{width:{WIDTH - 48}px;height:{HEIGHT - 48}px;border-radius:12px;overflow:hidden;
+.win{{width:{WIDTH - 48}px;height:{HEIGHT - 48}px;max-height:{HEIGHT - 48}px;border-radius:12px;overflow:hidden;
      display:flex;flex-direction:column;background:{bg};
      box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.35)}}
 .title{{height:30px;flex:none;display:flex;align-items:center;position:relative;
@@ -254,7 +254,7 @@ def vscode_scene(variant, theme_path, theme):
         f'border-right:1px solid {w["sideBar.border"]};font-family:{sans};font-size:13px">'
         f'<div style="height:35px;line-height:35px;padding-left:20px;font-size:11px;letter-spacing:.04em;'
         f'color:{w["sideBarTitle.foreground"]}">EXPLORER</div>{tree}</div>'
-        f'<div style="flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;'
+        f'<div style="flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;'
         f'background:{w["editor.background"]}">{tabs}{crumbs}'
         f'<div style="flex:1;min-height:0;overflow:hidden;padding-top:4px"><pre>{"".join(rows)}</pre></div>'
         f'{panel}</div></div>{status}</div>')

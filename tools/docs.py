@@ -42,7 +42,8 @@ def section(variant, p, image):
         + "|----------|----------|",
     ]
     for name, hue, use in ACCENTS:
-        L, C = v["accents"][name]
+        L, C, *own = v["accents"][name]
+        hue = own[0] if own else hue
         cells = " | ".join(f"`{p[accent_key(name, s)]}`" for s in ACCENT_STEPS)
         lines.append(f"| `{name}` | {L:.3f} / {C:.3f} / {hue}° | {cells} | "
                      f"{ratio(p, name):.1f}:1 | {use} |")

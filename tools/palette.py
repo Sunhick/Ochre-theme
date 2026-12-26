@@ -93,7 +93,8 @@ def build(variant):
         p[role] = oklch(L, C, h)
     steps = variant["accent_steps"]
     for name, hue, _ in ACCENTS:
-        L, C = variant["accents"][name]
+        L, C, *own_hue = variant["accents"][name]
+        hue = own_hue[0] if own_hue else hue
         for step in ACCENT_STEPS:
             if step == "base":
                 sL, sC = L, C

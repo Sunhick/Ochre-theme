@@ -5,6 +5,11 @@ surfaces, warm cream text, and matte earthy accents. Body text
 is about 10:1 against the background, syntax accents are 7.1 to 9.8:1 and
 comments are about 5:1.
 
+The extension also includes **Saltglaze**: Loam's surfaces with warmer
+fired-clay accents (terracotta keywords, amber functions, teal strings, khaki
+types, rose constants, blue parameters), checked against the same contrast
+and color-blindness targets.
+
 This is the VS Code port of the
 [Loam Emacs theme](https://github.com/Sunhick/midnight-theme) and uses
 the same palette. The design language is described in the
@@ -86,6 +91,40 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `sage` | 0.855 / 0.064 / 160° | `#334139` | `#445D4F` | `#8CB49D` | `#ACDDC1` | `#C8F2DA` | 9.8:1 | Strings, additions |
 | `slate` | 0.770 / 0.052 / 225° | `#2E3A3F` | `#3F555E` | `#7395A3` | `#91BCCE` | `#ADD1E0` | 7.2:1 | Parameters, properties, links, info |
 | `plum` | 0.780 / 0.064 / 305° | `#3B3541` | `#564C62` | `#9A8AAD` | `#C1AED9` | `#D6C5EB` | 7.3:1 | Numbers, constants, enum members |
+
+Accent steps: `tint` at L 0.340 and `muted` at L 0.435 for every hue; `soft` -0.120 and `strong` +0.070 from each accent's base lightness.
+
+#### Saltglaze (dark)
+
+![Saltglaze palette](https://raw.githubusercontent.com/Sunhick/midnight-theme/master/assets/palette-saltglaze.png)
+
+Contrast is the WCAG 2 ratio against `bg`.
+
+| Role | Hex | OKLCH L / C / H | Contrast | Used for |
+|------|-----|-----------------|----------|----------|
+| `bg-deep` | `#241F1C` | 0.245 / 0.010 / 55° | 1.1:1 | Sidebars, tab strip, status bar, code blocks |
+| `bg` | `#2C2723` | 0.277 / 0.011 / 58° | 1.0:1 | Editor background |
+| `bg-hl` | `#342E29` | 0.307 / 0.012 / 60° | 1.1:1 | Current line, inputs, header line |
+| `bg-raised` | `#3C3631` | 0.337 / 0.013 / 62° | 1.2:1 | Popups, mode line, tooltips |
+| `region` | `#474039` | 0.377 / 0.015 / 65° | 1.4:1 | Selection, matching paren |
+| `border` | `#534C44` | 0.420 / 0.016 / 68° | 1.7:1 | Borders, dividers, whitespace marks |
+| `guide` | `#675F56` | 0.490 / 0.018 / 72° | 2.4:1 | Active indent guide, scrollbar thumb |
+| `faint` | `#837A6F` | 0.585 / 0.020 / 76° | 3.5:1 | Line numbers, inlay hints |
+| `comment` | `#A09788` | 0.680 / 0.024 / 80° | 5.1:1 | Comments (italic) |
+| `fg-dim` | `#C2B8A4` | 0.785 / 0.030 / 84° | 7.5:1 | Docs, operators, punctuation |
+| `fg` | `#E2D7BC` | 0.880 / 0.038 / 88° | 10.3:1 | Body text |
+| `fg-bright` | `#F3EBD4` | 0.940 / 0.032 / 90° | 12.4:1 | Emphasis, selected items |
+
+| Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
+|--------|-----------------|---|---|---|---|---|----------|----------|
+| `rose` | 0.742 / 0.147 / 27° | `#4B2925` | `#763832` | `#C7665D` | `#FA8478` | `#FEA79D` | 6.1:1 | Errors, deletions |
+| `clay` | 0.794 / 0.108 / 31° | `#4A312C` | `#71433B` | `#C98174` | `#F9A191` | `#FEC2B6` | 7.4:1 | Keywords, tags, prompts |
+| `copper` | 0.757 / 0.079 / 140° | `#303C2E` | `#43583F` | `#76966F` | `#96BD8D` | `#B0D2A9` | 7.0:1 | Builtins, macros, decorators, escapes, self |
+| `amber` | 0.810 / 0.062 / 92° | `#3C382B` | `#58513A` | `#A79B76` | `#CFC093` | `#E4D7B1` | 8.2:1 | Types, classes, warnings, cursor, headings |
+| `moss` | 0.767 / 0.109 / 85° | `#413620` | `#624E23` | `#A88A48` | `#D3AE5D` | `#E5C582` | 7.0:1 | Functions and methods |
+| `sage` | 0.816 / 0.048 / 173° | `#34403C` | `#465C55` | `#84A69B` | `#A4CDBF` | `#BFE3D7` | 8.5:1 | Strings, additions |
+| `slate` | 0.763 / 0.059 / 243° | `#2F3942` | `#405464` | `#7391AA` | `#92B7D5` | `#ADCDE7` | 7.0:1 | Parameters, properties, links, info |
+| `plum` | 0.782 / 0.090 / 0° | `#463137` | `#6A4550` | `#BA7F91` | `#E8A0B6` | `#FABACC` | 7.1:1 | Numbers, constants, enum members |
 
 Accent steps: `tint` at L 0.340 and `muted` at L 0.435 for every hue; `soft` -0.120 and `strong` +0.070 from each accent's base lightness.
 <!-- END GENERATED PALETTE -->

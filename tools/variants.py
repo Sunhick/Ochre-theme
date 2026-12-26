@@ -41,30 +41,30 @@ OCHRE = {
         "#958C79",  # faint: line numbers
         "#A29985",  # comment
         "#B3A992",  # fg-dim: operators
-        "#DBD0B9",  # fg
-        "#E9DDC5",  # fg-bright
+        "#D4C3A2",  # fg
+        "#E4D3B2",  # fg-bright
     ],
     "accents": {
-        "ochre":     "#EDB960",
-        "verdigris": "#77C3B7",
-        "lichen":    "#B8C88F",
-        "woad":      "#8FA7BC",
-        "madder":    "#D990AC",
-        "sienna":    "#DCA077",
-        "cinnabar":  "#F2857A",
+        "ochre":     "#EAB358",
+        "verdigris": "#74BEAD",
+        "lichen":    "#AAC688",
+        "woad":      "#90A3B3",
+        "madder":    "#D58CA6",
+        "sienna":    "#D79B71",
+        "cinnabar":  "#F3847A",
     },
     "accent_steps": {
         "tint":   (0.350, 0.40),
         "muted":  (0.400, 0.55),
-        "soft":   (-0.085, 0.85),
+        "soft":   (-0.082, 0.85),
         "strong": (0.085, 0.85),
     },
     # Diff lines differ in lightness as well as hue, for color blindness.
-    "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018},
-    "syntax_text": {"comment-text": "#ADA490", "property-text": "#CBC0A9"},
+    "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018, "woad": -0.012, "madder": -0.006},
+    "syntax_text": {"comment-text": "#ADA490", "property-text": "#C7B899"},
     "ui": {
         "ui-panel":     "#151E18",   # sidebar, panel, terminal
-        "ui-text":      "#CBC0A9",   # sidebar and widget text
+        "ui-text":      "#C7B899",   # sidebar and widget text
         "ui-label":     "#A99F88",   # section titles, status bar
         "ui-muted":     "#9C937F",   # inactive icons, placeholders
         "ui-disabled":  "#867E6B",   # disabled and git-ignored items
@@ -81,13 +81,13 @@ OCHRE = {
     "terminal": {
         "term-black": "#475049",
         "term-bright-black": "#9C937F",
-        "term-white": "#CBC0A9",
-        "term-bright-white": "#E9DDC5",
+        "term-white": "#C7B899",
+        "term-bright-white": "#E4D3B2",
     },
     "terminal_ui": {
         "background": "#151E18",
         "cursor-text": "#101913",
-        "selection-foreground": "#DBD0B9",
+        "selection-foreground": "#D4C3A2",
     },
 }
 

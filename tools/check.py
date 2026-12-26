@@ -70,10 +70,10 @@ CONTROLS = [
     ("editorBracketMatch.border", "bg"), ("tab.activeBorderTop", "bg"),
 ]
 # Most contrast for body text on dark: more looks like it glows at night.
-GLARE_MAX = {"fg": 11, "fg-bright": 12.5}
+GLARE_MAX = {"fg": 9.6, "fg-bright": 11.5}
 
 # Most linear blue (0 to 1; white is 1) for (background, body text, accent).
-BLUE_MAX = {"dark": (0.03, 0.60, 0.52), "light": (0.58, 0.03, 0.22)}
+BLUE_MAX = {"dark": (0.03, 0.40, 0.46), "light": (0.58, 0.03, 0.22)}
 
 # Minimum contrast, as (role, background role, ratio).
 CONTRAST = [
@@ -294,6 +294,9 @@ def main():
             if (cur - prev) * sign < 0 or (cur == prev and role != "bg-raised"):
                 failures.append(f"{v['id']}: neutral {role} does not move toward the text")
         names = [n for n, _, _ in palette.ACCENTS]
+        for n in names:
+            if colorspace.delta_e(p[n], p["fg"]) < ACCENT_MIN:
+                failures.append(f"{v['id']}: {n} is too close to plain text")
         for i, a in enumerate(names):
             for b in names[i + 1:]:
                 if colorspace.delta_e(p[a], p[b]) < ACCENT_MIN:

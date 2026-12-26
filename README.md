@@ -1,5 +1,13 @@
 ### Ochre theme
 
+![Earthenware pots of ground pigment on a wooden table: ochres, siennas, umbers, green and blue](assets/pigments.jpg)
+
+<sub>Pigments at the Rembrandt House Museum, Amsterdam. Photo:
+["Pigments Rembrandthuis"](https://commons.wikimedia.org/wiki/File:2019-05-09_Pigments_Rembrandthuis.jpg)
+by [Rob Oo](https://www.flickr.com/photos/105105658@N03/48157812427/),
+[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped and
+resized. The photo is not covered by this project's MIT license.</sub>
+
 Two themes for Emacs, VS Code, Ghostty, iTerm2 and Chrome, built from the
 pigments of cave walls and old dye pots: ochre, verdigris, lichen, woad,
 madder, sienna and cinnabar.

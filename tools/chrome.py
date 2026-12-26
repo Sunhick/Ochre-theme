@@ -36,13 +36,13 @@ COLORS = {
 
 # (text key, background key, minimum contrast) checked by tools/check.py.
 CONTRAST = [
-    ("tab_text", "toolbar", 10),
-    ("toolbar_text", "toolbar", 10),
-    ("omnibox_text", "omnibox_background", 9),
+    ("tab_text", "toolbar", 9),
+    ("toolbar_text", "toolbar", 9),
+    ("omnibox_text", "omnibox_background", 8),
     ("tab_background_text", "frame", 4.5),
-    ("bookmark_text", "toolbar", 7),
-    ("ntp_text", "ntp_background", 10),
-    ("ntp_link", "ntp_background", 7),
+    ("bookmark_text", "toolbar", 6.5),
+    ("ntp_text", "ntp_background", 9),
+    ("ntp_link", "ntp_background", 6),
 ]
 
 

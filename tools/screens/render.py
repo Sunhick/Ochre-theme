@@ -153,8 +153,37 @@ def emacs_scene(variant):
 
 # --- VS Code ---------------------------------------------------------------
 
+class Workbench(dict):
+    """Theme colors with VS Code-like fallbacks for keys a theme omits."""
+
+    ALIASES = {
+        "activityBar.activeBorder": ["tab.activeBorderTop", "focusBorder"],
+        "commandCenter.background": ["input.background", "titleBar.activeBackground"],
+        "commandCenter.foreground": ["titleBar.activeForeground"],
+        "commandCenter.border": ["input.border", "titleBar.border"],
+        "statusBarItem.remoteBackground": ["button.background", "statusBar.background"],
+        "statusBarItem.remoteForeground": ["button.foreground", "statusBar.foreground"],
+        "breadcrumb.background": ["editor.background"],
+        "panelTitle.inactiveForeground": ["tab.inactiveForeground"],
+        "sideBarTitle.foreground": ["sideBar.foreground"],
+        "titleBar.border": ["activityBar.border"],
+        "statusBar.border": ["activityBar.border"],
+        "tab.activeBorderTop": ["focusBorder"],
+    }
+
+    def __missing__(self, key):
+        for alt in self.ALIASES.get(key, []):
+            if alt in self:
+                return self[alt][:7]
+        if key.endswith("ackground"):
+            return self.get("editor.background", "#000000")[:7]
+        if key.lower().endswith("border"):
+            return "transparent"
+        return self.get("editor.foreground", "#FFFFFF")[:7]
+
+
 def vscode_scene(variant, theme_path, theme):
-    w = theme["colors"]
+    w = Workbench(theme["colors"])
     sample = os.path.join(HERE, "samples", "inventory.py")
     lines = json.loads(subprocess.run(
         ["node", os.path.join(HERE, "vscode-tokens.mjs"), theme_path, "python", sample],

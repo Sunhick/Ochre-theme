@@ -6,94 +6,94 @@
   "theme": {
     "colors": {
       "frame": [
-        36,
-        31,
-        28
+        42,
+        37,
+        34
       ],
       "frame_inactive": [
-        36,
-        31,
-        28
+        42,
+        37,
+        34
       ],
       "frame_incognito": [
-        36,
-        31,
-        28
+        42,
+        37,
+        34
       ],
       "frame_incognito_inactive": [
-        36,
-        31,
-        28
+        42,
+        37,
+        34
       ],
       "background_tab": [
-        36,
-        31,
-        28
+        42,
+        37,
+        34
       ],
       "background_tab_inactive": [
-        36,
-        31,
-        28
+        42,
+        37,
+        34
       ],
       "toolbar": [
-        44,
-        39,
-        35
+        49,
+        45,
+        42
       ],
       "tab_text": [
-        226,
-        215,
-        188
+        228,
+        218,
+        194
       ],
       "tab_background_text": [
-        160,
-        151,
-        136
+        167,
+        159,
+        146
       ],
       "tab_background_text_inactive": [
-        131,
-        122,
-        111
+        138,
+        132,
+        123
       ],
       "tab_background_text_incognito": [
-        160,
-        151,
-        136
+        167,
+        159,
+        146
       ],
       "bookmark_text": [
-        194,
-        184,
-        164
+        196,
+        187,
+        170
       ],
       "toolbar_text": [
-        226,
-        215,
-        188
+        228,
+        218,
+        194
       ],
       "toolbar_button_icon": [
-        194,
-        184,
-        164
+        196,
+        187,
+        170
       ],
       "omnibox_background": [
+        58,
         52,
-        46,
-        41
+        47
       ],
       "omnibox_text": [
-        226,
-        215,
-        188
+        228,
+        218,
+        194
       ],
       "ntp_background": [
-        44,
-        39,
-        35
+        49,
+        45,
+        42
       ],
       "ntp_text": [
-        226,
-        215,
-        188
+        228,
+        218,
+        194
       ],
       "ntp_link": [
         145,
@@ -101,9 +101,9 @@
         206
       ],
       "ntp_header": [
+        65,
         60,
-        54,
-        49
+        56
       ]
     }
   },

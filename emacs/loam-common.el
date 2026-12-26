@@ -81,9 +81,9 @@
     (line-number-minor-tick :foreground guide)
 
     ;; Syntax
-    (font-lock-comment-face :foreground comment :slant italic)
-    (font-lock-comment-delimiter-face :foreground comment :slant italic)
-    (font-lock-doc-face :foreground fg-dim :slant italic)
+    (font-lock-comment-face :foreground comment-text :slant italic)
+    (font-lock-comment-delimiter-face :foreground comment-text :slant italic)
+    (font-lock-doc-face :foreground doc-text :slant italic)
     (font-lock-doc-markup-face :foreground copper-soft)
     (font-lock-keyword-face :foreground clay)
     (font-lock-builtin-face :foreground copper)

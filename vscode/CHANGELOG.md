@@ -2,6 +2,10 @@
 
 ## 3.0.0
 
+- Earthenware: comments and doc comments in lichen moss (`#96AB7C`).
+
+- Add the Ochre variant: the Ochre & Basalt palette, used exactly as given.
+
 - Add the Earthenware variant: Loam surfaces with fired-clay accents.
 - Theme files are now `themes/loam-color-theme.json` and
   `themes/earthenware-color-theme.json`.

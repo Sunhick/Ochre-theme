@@ -51,7 +51,10 @@ def main():
 
         write(os.path.join("emacs", emacs.file_name(v)), emacs.render(v, p))
 
-        theme = vscode.theme(v, p)
+        if v.get("vscode_source"):
+            theme = json.load(open(path(v["vscode_source"])))
+        else:
+            theme = vscode.theme(v, p)
         rel = os.path.join("themes", vscode.file_name(v))
         write(os.path.join("vscode", rel), json.dumps(theme, indent=2) + "\n")
         contributes.append({"label": v["label"],
@@ -76,7 +79,8 @@ def main():
         root_docs.append(docs.section(v, p, f"assets/{stem}.png"))
         vscode_docs.append(docs.section(v, p, f"{RAW}assets/{stem}.png"))
 
-        print(f"{v['label']}: {len(theme['colors'])} workbench colors, "
+        source = " (copied from " + v["vscode_source"] + ")" if v.get("vscode_source") else ""
+        print(f"{v['label']}{source}: {len(theme['colors'])} workbench colors, "
               f"{len(theme['tokenColors'])} token rules, "
               f"{len(theme['semanticTokenColors'])} semantic rules")
 

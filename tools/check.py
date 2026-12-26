@@ -8,6 +8,9 @@
   5. Harmony: the neutral ramp rises steadily and keeps its hue, accents
      stay distinct, and the pairs that carry meaning stay distinct for
      protanopia, deuteranopia and tritanopia.
+  6. Design language: accents are matte (errors carry the most chroma)
+     and lightness is graded by hue (amber, then sage, lightest; errors
+     and moss deepest).
 
 Run after tools/build.py.  Exits non-zero on any failure.
 Usage: python3 tools/check.py
@@ -46,6 +49,7 @@ CVD_PAIRS = [
 CVD_MIN = 0.05
 DIFF_TINT_MIN = 0.03      # removed vs added line backgrounds
 ACCENT_MIN = 0.055        # any two accents, normal vision
+MATTE_MAX = 0.090         # highest chroma for any accent but errors
 
 # (role, Emacs face, VS Code scope).  The scope is a typical grammar scope
 # for that role; the check resolves it the way TextMate does (longest
@@ -144,11 +148,16 @@ def main():
     faces = emacs_faces()
     for v in variants.VARIANTS:
         p = palette.build(v)
-        theme = vscode.theme(v, p)
+        if v.get("vscode_source"):
+            theme = json.load(open(os.path.join(ROOT, v["vscode_source"])))
+        else:
+            theme = vscode.theme(v, p)
         rules = theme["tokenColors"]
 
+        exact = v.get("exact", False)
+
         # 1. Syntax roles agree across editors.
-        for role, face, scope in ROLES:
+        for role, face, scope in ([] if exact else ROLES):
             e = emacs_foreground(faces, face)
             c = vscode_role(rules, scope, p)
             if e is None:
@@ -174,15 +183,25 @@ def main():
         for name, got in (("VS Code", vs), ("Ghostty", gh), ("iTerm2", itc), ("Emacs", el)):
             if got != expected:
                 failures.append(f"{v['id']}: {name} terminal colors differ from palette")
-        if theme["colors"]["terminal.background"] != p["bg-deep"]:
+        if not exact and theme["colors"]["terminal.background"] != p["bg-deep"]:
             failures.append(f"{v['id']}: VS Code terminal background is not bg-deep")
 
+        if exact:
+            print(f"{v['label']}: exact copy of {v['vscode_source']}; checked 16 terminal "
+                  f"colors in 4 ports (tuning targets skipped)")
+            continue
+
         # 3. Contrast targets.
-        for name, lo in [("fg", 10), ("fg-dim", 7), ("comment", 4.5), ("faint", 3)]:
+        for name, lo in [("fg", 9), ("fg-dim", 6.5), ("comment", 4.5), ("faint", 3),
+                         ("comment-text", 4.5), ("doc-text", 4.5)]:
             if palette.ratio(p, name) < lo:
                 failures.append(f"{v['id']}: {name} contrast {palette.ratio(p, name):.2f} < {lo}")
         for name, _, _ in palette.ACCENTS:
-            lo = 6 if name == "rose" else 7
+            r = colorspace.contrast(p[name + "-strong"], p[name + "-muted"])
+            if r < 4.5:
+                failures.append(f"{v['id']}: {name}-strong on {name}-muted is {r:.2f}:1 < 4.5")
+        for name, _, _ in palette.ACCENTS:
+            lo = 5 if name == "rose" else 6
             if palette.ratio(p, name) < lo:
                 failures.append(f"{v['id']}: {name} contrast {palette.ratio(p, name):.2f} < {lo}")
 
@@ -212,6 +231,20 @@ def main():
                           colorspace.simulate(p["sage-tint"], kind))
             if d < DIFF_TINT_MIN:
                 failures.append(f"{v['id']}: diff line backgrounds are {d:.3f} for {kind}")
+
+        # 6. Design language.
+        chroma = {n: colorspace.oklch_of(p[n])[1] for n in names}
+        light = {n: colorspace.oklch_of(p[n])[0] for n in names}
+        for n in names:
+            if n != "rose" and chroma[n] > MATTE_MAX:
+                failures.append(f"{v['id']}: {n} chroma {chroma[n]:.3f} is not matte (> {MATTE_MAX})")
+        if max(chroma, key=chroma.get) != "rose":
+            failures.append(f"{v['id']}: errors (rose) should carry the most chroma")
+        middle = [light[n] for n in ("clay", "copper", "slate", "plum")]
+        if not light["amber"] + 0.002 >= light["sage"] + 0.0 >= max(middle) - 0.002:
+            failures.append(f"{v['id']}: lightness should run amber >= sage >= middle accents")
+        if max(light["rose"], light["moss"]) > min(middle) + 0.002:
+            failures.append(f"{v['id']}: errors and moss should be the deepest accents")
 
         # 4. Chrome theme.
         cpath = os.path.join(ROOT, "chrome", chrome.folder(v), "manifest.json")

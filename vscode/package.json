@@ -41,6 +41,11 @@
         "label": "Earthenware",
         "uiTheme": "vs-dark",
         "path": "./themes/earthenware-color-theme.json"
+      },
+      {
+        "label": "Ochre",
+        "uiTheme": "vs-dark",
+        "path": "./themes/ochre-color-theme.json"
       }
     ]
   }

@@ -1,0 +1,113 @@
+{
+  "manifest_version": 3,
+  "name": "Ochre",
+  "version": "3.0.0",
+  "description": "Ochre and basalt: fired-clay accents on a dark olive-gray.",
+  "theme": {
+    "colors": {
+      "frame": [
+        20,
+        20,
+        18
+      ],
+      "frame_inactive": [
+        20,
+        20,
+        18
+      ],
+      "frame_incognito": [
+        20,
+        20,
+        18
+      ],
+      "frame_incognito_inactive": [
+        20,
+        20,
+        18
+      ],
+      "background_tab": [
+        20,
+        20,
+        18
+      ],
+      "background_tab_inactive": [
+        20,
+        20,
+        18
+      ],
+      "toolbar": [
+        30,
+        30,
+        27
+      ],
+      "tab_text": [
+        226,
+        225,
+        217
+      ],
+      "tab_background_text": [
+        128,
+        124,
+        115
+      ],
+      "tab_background_text_inactive": [
+        89,
+        87,
+        80
+      ],
+      "tab_background_text_incognito": [
+        128,
+        124,
+        115
+      ],
+      "bookmark_text": [
+        176,
+        171,
+        160
+      ],
+      "toolbar_text": [
+        226,
+        225,
+        217
+      ],
+      "toolbar_button_icon": [
+        176,
+        171,
+        160
+      ],
+      "omnibox_background": [
+        38,
+        38,
+        34
+      ],
+      "omnibox_text": [
+        226,
+        225,
+        217
+      ],
+      "ntp_background": [
+        30,
+        30,
+        27
+      ],
+      "ntp_text": [
+        226,
+        225,
+        217
+      ],
+      "ntp_link": [
+        126,
+        155,
+        184
+      ],
+      "ntp_header": [
+        38,
+        38,
+        34
+      ]
+    }
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

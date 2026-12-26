@@ -5,7 +5,7 @@ one small file per variant, emacs/<theme>-theme.el, holding that variant's
 palette and a call to `loam-common-apply'.
 """
 
-from palette import ACCENTS, ACCENT_STEPS, NEUTRAL_ROLES, accent_key, terminal_keys
+from palette import ACCENTS, ACCENT_STEPS, NEUTRAL_ROLES, SYNTAX_TEXT, accent_key, terminal_keys
 
 HEADER = """\
 ;;; {theme}-theme.el --- {description} -*- lexical-binding: t; -*-
@@ -80,6 +80,9 @@ def render(variant, p):
         for step in ACCENT_STEPS:
             k = accent_key(name, step)
             lines.append(f'    ({k:<15} . "{p[k]}")')
+    lines.append("    ;; Syntax text: comments and doc comments")
+    for k in SYNTAX_TEXT:
+        lines.append(f'    ({k:<15} . "{p[k]}")')
     lines.append("    ;; Terminal ANSI colors (shared with VS Code, Ghostty, iTerm2)")
     for k in terminal_keys():
         lines.append(f'    ({k:<19} . "{p[k]}")')

@@ -209,16 +209,16 @@ def workbench(p):
         "breadcrumbPicker.background": g("bg-raised"),
         "statusBar.background": g("bg-deep"), "statusBar.foreground": g("fg-dim"),
         "statusBar.border": g("bg-hl"),
-        "statusBar.debuggingBackground": g("copper-muted"),
-        "statusBar.debuggingForeground": g("copper-strong"),
+        "statusBar.debuggingBackground": g("copper"),
+        "statusBar.debuggingForeground": g("bg-deep"),
         "statusBar.noFolderBackground": g("bg-deep"),
         "statusBarItem.hoverBackground": g("bg-raised"),
         "statusBarItem.activeBackground": g("region"),
         "statusBarItem.prominentBackground": g("bg-raised"),
         "statusBarItem.remoteBackground": g("amber-muted"),
         "statusBarItem.remoteForeground": g("amber-strong"),
-        "statusBarItem.errorBackground": g("rose-muted"),
-        "statusBarItem.errorForeground": g("rose-strong"),
+        "statusBarItem.errorBackground": g("rose"),
+        "statusBarItem.errorForeground": g("bg-deep"),
         "statusBarItem.warningBackground": g("amber-muted"),
         "statusBarItem.warningForeground": g("amber-strong"),
         "panel.background": g("bg-deep"), "panel.border": g("border"),
@@ -353,9 +353,9 @@ def token_rules(p):
     general = [
         # Roles shared by every language.  Order matters only for equal
         # specificity; per-language fixes below use longer scopes and win.
-        r("Comments", "comment punctuation.definition.comment", "comment", "italic"),
+        r("Comments", "comment punctuation.definition.comment", "comment-text", "italic"),
         r("Doc comments", "comment.block.documentation string.quoted.docstring "
-          "comment.line.documentation comment.line.triple-slash", "fg-dim", "italic"),
+          "comment.line.documentation comment.line.triple-slash", "doc-text", "italic"),
         r("Doc tags", "storage.type.class.jsdoc keyword.other.documentation "
           "comment.block.documentation>storage.type.class", "copper-soft", "italic"),
         r("Doc parameters", "variable.other.jsdoc "
@@ -681,6 +681,7 @@ def semantic_rules(p):
         "selfKeyword": {"foreground": g("copper"), "fontStyle": "italic"},
         "selfParameter": {"foreground": g("copper"), "fontStyle": "italic"},
         "lifetime": {"foreground": g("plum"), "fontStyle": "italic"},
+        "comment": {"foreground": g("comment-text"), "fontStyle": "italic"},
         "*.deprecated": {"fontStyle": "strikethrough"},
     }
 

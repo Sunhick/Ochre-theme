@@ -29,7 +29,7 @@ Accent steps, from the background toward the text:
   NAME-strong  emphasis text (terminal bright colors, text on muted)
 """
 
-from colorspace import contrast, oklch
+from colorspace import contrast, oklch, oklch_of
 
 NEUTRAL_ROLES = [
     "bg-deep", "bg", "bg-hl", "bg-raised", "region", "border",
@@ -71,6 +71,10 @@ TERMINAL = [
 ]
 
 
+# Syntax text roles and the neutral each one falls back to.
+SYNTAX_TEXT = {"comment-text": "comment", "doc-text": "fg-dim"}
+
+
 def terminal_keys():
     """The 16 ANSI palette keys in index order (0-7 normal, 8-15 bright)."""
     return ([f"term-{n}" for n, *_ in TERMINAL]
@@ -89,12 +93,18 @@ def build(variant):
     steps (soft, strong) are offsets from each accent's own base.
     """
     p = {}
-    for role, (L, C, h) in zip(NEUTRAL_ROLES, variant["neutrals"]):
-        p[role] = oklch(L, C, h)
+    for role, spec in zip(NEUTRAL_ROLES, variant["neutrals"]):
+        p[role] = spec.upper() if isinstance(spec, str) else oklch(*spec)
     steps = variant["accent_steps"]
     for name, hue, _ in ACCENTS:
-        L, C, *own_hue = variant["accents"][name]
-        hue = own_hue[0] if own_hue else hue
+        spec = variant["accents"][name]
+        if isinstance(spec, str):          # an exact color: derive its steps
+            exact = spec.upper()
+            L, C, hue = oklch_of(exact)
+        else:
+            exact = None
+            L, C, *own_hue = spec
+            hue = own_hue[0] if own_hue else hue
         for step in ACCENT_STEPS:
             if step == "base":
                 sL, sC = L, C
@@ -103,10 +113,17 @@ def build(variant):
                 sL += variant.get("tint_offsets", {}).get(name, 0.0)
             else:
                 sL, sC = L + steps[step][0], C * steps[step][1]
-            p[accent_key(name, step)] = oklch(sL, sC, hue)
-    for name, normal, bright in TERMINAL:
-        p[f"term-{name}"] = p[normal]
-        p[f"term-bright-{name}"] = p[bright]
+            p[accent_key(name, step)] = exact if (exact and step == "base") else oklch(sL, sC, hue)
+    # Syntax-only text roles.  They default to the neutral comment and doc
+    # grays; a variant may give comments their own color without changing
+    # the UI text that also uses those grays.
+    for role, default in SYNTAX_TEXT.items():
+        spec = variant.get("syntax_text", {}).get(role)
+        p[role] = (spec.upper() if isinstance(spec, str) else oklch(*spec)) if spec else p[default]
+    exact_terminal = variant.get("terminal")      # optional 16 exact colors
+    for i, (name, normal, bright) in enumerate(TERMINAL):
+        p[f"term-{name}"] = exact_terminal[i].upper() if exact_terminal else p[normal]
+        p[f"term-bright-{name}"] = exact_terminal[i + 8].upper() if exact_terminal else p[bright]
     return p
 
 

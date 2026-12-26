@@ -203,7 +203,7 @@
     "regexp": "#85A2C2",
     "operator": "#B0ABA0",
     "comment": {
-      "foreground": "#938F86",
+      "foreground": "#A8A398",
       "fontStyle": "italic"
     }
   },
@@ -215,7 +215,7 @@
         "punctuation.definition.comment"
       ],
       "settings": {
-        "foreground": "#938F86",
+        "foreground": "#A8A398",
         "fontStyle": "italic"
       }
     },

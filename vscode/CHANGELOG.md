@@ -2,8 +2,8 @@
 
 ## 3.1.0
 
-- New **Ochre Light** theme for daytime: the same hues, deepened, on warm
-  paper.
+- New **Ochre Light** theme for daytime: the same hues, deepened, on
+  cream book paper.
 - Ochre: brighter comments, line numbers, accents and inactive labels.
 - Ochre: errors are a cooler red, apart from keywords; types are a paler
   khaki, apart from functions.

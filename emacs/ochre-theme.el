@@ -104,7 +104,7 @@
     (plum            . "#D08BAB")
     (plum-strong     . "#E6A9C4")
     ;; Syntax text: comments and doc comments
-    (comment-text    . "#938F86")
+    (comment-text    . "#A8A398")
     (doc-text        . "#B0ABA0")
     (property-text   . "#CFCAC0")
     ;; Terminal ANSI colors (shared with VS Code, Ghostty, iTerm2)

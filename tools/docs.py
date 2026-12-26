@@ -12,7 +12,7 @@ NEUTRAL_USE = {
     "border": "Borders, dividers, whitespace marks",
     "guide": "Active indent guide, scrollbar thumb",
     "faint": "Line numbers, inlay hints",
-    "comment": "Comments (italic)",
+    "comment": "Inactive tabs, hints, secondary labels",
     "fg-dim": "Docs, operators, punctuation",
     "fg": "Body text",
     "fg-bright": "Emphasis, selected items",

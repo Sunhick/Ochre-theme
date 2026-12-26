@@ -50,8 +50,8 @@ ACCENT_MIN = 0.050        # any two accents, normal vision
 # Minimum contrast, as (role, background role, ratio).
 CONTRAST = [
     ("fg", "bg", 9), ("fg-dim", "bg", 6), ("faint", "bg", 3),
-    ("comment-text", "bg", 4.5), ("doc-text", "bg", 4.5), ("property-text", "bg", 6),
-    ("comment-text", "region", 3), ("comment-text", "bg-hl", 4),
+    ("comment-text", "bg", 5.5), ("doc-text", "bg", 4.5), ("property-text", "bg", 6),
+    ("comment-text", "region", 4), ("comment-text", "bg-hl", 4.8),
     ("ui-text", "ui-panel", 6), ("ui-label", "bg-deep", 4.5),
     ("ui-muted", "ui-panel", 4.5), ("ui-muted", "bg-deep", 4.3),
     ("ui-disabled", "ui-panel", 3),

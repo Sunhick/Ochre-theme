@@ -62,7 +62,7 @@ OCHRE = {
     },
     # Diff lines differ in lightness as well as hue, for color blindness.
     "tint_offsets": {"rose": -0.015, "sage": 0.015},
-    "syntax_text": {"property-text": "#CFCAC0"},
+    "syntax_text": {"comment-text": "#A8A398", "property-text": "#CFCAC0"},
     "ui": {
         "ui-panel":     "#242421",   # sidebar, panel, terminal
         "ui-text":      "#CFCAC0",   # sidebar and widget text
@@ -91,37 +91,37 @@ OCHRE = {
     },
 }
 
-# Ochre Light: the same hues, deepened, on warm paper, for daytime.
+# Ochre Light: the same hues, deepened, on book paper, for daytime.
 OCHRE_LIGHT = {
     "id": "ochre-light",
     "theme": "ochre-light",
     "label": "Ochre Light",
     "kind": "light",
-    "description": "Ochre by daylight: fired-clay accents on warm paper",
+    "description": "Ochre by daylight: fired-clay accents on book paper",
     "vscode_source": "tools/sources/ochre.json",
     "neutrals": [
-        "#E5E1D4",  # bg-deep
-        "#F4F1E8",  # bg
-        "#EBE7DB",  # bg-hl
-        "#EBE7DB",  # bg-raised
-        "#DCD6C5",  # region
-        "#CFC9B8",  # border
-        "#B3AD9C",  # guide
-        "#8C8678",  # faint
-        "#67635A",  # comment
-        "#57534A",  # fg-dim
-        "#35342E",  # fg
-        "#1F1F1B",  # fg-bright
+        "#E8DDC5",  # bg-deep
+        "#F8EDD5",  # bg
+        "#EEE3CB",  # bg-hl
+        "#EEE3CB",  # bg-raised
+        "#DDD2BA",  # region
+        "#D0C5AE",  # border
+        "#B5A99D",  # guide
+        "#8E8377",  # faint
+        "#6A6055",  # comment
+        "#5A5045",  # fg-dim
+        "#3A3026",  # fg
+        "#241C12",  # fg-bright
     ],
     "accents": {
         "rose":   "#AE414B",
-        "clay":   "#904527",
-        "copper": "#517142",
+        "clay":   "#8A4024",
+        "copper": "#4E6E3F",
         "amber":  "#6F6040",
-        "moss":   "#905E00",
+        "moss":   "#8D5B00",
         "sage":   "#2E6C60",
         "slate":  "#4F6888",
-        "plum":   "#995177",
+        "plum":   "#964E74",
     },
     "accent_steps": {
         "tint":   (0.905, 0.35),
@@ -130,32 +130,32 @@ OCHRE_LIGHT = {
         "strong": (-0.090, 0.95),
     },
     "tint_offsets": {"rose": -0.015, "sage": 0.015},
-    "syntax_text": {"property-text": "#4A4840"},
+    "syntax_text": {"comment-text": "#5F564B", "property-text": "#4E453A"},
     "ui": {
-        "ui-panel":     "#EEEADF",
-        "ui-text":      "#4A4840",
-        "ui-label":     "#5E5A51",
-        "ui-muted":     "#69655C",
-        "ui-disabled":  "#837E71",
-        "ui-divider":   "#DAD5C7",
-        "ui-guide":     "#DEDACD",
-        "ui-hover":     "#E9E5D9",
-        "ui-inactive":  "#E3DECF",
-        "ui-button":    "#D8D2C2",
-        "ui-accent":    "#7D5100",
-        "ui-on-accent": "#FBF9F3",
-        "ui-shadow":    "#B3AD9C",
+        "ui-panel":     "#F1E6CE",
+        "ui-text":      "#4E453A",
+        "ui-label":     "#61574C",
+        "ui-muted":     "#6C6257",
+        "ui-disabled":  "#857B6F",
+        "ui-divider":   "#DCD1B9",
+        "ui-guide":     "#E1D6BE",
+        "ui-hover":     "#ECE1C9",
+        "ui-inactive":  "#E5DAC2",
+        "ui-button":    "#D9CEB6",
+        "ui-accent":    "#7B4F00",
+        "ui-on-accent": "#FFF5E0",
+        "ui-shadow":    "#B5A99D",
     },
     "terminal": {
-        "term-black": "#35342E",
-        "term-bright-black": "#67635A",
-        "term-white": "#7A7568",
-        "term-bright-white": "#878173",
+        "term-black": "#3A3026",
+        "term-bright-black": "#6A6055",
+        "term-white": "#7C7266",
+        "term-bright-white": "#887E72",
     },
     "terminal_ui": {
-        "background": "#EEEADF",
-        "cursor-text": "#FBF9F3",
-        "selection-foreground": "#35342E",
+        "background": "#F1E6CE",
+        "cursor-text": "#FFF5E0",
+        "selection-foreground": "#3A3026",
     },
 }
 

@@ -5,7 +5,7 @@ sessions at night. Surfaces are a warm charcoal, text is a warm cream, and
 the accents are matte earthy colors: clay, copper, amber, moss, sage, slate
 and plum.
 
-A second variant, **Saltglaze**, keeps Loam's surfaces and swaps in warmer,
+A second variant, **Earthenware**, keeps Loam's surfaces and swaps in warmer,
 more saturated fired-clay accents: terracotta keywords, amber functions, teal
 strings, khaki types, rose constants and blue parameters. Backgrounds and
 text are exactly Loam's, and it meets the same contrast and color-blindness
@@ -23,11 +23,11 @@ targets.
 
 ![Loam in Ghostty](assets/screenshot-dark-ghostty.png)
 
-**Saltglaze** in Emacs, VS Code and Ghostty
+**Earthenware** in Emacs, VS Code and Ghostty
 
-![Saltglaze in Emacs](assets/screenshot-saltglaze-emacs.png)
-![Saltglaze in VS Code](assets/screenshot-saltglaze-vscode.png)
-![Saltglaze in Ghostty](assets/screenshot-saltglaze-ghostty.png)
+![Earthenware in Emacs](assets/screenshot-earthenware-emacs.png)
+![Earthenware in VS Code](assets/screenshot-earthenware-vscode.png)
+![Earthenware in Ghostty](assets/screenshot-earthenware-ghostty.png)
 
 Screenshots are rendered from each tool's real output by
 `tools/screens/render.py`: Emacs's own fontification, VS Code's TextMate
@@ -185,9 +185,9 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 Accent steps: `tint` at L 0.340 and `muted` at L 0.435 for every hue; `soft` -0.120 and `strong` +0.070 from each accent's base lightness.
 
-#### Saltglaze (dark)
+#### Earthenware (dark)
 
-![Saltglaze palette](assets/palette-saltglaze.png)
+![Earthenware palette](assets/palette-earthenware.png)
 
 Contrast is the WCAG 2 ratio against `bg`.
 
@@ -258,7 +258,7 @@ nothing else changes.
 
 ```elisp
 (add-to-list 'custom-theme-load-path "/path/to/midnight-theme/emacs")
-(load-theme 'loam t)        ; or (load-theme 'saltglaze t)
+(load-theme 'loam t)        ; or (load-theme 'earthenware t)
 ```
 
 Supports built-in faces, tree-sitter font-lock (Emacs 29+), Emacs Lisp
@@ -275,7 +275,7 @@ colors.
 
 Covers the whole workbench, TextMate syntax colors with per-language rules,
 and semantic highlighting. The extension contains both **Loam** and
-**Saltglaze**; pick one under *Preferences: Color Theme*. See
+**Earthenware**; pick one under *Preferences: Color Theme*. See
 [vscode/README.md](vscode/README.md).
 
 ```sh
@@ -290,8 +290,8 @@ Copy the theme into Ghostty's themes folder and select it:
 
 ```sh
 mkdir -p ~/.config/ghostty/themes
-cp ghostty/Loam ghostty/Saltglaze ~/.config/ghostty/themes/
-echo 'theme = Loam' >> ~/.config/ghostty/config   # or Saltglaze
+cp ghostty/Loam ghostty/Earthenware ~/.config/ghostty/themes/
+echo 'theme = Loam' >> ~/.config/ghostty/config   # or Earthenware
 ```
 
 Reload the config with `cmd+shift+,`.
@@ -299,13 +299,13 @@ Reload the config with `cmd+shift+,`.
 ### iTerm2
 
 Open *Settings → Profiles → Colors → Color Presets… → Import…*, choose
-`iterm/Loam.itermcolors` (or `iterm/Saltglaze.itermcolors`), then pick it
+`iterm/Loam.itermcolors` (or `iterm/Earthenware.itermcolors`), then pick it
 from the same menu. Or run `open iterm/Loam.itermcolors` to import it.
 
 ### Chrome
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and choose the `chrome/Loam` or `chrome/Saltglaze` folder.
+2. Click **Load unpacked** and choose the `chrome/Loam` or `chrome/Earthenware` folder.
 
 The window frame and tab strip use the deepest surface, the active tab and
 toolbar match the editor background, and the address bar is a raised

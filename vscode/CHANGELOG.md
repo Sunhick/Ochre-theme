@@ -2,9 +2,9 @@
 
 ## 3.0.0
 
-- Add the Saltglaze variant: Loam surfaces with fired-clay accents.
+- Add the Earthenware variant: Loam surfaces with fired-clay accents.
 - Theme files are now `themes/loam-color-theme.json` and
-  `themes/saltglaze-color-theme.json`.
+  `themes/earthenware-color-theme.json`.
 
 - Renamed from Midnight to Loam: theme label "Loam", extension `loam-theme`.
 

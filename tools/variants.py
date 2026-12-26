@@ -73,15 +73,15 @@ DARK = {
     },
 }
 
-# Saltglaze: Loam's surfaces with the warmer, more saturated accents of a
+# Earthenware: Loam's surfaces with the warmer, more saturated accents of a
 # fired-clay palette: terracotta keywords, amber functions, teal strings,
 # khaki types, rose constants, blue parameters and green builtins.  Every
 # neutral (surfaces and text) is Loam's.  Accent lightness is raised to meet the same contrast
 # and color-vision targets as Loam (tools/check.py).
-SALTGLAZE = {
-    "id": "saltglaze",
-    "theme": "saltglaze",
-    "label": "Saltglaze",
+EARTHENWARE = {
+    "id": "earthenware",
+    "theme": "earthenware",
+    "label": "Earthenware",
     "kind": "dark",
     "description": "Fired-clay accents on Loam's warm charcoal",
     # Loam's full neutral ramp: surfaces, grays and text are identical.
@@ -100,4 +100,4 @@ SALTGLAZE = {
     "tint_offsets": DARK["tint_offsets"],
 }
 
-VARIANTS = [DARK, SALTGLAZE]
+VARIANTS = [DARK, EARTHENWARE]

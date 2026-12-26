@@ -1,4 +1,4 @@
-;;; saltglaze-theme.el --- Fired-clay accents on Loam's warm charcoal -*- lexical-binding: t; -*-
+;;; earthenware-theme.el --- Fired-clay accents on Loam's warm charcoal -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2018 by Sunil
 
@@ -38,9 +38,9 @@
            (and file (expand-file-name "loam-common"
                                        (file-name-directory file)))))
 
-(deftheme saltglaze "Fired-clay accents on Loam's warm charcoal.")
+(deftheme earthenware "Fired-clay accents on Loam's warm charcoal.")
 
-(defconst saltglaze-palette
+(defconst earthenware-palette
   '(
     ;; Neutrals
     (bg-deep         . "#241F1C")
@@ -121,15 +121,15 @@
     (term-bright-cyan    . "#BFE3D7")
     (term-bright-white   . "#F3EBD4")
     )
-  "Palette for the `saltglaze' theme, as (ROLE . COLOR).")
+  "Palette for the `earthenware' theme, as (ROLE . COLOR).")
 
-(loam-common-apply 'saltglaze saltglaze-palette)
+(loam-common-apply 'earthenware earthenware-palette)
 
 ;;;###autoload
 (when load-file-name
   (add-to-list 'custom-theme-load-path
                (file-name-as-directory (file-name-directory load-file-name))))
 
-(provide-theme 'saltglaze)
+(provide-theme 'earthenware)
 
-;;; saltglaze-theme.el ends here
+;;; earthenware-theme.el ends here

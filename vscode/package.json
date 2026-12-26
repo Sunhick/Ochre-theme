@@ -38,9 +38,9 @@
         "path": "./themes/loam-color-theme.json"
       },
       {
-        "label": "Saltglaze",
+        "label": "Earthenware",
         "uiTheme": "vs-dark",
-        "path": "./themes/saltglaze-color-theme.json"
+        "path": "./themes/earthenware-color-theme.json"
       }
     ]
   }

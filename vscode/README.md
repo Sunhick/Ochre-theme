@@ -5,7 +5,7 @@ surfaces, warm cream text, and matte earthy accents. Body text
 is about 10:1 against the background, syntax accents are 7.1 to 9.8:1 and
 comments are about 5:1.
 
-The extension also includes **Saltglaze**: Loam's surfaces with warmer
+The extension also includes **Earthenware**: Loam's surfaces with warmer
 fired-clay accents (terracotta keywords, amber functions, teal strings, khaki
 types, rose constants, blue parameters), checked against the same contrast
 and color-blindness targets.
@@ -94,9 +94,9 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 Accent steps: `tint` at L 0.340 and `muted` at L 0.435 for every hue; `soft` -0.120 and `strong` +0.070 from each accent's base lightness.
 
-#### Saltglaze (dark)
+#### Earthenware (dark)
 
-![Saltglaze palette](https://raw.githubusercontent.com/Sunhick/midnight-theme/master/assets/palette-saltglaze.png)
+![Earthenware palette](https://raw.githubusercontent.com/Sunhick/midnight-theme/master/assets/palette-earthenware.png)
 
 Contrast is the WCAG 2 ratio against `bg`.
 

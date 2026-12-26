@@ -12,6 +12,9 @@
 - Less blue light: warmer text and page colors and grayer blues.
 - Accessibility: text keeps 4.5:1 contrast on selections, search matches
   and diffs; line numbers reach 4.5:1; focus outlines and input borders 3:1.
+- Debug, testing, symbol and chart icons, menus, notifications and the merge
+  editor use the palette instead of VS Code's default blues and yellows.
+- Ochre: softer text, to avoid glare at night.
 - Colors for diffs, git commits, doc comments, docstrings, Markdown lists,
   quotes and links, config keys and CSS selectors.
 - Terminal black is visible on the terminal background.

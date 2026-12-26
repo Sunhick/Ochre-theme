@@ -41,8 +41,8 @@ OCHRE = {
         "#958C79",  # faint: line numbers
         "#A29985",  # comment
         "#B3A992",  # fg-dim: operators
-        "#E9DEC6",  # fg
-        "#F7ECD4",  # fg-bright
+        "#DBD0B9",  # fg
+        "#E9DDC5",  # fg-bright
     ],
     "accents": {
         "ochre":     "#EDB960",
@@ -56,15 +56,15 @@ OCHRE = {
     "accent_steps": {
         "tint":   (0.350, 0.40),
         "muted":  (0.400, 0.55),
-        "soft":   (-0.120, 0.85),
+        "soft":   (-0.085, 0.85),
         "strong": (0.085, 0.85),
     },
     # Diff lines differ in lightness as well as hue, for color blindness.
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018},
-    "syntax_text": {"comment-text": "#ADA490", "property-text": "#D2C8B1"},
+    "syntax_text": {"comment-text": "#ADA490", "property-text": "#CBC0A9"},
     "ui": {
         "ui-panel":     "#151E18",   # sidebar, panel, terminal
-        "ui-text":      "#D2C8B1",   # sidebar and widget text
+        "ui-text":      "#CBC0A9",   # sidebar and widget text
         "ui-label":     "#A99F88",   # section titles, status bar
         "ui-muted":     "#9C937F",   # inactive icons, placeholders
         "ui-disabled":  "#867E6B",   # disabled and git-ignored items
@@ -81,13 +81,13 @@ OCHRE = {
     "terminal": {
         "term-black": "#475049",
         "term-bright-black": "#9C937F",
-        "term-white": "#D2C8B1",
-        "term-bright-white": "#F7ECD4",
+        "term-white": "#CBC0A9",
+        "term-bright-white": "#E9DDC5",
     },
     "terminal_ui": {
         "background": "#151E18",
         "cursor-text": "#101913",
-        "selection-foreground": "#E9DEC6",
+        "selection-foreground": "#DBD0B9",
     },
 }
 
@@ -104,7 +104,7 @@ OCHRE_LIGHT = {
         "#F4E1C5",  # bg
         "#EBD7BA",  # bg-hl
         "#EBD7BA",  # bg-raised
-        "#DAC6A9",  # region
+        "#DFCBAE",  # region
         "#CDB99C",  # border
         "#B0A093",  # guide
         "#706156",  # faint
@@ -125,7 +125,7 @@ OCHRE_LIGHT = {
     "accent_steps": {
         "tint":   (0.905, 0.35),
         "muted":  (0.850, 0.60),
-        "soft":   (0.080, 0.95),
+        "soft":   (0.045, 0.95),
         "strong": (-0.090, 0.95),
     },
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018},
@@ -138,7 +138,7 @@ OCHRE_LIGHT = {
         "ui-disabled":  "#7E6E62",
         "ui-control":   "#82715E",   # input borders, scrollbar
         "ui-divider":   "#D9C5A8",
-        "ui-guide":     "#DECAAD",
+        "ui-guide":     "#DFCBAE",
         "ui-hover":     "#E9D5B8",
         "ui-inactive":  "#E2CEB1",
         "ui-button":    "#D6C2A5",

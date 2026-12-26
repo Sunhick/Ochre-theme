@@ -133,8 +133,8 @@
     (lisp-extra-font-lock-backquote :foreground sienna :weight bold)
     (lisp-extra-font-lock-quoted :foreground madder)
     (lisp-extra-font-lock-special-variable-name :foreground fg :slant italic)
-    (paren-face :foreground guide)
-    (parenthesis :foreground guide)
+    (paren-face :foreground faint)
+    (parenthesis :foreground faint)
 
     ;; Markup: tags take the keyword color and attributes the property
     ;; color, as in VS Code.
@@ -245,9 +245,9 @@
     (magit-dimmed :foreground faint)
     (magit-log-author :foreground madder-soft)
     (magit-log-date :foreground comment)
-    (magit-diff-added :background lichen-tint :foreground lichen-soft :extend t)
+    (magit-diff-added :background lichen-tint :foreground lichen :extend t)
     (magit-diff-added-highlight :background lichen-tint :foreground lichen :extend t)
-    (magit-diff-removed :background cinnabar-tint :foreground cinnabar-soft :extend t)
+    (magit-diff-removed :background cinnabar-tint :foreground cinnabar :extend t)
     (magit-diff-removed-highlight :background cinnabar-tint :foreground cinnabar :extend t)
     (magit-diff-context :foreground comment :extend t)
     (magit-diff-context-highlight :background bg-hl :foreground fg-dim :extend t)

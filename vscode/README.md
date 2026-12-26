@@ -47,20 +47,20 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `faint` | `#958C79` | 0.643 / 0.029 / 86° | 4.8:1 | Line numbers, inlay hints |
 | `comment` | `#A29985` | 0.685 / 0.030 / 87° | 5.7:1 | Inactive tabs, hints, secondary labels |
 | `fg-dim` | `#B3A992` | 0.737 / 0.034 / 87° | 6.9:1 | Docs, operators, punctuation |
-| `fg` | `#E9DEC6` | 0.903 / 0.034 / 86° | 12.1:1 | Body text |
-| `fg-bright` | `#F7ECD4` | 0.945 / 0.034 / 86° | 13.8:1 | Emphasis, selected items |
+| `fg` | `#DBD0B9` | 0.860 / 0.033 / 85° | 10.5:1 | Body text |
+| `fg-bright` | `#E9DDC5` | 0.901 / 0.035 / 85° | 12.0:1 | Emphasis, selected items |
 
 | Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
 |--------|-----------------|---|---|---|---|---|----------|----------|
-| `ochre` | 0.815 / 0.122 / 79° | `#48371B` | `#5B4318` | `#C0954C` | `#EDB960` | `#FED89A` | 9.0:1 | Keywords, tags, headings, warnings, cursor, UI accent |
-| `verdigris` | 0.764 / 0.078 / 183° | `#28403C` | `#2C4F49` | `#5D9B91` | `#77C3B7` | `#9DDCD1` | 7.9:1 | Functions, methods, builtins, decorators |
-| `lichen` | 0.806 / 0.078 / 121° | `#3D422F` | `#495035` | `#94A172` | `#B8C88F` | `#D4E3B2` | 9.0:1 | Strings, additions |
-| `woad` | 0.717 / 0.041 / 245° | `#333C43` | `#3E4953` | `#6F8293` | `#8FA7BC` | `#ADC1D3` | 6.5:1 | Types, classes, namespaces, links, info |
-| `madder` | 0.735 / 0.095 / 355° | `#4B323B` | `#5E3C49` | `#AB7087` | `#D990AC` | `#EFAFC7` | 6.6:1 | Numbers, constants, enum members |
-| `sienna` | 0.754 / 0.090 / 55° | `#493629` | `#5D402D` | `#AF7E5D` | `#DCA077` | `#F2BD9A` | 7.2:1 | Escapes, regex, macros, search matches, bold |
-| `cinnabar` | 0.734 / 0.135 / 27° | `#4E2A26` | `#65322D` | `#C0675E` | `#F2857A` | `#FFAAA0` | 6.5:1 | Errors, deletions |
+| `ochre` | 0.815 / 0.122 / 79° | `#48371B` | `#5B4318` | `#CBA058` | `#EDB960` | `#FED89A` | 9.0:1 | Keywords, tags, headings, warnings, cursor, UI accent |
+| `verdigris` | 0.764 / 0.078 / 183° | `#28403C` | `#2C4F49` | `#67A69C` | `#77C3B7` | `#9DDCD1` | 7.9:1 | Functions, methods, builtins, decorators |
+| `lichen` | 0.806 / 0.078 / 121° | `#3D422F` | `#495035` | `#9FAC7D` | `#B8C88F` | `#D4E3B2` | 9.0:1 | Strings, additions |
+| `woad` | 0.717 / 0.041 / 245° | `#333C43` | `#3E4953` | `#798D9E` | `#8FA7BC` | `#ADC1D3` | 6.5:1 | Types, classes, namespaces, links, info |
+| `madder` | 0.735 / 0.095 / 355° | `#4B323B` | `#5E3C49` | `#B77A91` | `#D990AC` | `#EFAFC7` | 6.6:1 | Numbers, constants, enum members |
+| `sienna` | 0.754 / 0.090 / 55° | `#493629` | `#5D402D` | `#BA8866` | `#DCA077` | `#F2BD9A` | 7.2:1 | Escapes, regex, macros, search matches, bold |
+| `cinnabar` | 0.734 / 0.135 / 27° | `#4E2A26` | `#65322D` | `#CB7269` | `#F2857A` | `#FFAAA0` | 6.5:1 | Errors, deletions |
 
-Accent steps: `tint` at L 0.350 and `muted` at L 0.400 for every hue; `soft` -0.120 and `strong` +0.085 from each accent's base lightness.
+Accent steps: `tint` at L 0.350 and `muted` at L 0.400 for every hue; `soft` -0.085 and `strong` +0.085 from each accent's base lightness.
 
 #### Ochre Light (light)
 
@@ -74,7 +74,7 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `bg` | `#F4E1C5` | 0.918 / 0.042 / 78° | 1.0:1 | Editor background |
 | `bg-hl` | `#EBD7BA` | 0.888 / 0.044 / 77° | 1.1:1 | Current line, inputs, header line |
 | `bg-raised` | `#EBD7BA` | 0.888 / 0.044 / 77° | 1.1:1 | Popups, mode line, tooltips |
-| `region` | `#DAC6A9` | 0.836 / 0.045 / 77° | 1.3:1 | Selection, matching paren |
+| `region` | `#DFCBAE` | 0.851 / 0.045 / 77° | 1.2:1 | Selection, matching paren |
 | `border` | `#CDB99C` | 0.795 / 0.046 / 77° | 1.5:1 | Borders, dividers, whitespace marks |
 | `guide` | `#B0A093` | 0.716 / 0.026 / 61° | 2.0:1 | Active indent guide, scrollbar thumb |
 | `faint` | `#706156` | 0.504 / 0.026 / 58° | 4.6:1 | Line numbers, inlay hints |
@@ -85,15 +85,15 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 | Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
 |--------|-----------------|---|---|---|---|---|----------|----------|
-| `ochre` | 0.437 / 0.092 / 75° | `#EDDDC8` | `#E4C9A6` | `#866027` | `#6F4900` | `#4F3302` | 6.2:1 | Keywords, tags, headings, warnings, cursor, UI accent |
-| `verdigris` | 0.397 / 0.066 / 186° | `#D0E5E2` | `#B2D7D2` | `#2D6862` | `#0B524C` | `#023833` | 7.1:1 | Functions, methods, builtins, decorators |
-| `lichen` | 0.446 / 0.063 / 135° | `#E0E9DA` | `#C9DAC1` | `#5C7350` | `#455C38` | `#2E4322` | 5.8:1 | Strings, additions |
-| `woad` | 0.454 / 0.069 / 251° | `#D4E1F0` | `#BAD0E9` | `#507092` | `#38597C` | `#224060` | 5.7:1 | Types, classes, namespaces, links, info |
-| `madder` | 0.425 / 0.111 / 353° | `#F5D6E2` | `#F2BCD2` | `#91496A` | `#7A3054` | `#5C193C` | 6.9:1 | Numbers, constants, enum members |
-| `sienna` | 0.383 / 0.088 / 43° | `#F2DAD0` | `#EDC3B2` | `#804831` | `#693118` | `#4D1A02` | 8.0:1 | Escapes, regex, macros, search matches, bold |
-| `cinnabar` | 0.477 / 0.150 / 23° | `#FBCDCA` | `#FDB1AD` | `#B84B4C` | `#A02E33` | `#7F121D` | 5.6:1 | Errors, deletions |
+| `ochre` | 0.437 / 0.092 / 75° | `#EDDDC8` | `#E4C9A6` | `#7B561B` | `#6F4900` | `#4F3302` | 6.2:1 | Keywords, tags, headings, warnings, cursor, UI accent |
+| `verdigris` | 0.397 / 0.066 / 186° | `#D0E5E2` | `#B2D7D2` | `#225E58` | `#0B524C` | `#023833` | 7.1:1 | Functions, methods, builtins, decorators |
+| `lichen` | 0.446 / 0.063 / 135° | `#E0E9DA` | `#C9DAC1` | `#526845` | `#455C38` | `#2E4322` | 5.8:1 | Strings, additions |
+| `woad` | 0.454 / 0.069 / 251° | `#D4E1F0` | `#BAD0E9` | `#466688` | `#38597C` | `#224060` | 5.7:1 | Types, classes, namespaces, links, info |
+| `madder` | 0.425 / 0.111 / 353° | `#F5D6E2` | `#F2BCD2` | `#863F60` | `#7A3054` | `#5C193C` | 6.9:1 | Numbers, constants, enum members |
+| `sienna` | 0.383 / 0.088 / 43° | `#F2DAD0` | `#EDC3B2` | `#753F28` | `#693118` | `#4D1A02` | 8.0:1 | Escapes, regex, macros, search matches, bold |
+| `cinnabar` | 0.477 / 0.150 / 23° | `#FBCDCA` | `#FDB1AD` | `#AC4042` | `#A02E33` | `#7F121D` | 5.6:1 | Errors, deletions |
 
-Accent steps: `tint` at L 0.905 and `muted` at L 0.850 for every hue; `soft` +0.080 and `strong` -0.090 from each accent's base lightness.
+Accent steps: `tint` at L 0.905 and `muted` at L 0.850 for every hue; `soft` +0.045 and `strong` -0.090 from each accent's base lightness.
 <!-- END GENERATED PALETTE -->
 
 ## Install from source

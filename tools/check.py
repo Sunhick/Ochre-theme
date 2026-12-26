@@ -10,8 +10,8 @@
   5. Harmony: the neutral ramp runs steadily from background to text,
      accents stay distinct, and the pairs that carry meaning stay distinct
      for protanopia, deuteranopia and tritanopia.
-  6. Low blue: backgrounds and body text stay warm enough to limit the blue
-     light a screen full of this theme gives off.
+  6. Low glare and low blue: text on dark is not too bright, and backgrounds
+     and body text stay warm enough to limit the blue light given off.
 
 Run after tools/build.py.  Exits non-zero on any failure.
 Usage: python3 tools/check.py
@@ -69,6 +69,9 @@ CONTROLS = [
     ("editor.findMatchBorder", "bg"), ("editor.wordHighlightStrongBorder", "bg"),
     ("editorBracketMatch.border", "bg"), ("tab.activeBorderTop", "bg"),
 ]
+# Most contrast for body text on dark: more looks like it glows at night.
+GLARE_MAX = {"fg": 11, "fg-bright": 12.5}
+
 # Most linear blue (0 to 1; white is 1) for (background, body text, accent).
 BLUE_MAX = {"dark": (0.03, 0.60, 0.52), "light": (0.58, 0.03, 0.22)}
 
@@ -138,6 +141,28 @@ ROLES = [
     ("elisp quoted symbol", "highlight-quoted-symbol", "constant.other.symbol.lisp"),
     ("link", "link", "markup.underline.link.markdown"),
 ]
+
+
+# Emacs faces that only draw lines, dots or fills, not text to read.
+DECORATIVE = re.compile(r"^(cursor|vertical-border|window-divider|fill-column|separator-line|"
+                        r"line-number-minor|whitespace-|highlight-indent|ansi-color-)")
+
+
+def emacs_pairs():
+    """(face, text role, background role) for every Emacs face with text."""
+    text = open(os.path.join(ROOT, "emacs", "ochre-common.el")).read()
+    body = text[text.index("(defconst ochre-common-faces"):text.index('"Face specs')]
+    pairs = []
+    for face, spec in re.findall(r"\n    \(([\w-]+)([^\n]*(?:\n {10,}[^\n]*)*)", body):
+        spec = re.sub(r":(?:box|underline) \([^)]*\)", "", spec)
+        fg = re.search(r":foreground ([\w-]+)", spec)
+        bg = re.search(r":background ([\w-]+)", spec)
+        if DECORATIVE.match(face) or not (fg or bg):
+            continue
+        pair = (fg[1] if fg else "fg", bg[1] if bg else "bg")
+        if pair[0] != pair[1]:           # same color twice is a solid block
+            pairs.append((face, *pair))
+    return pairs
 
 
 def over(color, bg):
@@ -246,6 +271,8 @@ def main():
         for key in HIGHLIGHTS:
             shade = over(theme["colors"][key], p["bg"])
             targets += [(n, p[n], key, shade, 4.5) for n in text]
+        targets += [(f"Emacs {face} ({a})", p[a], b, p[b], 4.5) for face, a, b in emacs_pairs()]
+        targets += [(n, p[n], "region", p["region"], 4.5) for n in text]
         for key, bg in CONTROLS:
             targets.append((key, over(theme["colors"][key], p[bg]), bg, p[bg], 3))
         for k in keys:
@@ -284,7 +311,11 @@ def main():
             if d < DIFF_TINT_MIN:
                 failures.append(f"{v['id']}: diff line backgrounds are {d:.3f} for {kind}")
 
-        # 6. Low blue.
+        # 6. Low glare and low blue.
+        if v["kind"] == "dark":
+            for n, hi in GLARE_MAX.items():
+                if palette.ratio(p, n) > hi:
+                    failures.append(f"{v['id']}: {n} is {palette.ratio(p, n):.2f}:1 > {hi}, too glaring")
         bg_max, fg_max, accent_max = BLUE_MAX[v["kind"]]
         for n, hi in [("bg", bg_max), ("fg", fg_max),
                       *((n, accent_max) for n in names)]:

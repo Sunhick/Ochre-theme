@@ -1,8 +1,8 @@
 {
   "name": "ochre-theme",
   "displayName": "Ochre",
-  "description": "A soft twilight theme: matte fired-clay accents on a washed-out olive-gray.",
-  "version": "3.0.0",
+  "description": "Fired-clay accents on a soft olive-gray for the night, and on warm paper for the day.",
+  "version": "3.1.0",
   "publisher": "sunhick",
   "license": "MIT",
   "author": {
@@ -22,6 +22,7 @@
   "keywords": [
     "theme",
     "dark",
+    "light",
     "ochre",
     "earthy",
     "matte",
@@ -37,6 +38,11 @@
         "label": "Ochre",
         "uiTheme": "vs-dark",
         "path": "./themes/ochre-color-theme.json"
+      },
+      {
+        "label": "Ochre Light",
+        "uiTheme": "vs",
+        "path": "./themes/ochre-light-color-theme.json"
       }
     ]
   }

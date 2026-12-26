@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.1.0
+
+- New **Ochre Light** theme for daytime: the same hues, deepened, on warm
+  paper.
+- Ochre: brighter comments, line numbers, accents and inactive labels.
+- Ochre: errors are a cooler red, apart from keywords; types are a paler
+  khaki, apart from functions.
+- Colors for diffs, git commits, doc comments, docstrings, Markdown lists,
+  quotes and links, config keys and CSS selectors.
+- Terminal black is visible on the terminal background.
+
 ## 3.0.0
 
 - A single theme, **Ochre**: the Ochre & Basalt palette with its surfaces

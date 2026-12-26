@@ -1,23 +1,29 @@
 # Ochre for VS Code
 
-The Ochre & Basalt palette with its surfaces washed out: a soft olive-gray
-background (`#292926`), cool cream-gray text and fired-clay accents. Text,
-comments and accents are used exactly as given.
+Two themes with the same earthy, fired-clay accents: **Ochre**, on a soft
+olive-gray for the night, and **Ochre Light**, on warm paper for the day.
 
-| Role                                  | Color      |
-|---------------------------------------|------------|
-| Keywords, tags                        | Terracotta `#D17B58` |
-| Functions, cursor, active tab, badges | Amber `#DFAC68` |
-| Strings, links                        | Teal `#76A898` |
-| Types, classes, namespaces            | Khaki `#C9BA8D` |
-| Numbers, constants                    | Rose `#C47E93` |
-| Escapes, regex, macros                | Blue `#7E9BB8` |
-| Errors, deletions                     | Red `#D9665B` |
-| Comments (italic)                     | Gray `#807C73` |
+| Role                                             | Color      | Ochre     | Ochre Light |
+|--------------------------------------------------|------------|-----------|-------------|
+| Keywords, tags                                   | Terracotta | `#E58D62` | `#904527`   |
+| Functions, cursor, active tab, badges            | Amber      | `#E0AD67` | `#905E00`   |
+| Strings                                          | Teal       | `#80B5A2` | `#2E6C60`   |
+| Types, classes, namespaces                       | Khaki      | `#CBC09B` | `#6F6040`   |
+| Numbers, constants                               | Rose       | `#D08BAB` | `#995177`   |
+| Escapes, regex, macros                           | Blue       | `#85A2C2` | `#4F6888`   |
+| Errors, deletions                                | Red        | `#E8747B` | `#AE414B`   |
+| Comments (italic)                                | Gray       | `#938F86` | `#67635A`   |
 
-Body text is 11.1:1 against the background. Because the colors were made for
-a darker background, errors (4.2:1) and comments (3.5:1) are below the usual
-4.5:1 target and line numbers (2.0:1) below 3:1; they are kept as given.
+## Follow the system appearance
+
+To switch between the two with your system's light and dark mode, add this
+to `settings.json`:
+
+```json
+"window.autoDetectColorScheme": true,
+"workbench.preferredDarkColorTheme": "Ochre",
+"workbench.preferredLightColorTheme": "Ochre Light"
+```
 
 ## Palette
 
@@ -37,24 +43,58 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `region` | `#3C3C37` | 0.354 / 0.008 / 107° | 1.3:1 | Selection, matching paren |
 | `border` | `#464640` | 0.392 / 0.010 / 107° | 1.5:1 | Borders, dividers, whitespace marks |
 | `guide` | `#565750` | 0.454 / 0.011 / 113° | 2.0:1 | Active indent guide, scrollbar thumb |
-| `faint` | `#595750` | 0.456 / 0.011 / 94° | 2.0:1 | Line numbers, inlay hints |
-| `comment` | `#807C73` | 0.587 / 0.014 / 87° | 3.5:1 | Comments (italic) |
+| `faint` | `#74726B` | 0.552 / 0.011 / 94° | 3.0:1 | Line numbers, inlay hints |
+| `comment` | `#938F86` | 0.651 / 0.014 / 87° | 4.5:1 | Comments (italic) |
 | `fg-dim` | `#B0ABA0` | 0.742 / 0.017 / 86° | 6.4:1 | Docs, operators, punctuation |
 | `fg` | `#E2E1D9` | 0.908 / 0.011 / 101° | 11.1:1 | Body text |
 | `fg-bright` | `#F0EFE9` | 0.951 / 0.008 / 99° | 12.7:1 | Emphasis, selected items |
 
 | Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
 |--------|-----------------|---|---|---|---|---|----------|----------|
-| `rose` | 0.647 / 0.147 / 27° | `#52302C` | `#743731` | `#A74A41` | `#D9665B` | `#E78378` | 4.2:1 | Errors, deletions |
-| `clay` | 0.669 / 0.118 / 43° | `#4D3329` | `#6C3E2B` | `#A25C40` | `#D17B58` | `#E09577` | 4.6:1 | Keywords, tags, prompts |
-| `copper` | 0.707 / 0.079 / 140° | `#333E30` | `#3E5239` | `#688660` | `#87AD7E` | `#A1C198` | 5.8:1 | Builtins, macros, decorators, escapes, self |
-| `amber` | 0.790 / 0.062 / 92° | `#3F3A2D` | `#534B34` | `#A19570` | `#C9BA8D` | `#DDD1AA` | 7.6:1 | Types, classes, warnings, cursor, headings |
-| `moss` | 0.777 / 0.104 / 73° | `#463825` | `#604622` | `#B28952` | `#DFAC68` | `#F1C48B` | 7.1:1 | Functions and methods |
-| `sage` | 0.691 / 0.058 / 173° | `#303E39` | `#38524A` | `#598275` | `#76A898` | `#92BCAE` | 5.4:1 | Strings, additions |
-| `slate` | 0.678 / 0.054 / 249° | `#333C44` | `#3E4E5D` | `#5F778E` | `#7E9BB8` | `#97B0C9` | 5.0:1 | Parameters, properties, links, info |
-| `plum` | 0.672 / 0.090 / 0° | `#49343A` | `#643F4A` | `#975F70` | `#C47E93` | `#D597A9` | 4.7:1 | Numbers, constants, enum members |
+| `rose` | 0.695 / 0.144 / 18° | `#502A2C` | `#673033` | `#B6575D` | `#E8747B` | `#FC969A` | 5.0:1 | Errors, deletions |
+| `clay` | 0.726 / 0.122 / 46° | `#503224` | `#653C28` | `#B56D4A` | `#E58D62` | `#FAAC87` | 5.8:1 | Keywords, tags, prompts |
+| `copper` | 0.716 / 0.087 / 132° | `#343E2B` | `#3E4D32` | `#6F885A` | `#8FAF76` | `#ADC897` | 5.9:1 | Terminal green, nested brackets and headings |
+| `amber` | 0.807 / 0.051 / 93° | `#3E3A2E` | `#4D4837` | `#A49A7C` | `#CBC09B` | `#E5DCBC` | 8.0:1 | Types, classes, namespaces |
+| `moss` | 0.780 / 0.106 / 74° | `#483721` | `#5A4322` | `#B38A51` | `#E0AD67` | `#F7CA8F` | 7.2:1 | Functions, builtins, headings, warnings, cursor, UI accent |
+| `sage` | 0.730 / 0.062 / 170° | `#31433D` | `#395249` | `#638E7F` | `#80B5A2` | `#A1CEBD` | 6.3:1 | Strings, additions |
+| `slate` | 0.702 / 0.057 / 251° | `#323C47` | `#3B4958` | `#667D97` | `#85A2C2` | `#A3BCD8` | 5.5:1 | Escapes, regex, macros, links, info |
+| `plum` | 0.716 / 0.093 / 350° | `#4A333D` | `#5D3C4B` | `#A36B85` | `#D08BAB` | `#E6A9C4` | 5.5:1 | Numbers, constants, enum members |
 
-These colors are used exactly as given and are not tuned to the contrast and color-blindness targets.
+Accent steps: `tint` at L 0.350 and `muted` at L 0.400 for every hue; `soft` -0.120 and `strong` +0.085 from each accent's base lightness.
+
+#### Ochre Light (light)
+
+![Ochre Light palette](https://raw.githubusercontent.com/Sunhick/midnight-theme/master/assets/palette-ochre-light.png)
+
+Contrast is the WCAG 2 ratio against `bg`.
+
+| Role | Hex | OKLCH L / C / H | Contrast | Used for |
+|------|-----|-----------------|----------|----------|
+| `bg-deep` | `#E5E1D4` | 0.909 / 0.018 / 93° | 1.2:1 | Sidebars, tab strip, status bar, code blocks |
+| `bg` | `#F4F1E8` | 0.958 / 0.012 / 92° | 1.0:1 | Editor background |
+| `bg-hl` | `#EBE7DB` | 0.928 / 0.017 / 92° | 1.1:1 | Current line, inputs, header line |
+| `bg-raised` | `#EBE7DB` | 0.928 / 0.017 / 92° | 1.1:1 | Popups, mode line, tooltips |
+| `region` | `#DCD6C5` | 0.876 / 0.024 / 91° | 1.3:1 | Selection, matching paren |
+| `border` | `#CFC9B8` | 0.836 / 0.024 / 91° | 1.5:1 | Borders, dividers, whitespace marks |
+| `guide` | `#B3AD9C` | 0.748 / 0.025 / 91° | 2.0:1 | Active indent guide, scrollbar thumb |
+| `faint` | `#8C8678` | 0.621 / 0.022 / 88° | 3.2:1 | Line numbers, inlay hints |
+| `comment` | `#67635A` | 0.501 / 0.015 / 87° | 5.3:1 | Comments (italic) |
+| `fg-dim` | `#57534A` | 0.443 / 0.015 / 87° | 6.8:1 | Docs, operators, punctuation |
+| `fg` | `#35342E` | 0.324 / 0.010 / 99° | 11.1:1 | Body text |
+| `fg-bright` | `#1F1F1B` | 0.238 / 0.007 / 107° | 14.6:1 | Emphasis, selected items |
+
+| Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
+|--------|-----------------|---|---|---|---|---|----------|----------|
+| `rose` | 0.528 / 0.142 / 18° | `#FACECE` | `#FCB3B4` | `#C65C63` | `#AE414B` | `#8D2834` | 5.1:1 | Errors, deletions |
+| `clay` | 0.480 / 0.110 / 42° | `#F7D8CC` | `#F5C0AC` | `#A75E42` | `#904527` | `#722D0F` | 6.1:1 | Keywords, tags, prompts |
+| `copper` | 0.511 / 0.080 / 136° | `#D8E4D2` | `#C0D5B6` | `#69885A` | `#517142` | `#39572C` | 4.9:1 | Terminal green, nested brackets and headings |
+| `amber` | 0.495 / 0.051 / 86° | `#E5DFD3` | `#D7CDB8` | `#867758` | `#6F6040` | `#55472A` | 5.4:1 | Types, classes, namespaces |
+| `moss` | 0.524 / 0.111 / 73° | `#F0DCC4` | `#E9C89E` | `#A7762F` | `#905E00` | `#6F4700` | 4.9:1 | Functions, builtins, headings, warnings, cursor, UI accent |
+| `sage` | 0.487 / 0.067 / 179° | `#D5EAE5` | `#B7DCD3` | `#4A8377` | `#2E6C60` | `#155247` | 5.4:1 | Strings, additions |
+| `slate` | 0.511 / 0.059 / 255° | `#D7E1EE` | `#BFCFE5` | `#677F9F` | `#4F6888` | `#384F6C` | 5.1:1 | Escapes, regex, macros, links, info |
+| `plum` | 0.533 / 0.107 / 348° | `#F4D6E4` | `#EFBDD5` | `#B16A8E` | `#995177` | `#7B395D` | 4.9:1 | Numbers, constants, enum members |
+
+Accent steps: `tint` at L 0.905 and `muted` at L 0.850 for every hue; `soft` +0.080 and `strong` -0.090 from each accent's base lightness.
 <!-- END GENERATED PALETTE -->
 
 ## Install from source
@@ -62,7 +102,7 @@ These colors are used exactly as given and are not tuned to the contrast and col
 ```sh
 cd vscode
 npx @vscode/vsce package
-code --install-extension ochre-theme-3.0.0.vsix
+code --install-extension ochre-theme-3.1.0.vsix
 ```
 
-Then pick **Ochre** from *Preferences: Color Theme*.
+Then pick **Ochre** or **Ochre Light** from *Preferences: Color Theme*.

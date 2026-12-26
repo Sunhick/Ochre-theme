@@ -13,13 +13,13 @@ TERMINAL_UI = {
     "background": "bg",
     "foreground": "fg",
     "bold": "fg-bright",
-    "cursor": "amber",
+    "cursor": "moss",
     "cursor-text": "bg-deep",
     "selection-background": "region",
     "selection-foreground": "fg-bright",
     "link": "slate",
     "cursor-guide": "bg-hl",
-    "badge": "amber-soft",
+    "badge": "moss-soft",
 }
 
 
@@ -30,8 +30,6 @@ def ui(variant, p, key):
     exact = variant.get("terminal_ui", {})
     if key in exact:
         return exact[key].upper()
-    if key == "selection-background" and "background" in exact:
-        return p[TERMINAL_UI[key]]
     return p[TERMINAL_UI[key]]
 
 

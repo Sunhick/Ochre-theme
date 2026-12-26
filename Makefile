@@ -5,9 +5,9 @@
 #   make check      run the consistency checks
 #   make dist       build, check and write all release bundles to dist/
 #   make vsix       VS Code extension (.vsix)
-#   make chrome     Chrome theme (.zip, the Web Store upload format)
+#   make chrome     Chrome themes (.zip, the Web Store upload format)
 #   make emacs      Emacs theme (.tar.gz) after a warning-free byte-compile
-#   make terminals  Ghostty theme and iTerm2 preset
+#   make terminals  Ghostty themes and iTerm2 presets
 #   make screens    re-render the README screenshots
 #   make install-vscode   install the .vsix into VS Code
 #   make clean      remove dist/ and build leftovers
@@ -45,24 +45,27 @@ vsix: check
 
 chrome: check
 	@mkdir -p $(DIST)
-	rm -f $(DIST)/$(NAME)-chrome-$(VERSION).zip
+	rm -f $(DIST)/$(NAME)-chrome-$(VERSION).zip $(DIST)/$(NAME)-light-chrome-$(VERSION).zip
 	cd chrome/Ochre && zip -qr ../../$(DIST)/$(NAME)-chrome-$(VERSION).zip .
-	@echo "wrote $(DIST)/$(NAME)-chrome-$(VERSION).zip"
+	cd "chrome/Ochre Light" && zip -qr ../../$(DIST)/$(NAME)-light-chrome-$(VERSION).zip .
+	@echo "wrote $(DIST)/$(NAME)-chrome-$(VERSION).zip and $(DIST)/$(NAME)-light-chrome-$(VERSION).zip"
 
 emacs: check
 	@mkdir -p $(DIST)
 	$(EMACS) --batch -L emacs \
 	  --eval "(setq byte-compile-error-on-warn t)" \
-	  -f batch-byte-compile emacs/ochre-common.el emacs/ochre-theme.el
+	  -f batch-byte-compile emacs/ochre-common.el emacs/ochre-theme.el emacs/ochre-light-theme.el
 	rm -f emacs/*.elc
-	tar -czf $(DIST)/$(NAME)-emacs-$(VERSION).tar.gz -C emacs ochre-common.el ochre-theme.el
+	tar -czf $(DIST)/$(NAME)-emacs-$(VERSION).tar.gz -C emacs ochre-common.el ochre-theme.el ochre-light-theme.el
 	@echo "wrote $(DIST)/$(NAME)-emacs-$(VERSION).tar.gz"
 
 terminals: check
 	@mkdir -p $(DIST)
 	cp ghostty/Ochre $(DIST)/Ochre.ghostty
 	cp iterm/Ochre.itermcolors $(DIST)/Ochre.itermcolors
-	@echo "wrote $(DIST)/Ochre.ghostty and $(DIST)/Ochre.itermcolors"
+	cp "ghostty/Ochre Light" "$(DIST)/Ochre Light.ghostty"
+	cp "iterm/Ochre Light.itermcolors" "$(DIST)/Ochre Light.itermcolors"
+	@echo "wrote the Ghostty themes and iTerm2 presets to $(DIST)/"
 
 dist: vsix chrome emacs terminals
 	@ls -1 $(DIST)

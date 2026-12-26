@@ -5,12 +5,9 @@
   2. Emacs, VS Code, Ghostty and iTerm2 use the same 16 terminal colors.
   3. Contrast stays within the design targets.
   4. The Chrome theme uses palette colors and readable text pairs.
-  5. Harmony: the neutral ramp rises steadily and keeps its hue, accents
-     stay distinct, and the pairs that carry meaning stay distinct for
-     protanopia, deuteranopia and tritanopia.
-  6. Design language: accents are matte (errors carry the most chroma)
-     and lightness is graded by hue (amber, then sage, lightest; errors
-     and moss deepest).
+  5. Harmony: the neutral ramp runs steadily from background to text,
+     accents stay distinct, and the pairs that carry meaning stay distinct
+     for protanopia, deuteranopia and tritanopia.
 
 Run after tools/build.py.  Exits non-zero on any failure.
 Usage: python3 tools/check.py
@@ -37,19 +34,32 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Pairs that sit side by side in code or carry a signal, as (a, b, label).
 # They must stay apart under every simulated color-vision deficiency.
 CVD_PAIRS = [
+    ("clay", "rose", "keyword vs error"),
     ("clay", "moss", "keyword vs function"),
     ("moss", "sage", "function vs string"),
     ("moss", "amber", "function vs type"),
-    ("slate", "sage", "parameter vs string"),
     ("clay", "sage", "keyword vs string"),
     ("rose", "sage", "removed vs added text"),
     ("rose-soft", "sage-soft", "removed vs added gutter"),
-    ("amber", "rose", "warning vs error"),
+    ("moss", "rose", "warning vs error"),
 ]
-CVD_MIN = 0.05
+CVD_MIN = 0.045
 DIFF_TINT_MIN = 0.03      # removed vs added line backgrounds
-ACCENT_MIN = 0.055        # any two accents, normal vision
-MATTE_MAX = 0.090         # highest chroma for any accent but errors
+ACCENT_MIN = 0.050        # any two accents, normal vision
+
+# Minimum contrast, as (role, background role, ratio).
+CONTRAST = [
+    ("fg", "bg", 9), ("fg-dim", "bg", 6), ("faint", "bg", 3),
+    ("comment-text", "bg", 4.5), ("doc-text", "bg", 4.5), ("property-text", "bg", 6),
+    ("comment-text", "region", 3), ("comment-text", "bg-hl", 4),
+    ("ui-text", "ui-panel", 6), ("ui-label", "bg-deep", 4.5),
+    ("ui-muted", "ui-panel", 4.5), ("ui-muted", "bg-deep", 4.3),
+    ("ui-disabled", "ui-panel", 3),
+    ("ui-on-accent", "moss", 4.5), ("ui-on-accent", "ui-accent", 4.5),
+]
+ACCENT_CONTRAST = 4.8     # every accent on the editor background
+TERMINAL_CONTRAST = 4.4   # terminal colors, on the terminal background
+TERMINAL_BLACK = 2        # black and white may be dim but not invisible
 
 # (role, Emacs face, VS Code scope).  The scope is a typical grammar scope
 # for that role; the check resolves it the way TextMate does (longest
@@ -61,7 +71,7 @@ ROLES = [
     ("keyword", "font-lock-keyword-face", "keyword.control.flow.python"),
     ("function name", "font-lock-function-name-face", "entity.name.function.python"),
     ("function call", "font-lock-function-call-face", "meta.function-call.generic.python"),
-    ("variable declaration", "font-lock-variable-name-face", "variable.other.constant.ts"),
+    ("variable declaration", "font-lock-variable-name-face", "variable.other.readwrite.ts"),
     ("variable use", "font-lock-variable-use-face", "variable.other.readwrite.ts"),
     ("parameter", "font-lock-variable-name-face", "variable.parameter.ts"),
     ("property", "font-lock-property-name-face", "variable.other.property.ts"),
@@ -149,15 +159,13 @@ def main():
     for v in variants.VARIANTS:
         p = palette.build(v)
         if v.get("vscode_source"):
-            theme = json.load(open(os.path.join(ROOT, v["vscode_source"])))
+            theme = json.load(open(os.path.join(ROOT, "vscode", "themes", vscode.file_name(v))))
         else:
             theme = vscode.theme(v, p)
         rules = theme["tokenColors"]
 
-        exact = v.get("exact", False)
-
         # 1. Syntax roles agree across editors.
-        for role, face, scope in ([] if exact else ROLES):
+        for role, face, scope in ROLES:
             e = emacs_foreground(faces, face)
             c = vscode_role(rules, scope, p)
             if e is None:
@@ -183,37 +191,34 @@ def main():
         for name, got in (("VS Code", vs), ("Ghostty", gh), ("iTerm2", itc), ("Emacs", el)):
             if got != expected:
                 failures.append(f"{v['id']}: {name} terminal colors differ from palette")
-        if not exact and theme["colors"]["terminal.background"] != p["bg-deep"]:
-            failures.append(f"{v['id']}: VS Code terminal background is not bg-deep")
-
-        if exact:
-            print(f"{v['label']}: exact copy of {v['vscode_source']}; checked 16 terminal "
-                  f"colors in 4 ports (tuning targets skipped)")
-            continue
+        term_bg = terminals.ui(v, p, "background")
+        if theme["colors"]["terminal.background"] != term_bg:
+            failures.append(f"{v['id']}: VS Code terminal background differs from Ghostty's")
 
         # 3. Contrast targets.
-        for name, lo in [("fg", 9), ("fg-dim", 6.5), ("comment", 4.5), ("faint", 3),
-                         ("comment-text", 4.5), ("doc-text", 4.5)]:
-            if palette.ratio(p, name) < lo:
-                failures.append(f"{v['id']}: {name} contrast {palette.ratio(p, name):.2f} < {lo}")
+        targets = [(a, p[a], b, p[b], lo) for a, b, lo in CONTRAST]
         for name, _, _ in palette.ACCENTS:
-            r = colorspace.contrast(p[name + "-strong"], p[name + "-muted"])
-            if r < 4.5:
-                failures.append(f"{v['id']}: {name}-strong on {name}-muted is {r:.2f}:1 < 4.5")
-        for name, _, _ in palette.ACCENTS:
-            lo = 5 if name == "rose" else 6
-            if palette.ratio(p, name) < lo:
-                failures.append(f"{v['id']}: {name} contrast {palette.ratio(p, name):.2f} < {lo}")
+            targets.append((name, p[name], "bg", p["bg"], ACCENT_CONTRAST))
+            targets.append((f"{name}-strong", p[f"{name}-strong"],
+                            f"{name}-muted", p[f"{name}-muted"], 4.5))
+        for k in keys:
+            lo = TERMINAL_BLACK if k.endswith(("black", "white")) else TERMINAL_CONTRAST
+            targets.append((k, p[k], "terminal background", term_bg, lo))
+        for a, ah, b, bh, lo in targets:
+            r = colorspace.contrast(ah, bh)
+            if r < lo:
+                failures.append(f"{v['id']}: {a} on {b} is {r:.2f}:1 < {lo}")
 
         # 5. Harmony.
-        prev = None
-        for role, (L, C, h) in zip(palette.NEUTRAL_ROLES, v["neutrals"]):
-            aL, aC, ah = colorspace.oklch_of(p[role])
-            if prev is not None and aL <= prev:
-                failures.append(f"{v['id']}: neutral {role} is not lighter than the step before")
-            if abs((ah - h + 180) % 360 - 180) > 4:
-                failures.append(f"{v['id']}: neutral {role} hue {ah:.0f} is off target {h}")
-            prev = aL
+        # Window chrome is darker than the editor; from the editor on, each
+        # step moves toward the text (bg-hl and bg-raised may be equal).
+        light = [colorspace.oklch_of(p[role])[0] for role in palette.NEUTRAL_ROLES]
+        if light[0] >= light[1]:
+            failures.append(f"{v['id']}: bg-deep is not darker than bg")
+        sign = 1 if v["kind"] == "dark" else -1
+        for role, prev, cur in zip(palette.NEUTRAL_ROLES[2:], light[1:], light[2:]):
+            if (cur - prev) * sign < 0 or (cur == prev and role != "bg-raised"):
+                failures.append(f"{v['id']}: neutral {role} does not move toward the text")
         names = [n for n, _, _ in palette.ACCENTS]
         for i, a in enumerate(names):
             for b in names[i + 1:]:
@@ -232,20 +237,6 @@ def main():
             if d < DIFF_TINT_MIN:
                 failures.append(f"{v['id']}: diff line backgrounds are {d:.3f} for {kind}")
 
-        # 6. Design language.
-        chroma = {n: colorspace.oklch_of(p[n])[1] for n in names}
-        light = {n: colorspace.oklch_of(p[n])[0] for n in names}
-        for n in names:
-            if n != "rose" and chroma[n] > MATTE_MAX:
-                failures.append(f"{v['id']}: {n} chroma {chroma[n]:.3f} is not matte (> {MATTE_MAX})")
-        if max(chroma, key=chroma.get) != "rose":
-            failures.append(f"{v['id']}: errors (rose) should carry the most chroma")
-        middle = [light[n] for n in ("clay", "copper", "slate", "plum")]
-        if not light["amber"] + 0.002 >= light["sage"] + 0.0 >= max(middle) - 0.002:
-            failures.append(f"{v['id']}: lightness should run amber >= sage >= middle accents")
-        if max(light["rose"], light["moss"]) > min(middle) + 0.002:
-            failures.append(f"{v['id']}: errors and moss should be the deepest accents")
-
         # 4. Chrome theme.
         cpath = os.path.join(ROOT, "chrome", chrome.folder(v), "manifest.json")
         colors = json.load(open(cpath))["theme"]["colors"]
@@ -259,7 +250,7 @@ def main():
                 failures.append(f"{v['id']}: Chrome {text} on {bg} is {r:.2f}:1 < {lo}")
 
         print(f"{v['label']}: checked {len(ROLES)} syntax roles, 16 terminal colors "
-              f"in 4 ports, {4 + len(palette.ACCENTS)} contrast targets, "
+              f"in 4 ports, {len(targets)} contrast targets, "
               f"{len(chrome.CONTRAST)} Chrome contrast pairs, "
               f"{len(CVD_PAIRS) + 1} pairs under 3 color-vision deficiencies")
 

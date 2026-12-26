@@ -1,9 +1,8 @@
 """Palette roles shared by every Ochre variant.
 
-A variant (tools/variants.py) says how light, how saturated and, for
-neutrals, which hue each step is.  The roles below and the accent hues are
-the same for every variant, so editor templates are written once against
-role names.
+A variant (tools/variants.py) gives the color of each step.  The roles
+below are the same for every variant, so editor templates are written once
+against role names.
 
 Neutral roles, from the editor's background toward its text:
 
@@ -38,32 +37,30 @@ NEUTRAL_ROLES = [
 
 ACCENT_STEPS = ["tint", "muted", "soft", "base", "strong"]
 
-# (name, OKLCH hue, role).  Warm earthy hues: keywords in the red family,
-# functions yellow-green, strings green, types yellow, constants mauve,
-# builtins and special characters orange, properties a muted blue.  Each hue
-# keeps its meaning in every editor and every language.
+# (name, default OKLCH hue, role).  The names are historical: moss is the
+# amber UI accent, amber is khaki, copper is green.  Each one keeps its
+# meaning in every editor and every language.
 ACCENTS = [
     ("rose",  28, "Errors, deletions"),
     ("clay",   4, "Keywords, tags, prompts"),
-    ("copper",  56, "Builtins, macros, decorators, escapes, self"),
-    ("amber",  84, "Types, classes, warnings, cursor, headings"),
-    ("moss", 110, "Functions and methods"),
+    ("copper",  56, "Terminal green, nested brackets and headings"),
+    ("amber",  84, "Types, classes, namespaces"),
+    ("moss", 110, "Functions, builtins, headings, warnings, cursor, UI accent"),
     ("sage", 160, "Strings, additions"),
-    ("slate", 225, "Parameters, properties, links, info"),
+    ("slate", 225, "Escapes, regex, macros, links, info"),
     ("plum", 305, "Numbers, constants, enum members"),
 ]
 
 
 # Terminal ANSI colors, shared by Emacs, VS Code, Ghostty and iTerm2 so every
-# terminal shows the same 16 colors.  Green is the yellow-green moss and
-# cyan is sage, so terminal greens match the editor's functions and strings.  Bright colors are each accent's strong
-# step.  Black is `faint` rather than a surface color, so text printed in
-# black stays readable.
+# terminal shows the same 16 colors.  Bright colors are each accent's strong
+# step.  Variants set black and white themselves: neither may vanish into
+# the terminal background.
 TERMINAL = [
     ("black", "faint", "comment"),
     ("red", "rose", "rose-strong"),
-    ("green", "moss", "moss-strong"),
-    ("yellow", "amber", "amber-strong"),
+    ("green", "copper", "copper-strong"),
+    ("yellow", "moss", "moss-strong"),
     ("blue", "slate", "slate-strong"),
     ("magenta", "plum", "plum-strong"),
     ("cyan", "sage", "sage-strong"),
@@ -72,7 +69,7 @@ TERMINAL = [
 
 
 # Syntax text roles and the neutral each one falls back to.
-SYNTAX_TEXT = {"comment-text": "comment", "doc-text": "fg-dim"}
+SYNTAX_TEXT = {"comment-text": "comment", "doc-text": "fg-dim", "property-text": "fg"}
 
 
 def terminal_keys():
@@ -120,10 +117,11 @@ def build(variant):
     for role, default in SYNTAX_TEXT.items():
         spec = variant.get("syntax_text", {}).get(role)
         p[role] = (spec.upper() if isinstance(spec, str) else oklch(*spec)) if spec else p[default]
-    exact_terminal = variant.get("terminal")      # optional 16 exact colors
-    for i, (name, normal, bright) in enumerate(TERMINAL):
-        p[f"term-{name}"] = exact_terminal[i].upper() if exact_terminal else p[normal]
-        p[f"term-bright-{name}"] = exact_terminal[i + 8].upper() if exact_terminal else p[bright]
+    for name, normal, bright in TERMINAL:
+        p[f"term-{name}"] = p[normal]
+        p[f"term-bright-{name}"] = p[bright]
+    p.update(variant.get("terminal", {}))
+    p.update(variant.get("ui", {}))
     return p
 
 

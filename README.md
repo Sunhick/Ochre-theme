@@ -1,9 +1,12 @@
 ### Ochre theme
 
-A soft twilight theme for Emacs, VS Code, Ghostty, iTerm2 and Chrome, made
-for long sessions at night. It is the Ochre & Basalt palette with its
-surfaces washed out: a soft olive-gray basalt, cool cream-gray text, and
-fired-clay accents in terracotta, amber, teal, khaki, rose and blue.
+Two earthy themes for Emacs, VS Code, Ghostty, iTerm2 and Chrome, with
+fired-clay accents in terracotta, amber, teal, khaki, rose and blue:
+
+- **Ochre**, a soft olive-gray basalt for long sessions at night.
+- **Ochre Light**, warm paper for working in daylight.
+
+#### Ochre
 
 **Emacs**
 
@@ -17,6 +20,20 @@ fired-clay accents in terracotta, amber, teal, khaki, rose and blue.
 
 ![Ochre in Ghostty](assets/screenshot-ochre-ghostty.png)
 
+#### Ochre Light
+
+**Emacs**
+
+![Ochre Light in Emacs](assets/screenshot-ochre-light-emacs.png)
+
+**VS Code**
+
+![Ochre Light in VS Code](assets/screenshot-ochre-light-vscode.png)
+
+**Ghostty**
+
+![Ochre Light in Ghostty](assets/screenshot-ochre-light-ghostty.png)
+
 Screenshots are rendered from each tool's real output by
 `tools/screens/render.py`: Emacs's own fontification, VS Code's TextMate
 engine with its bundled grammars, and real `git` and `ls` output mapped
@@ -24,72 +41,61 @@ through the Ghostty theme.
 
 ### Design language
 
-Ochre keeps the Ochre & Basalt colors exactly as given and changes one
-thing: every background and border is lifted by the same OKLCH lightness
-step (+0.046). The rules below describe how the result is put together.
+Both themes share one set of rules and differ only in their colors.
 
-**Night first, washed out.** Nothing is pure black, pure white or neon. The
-editor sits at OKLCH lightness 0.280 (`#292926`), a softened, slightly
-washed-out depth: a soft gray rather than near-black, so the screen never
-feels like a hole in a dark room. Body text is about 11:1 against it.
+**One for the night, one for the day.** Nothing is pure black, pure white
+or neon. Ochre's editor is a soft gray (`#292926`) rather than near-black,
+so the screen never feels like a hole in a dark room. Ochre Light's is warm
+paper (`#F4F1E8`) rather than white, so it doesn't glare. Body text is
+about 11:1 on both.
 
-**Basalt surfaces.** Every surface is the same near-neutral olive-gray
-(hue about 100°) with very little chroma, so it never competes with the
-accents. Because the whole ramp moved by one step, the original spacing
-between surfaces is kept exactly.
-
-**Elevation by lightness.** Deeper is further back. Window chrome (activity
-bar, status bar, title bar) is the deepest surface (`#1E1F1D`), the sidebar
-and panels sit one step up (`#242421`), then the editor (`#292926`), and the
-current line, popups and menus are raised above it (`#32312D`). Selection
-(`#3C3C37`) is lighter than anything it can sit on.
-
-**Cool cream-gray text.** Text is a cool, slightly warm-gray cream
-(`#E2E1D9`), dimmed for operators and descriptions (`#B0ABA0`) and grayer
-still for comments (`#807C73`) and line numbers (`#595750`).
+**Quiet surfaces.** Every surface is a near-neutral olive-gray or paper
+tone with very little chroma, so it never competes with the accents. Window
+chrome is the darkest surface, then the sidebar and panels, then the
+editor. The current line, popups and selection step from the editor toward
+the text color.
 
 **Fired-clay accents.** The accents come from fired clay and earth
-pigments: terracotta, amber, teal, khaki, rose and a dusty blue. They are
-warm and earthy, with no neon, and carry more saturation than a pastel
-theme, so syntax reads clearly against the soft background.
+pigments. Ochre Light uses the same hues, deepened to read on paper.
 
-**Hue carries meaning.** Each color has one job:
+**Hue carries meaning.** Each color has one job, in every editor:
 
-| Color      | Hex       | Role                                  | Contrast |
-| ---------- | --------- | ------------------------------------- | -------- |
-| Text       | `#E2E1D9` | Body text, variables                  | 11.1:1   |
-| Terracotta | `#D17B58` | Keywords, tags, Markdown bold         | 4.6:1    |
-| Amber      | `#DFAC68` | Functions, cursor, active tab, badges | 7.1:1    |
-| Teal       | `#76A898` | Strings, links, added lines           | 5.4:1    |
-| Khaki      | `#C9BA8D` | Types, classes, namespaces            | 7.6:1    |
-| Rose       | `#C47E93` | Numbers, constants                    | 4.7:1    |
-| Blue       | `#7E9BB8` | Escapes, regex, macros, info          | 5.0:1    |
-| Red        | `#D9665B` | Errors, deleted lines                 | 4.2:1    |
-| Gray       | `#807C73` | Comments (italic)                     | 3.5:1    |
-| Dim gray   | `#595750` | Line numbers                          | 2.0:1    |
+| Color      | Ochre     | Contrast | Ochre Light | Contrast | Role                                            |
+| ---------- | --------- | -------- | ----------- | -------- | ----------------------------------------------- |
+| Text       | `#E2E1D9` | 11.1:1   | `#35342E`   | 11.1:1   | Body text, variables                            |
+| Terracotta | `#E58D62` | 5.8:1    | `#904527`   | 6.1:1    | Keywords, tags, Markdown bold                   |
+| Amber      | `#E0AD67` | 7.2:1    | `#905E00`   | 4.9:1    | Functions, headings, cursor, active tab, badges |
+| Teal       | `#80B5A2` | 6.3:1    | `#2E6C60`   | 5.4:1    | Strings, added lines                            |
+| Khaki      | `#CBC09B` | 8.0:1    | `#6F6040`   | 5.4:1    | Types, classes, namespaces                      |
+| Rose       | `#D08BAB` | 5.5:1    | `#995177`   | 4.9:1    | Numbers, constants                              |
+| Blue       | `#85A2C2` | 5.5:1    | `#4F6888`   | 5.1:1    | Escapes, regex, macros, info                    |
+| Red        | `#E8747B` | 5.0:1    | `#AE414B`   | 5.1:1    | Errors, deleted lines                           |
+| Gray       | `#938F86` | 4.5:1    | `#67635A`   | 5.3:1    | Comments (italic)                               |
+| Dim gray   | `#74726B` | 3.0:1    | `#8C8678`   | 3.2:1    | Line numbers                                    |
 
 Variables, parameters and properties stay in plain or slightly dimmed
-text, and operators and punctuation use the dimmed text color, so the
-accents only mark things worth noticing.
+text, and operators use the dimmed text color, so the accents only mark
+things worth noticing.
 
 **One accent for attention.** Amber is the UI accent: cursor, current line
 number, active tab and panel title, buttons, badges, progress bar and focus
-rings. Search matches use a terracotta tint so they stand apart from
-selection.
+rings. In VS Code, search matches use a terracotta tint so they stand apart
+from selection.
 
-**One palette, every tool.** Emacs, Ghostty, iTerm2 and Chrome use the same
-colors as the VS Code theme, and the 16 terminal colors are identical in
-Emacs, the VS Code terminal, Ghostty and iTerm2 (`tools/check.py` verifies
-this).
+**One palette, every tool.** Every port reads the same colors, and the 16
+terminal colors are identical in Emacs, the VS Code terminal, Ghostty and
+iTerm2. `tools/check.py` verifies this, and that syntax roles match between
+Emacs and VS Code.
 
-**Restrained type styles.** Italic is for comments and Markdown italics.
-Bold is for headings and Markdown bold. Everything else is regular weight.
+**Restrained type styles.** Italic is for comments, docs, quotes and
+Markdown italics. In code, bold is kept for warnings and errors.
 
-**Contrast, as given.** Contrast is the WCAG 2 ratio against the editor
-background. The colors were made for a darker background, so on the
-washed-out one several fall below the usual targets (4.5:1 for text, 3:1
-for line numbers), and the palette is not tuned for color blindness. Both
-are deliberate: the colors are kept exactly as given.
+**Checked contrast.** Contrast is the WCAG 2 ratio against the editor
+background. `tools/check.py` requires at least 4.5:1 for comments and
+accents and 3:1 for line numbers. It also checks that pairs that carry a
+signal (keywords and errors, functions and types, added and removed lines)
+stay distinct under simulated color blindness. Not every pair does: strings
+and numbers look alike with deuteranopia in Ochre.
 
 ### Color palette
 
@@ -109,30 +115,64 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `region` | `#3C3C37` | 0.354 / 0.008 / 107° | 1.3:1 | Selection, matching paren |
 | `border` | `#464640` | 0.392 / 0.010 / 107° | 1.5:1 | Borders, dividers, whitespace marks |
 | `guide` | `#565750` | 0.454 / 0.011 / 113° | 2.0:1 | Active indent guide, scrollbar thumb |
-| `faint` | `#595750` | 0.456 / 0.011 / 94° | 2.0:1 | Line numbers, inlay hints |
-| `comment` | `#807C73` | 0.587 / 0.014 / 87° | 3.5:1 | Comments (italic) |
+| `faint` | `#74726B` | 0.552 / 0.011 / 94° | 3.0:1 | Line numbers, inlay hints |
+| `comment` | `#938F86` | 0.651 / 0.014 / 87° | 4.5:1 | Comments (italic) |
 | `fg-dim` | `#B0ABA0` | 0.742 / 0.017 / 86° | 6.4:1 | Docs, operators, punctuation |
 | `fg` | `#E2E1D9` | 0.908 / 0.011 / 101° | 11.1:1 | Body text |
 | `fg-bright` | `#F0EFE9` | 0.951 / 0.008 / 99° | 12.7:1 | Emphasis, selected items |
 
 | Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
 |--------|-----------------|---|---|---|---|---|----------|----------|
-| `rose` | 0.647 / 0.147 / 27° | `#52302C` | `#743731` | `#A74A41` | `#D9665B` | `#E78378` | 4.2:1 | Errors, deletions |
-| `clay` | 0.669 / 0.118 / 43° | `#4D3329` | `#6C3E2B` | `#A25C40` | `#D17B58` | `#E09577` | 4.6:1 | Keywords, tags, prompts |
-| `copper` | 0.707 / 0.079 / 140° | `#333E30` | `#3E5239` | `#688660` | `#87AD7E` | `#A1C198` | 5.8:1 | Builtins, macros, decorators, escapes, self |
-| `amber` | 0.790 / 0.062 / 92° | `#3F3A2D` | `#534B34` | `#A19570` | `#C9BA8D` | `#DDD1AA` | 7.6:1 | Types, classes, warnings, cursor, headings |
-| `moss` | 0.777 / 0.104 / 73° | `#463825` | `#604622` | `#B28952` | `#DFAC68` | `#F1C48B` | 7.1:1 | Functions and methods |
-| `sage` | 0.691 / 0.058 / 173° | `#303E39` | `#38524A` | `#598275` | `#76A898` | `#92BCAE` | 5.4:1 | Strings, additions |
-| `slate` | 0.678 / 0.054 / 249° | `#333C44` | `#3E4E5D` | `#5F778E` | `#7E9BB8` | `#97B0C9` | 5.0:1 | Parameters, properties, links, info |
-| `plum` | 0.672 / 0.090 / 0° | `#49343A` | `#643F4A` | `#975F70` | `#C47E93` | `#D597A9` | 4.7:1 | Numbers, constants, enum members |
+| `rose` | 0.695 / 0.144 / 18° | `#502A2C` | `#673033` | `#B6575D` | `#E8747B` | `#FC969A` | 5.0:1 | Errors, deletions |
+| `clay` | 0.726 / 0.122 / 46° | `#503224` | `#653C28` | `#B56D4A` | `#E58D62` | `#FAAC87` | 5.8:1 | Keywords, tags, prompts |
+| `copper` | 0.716 / 0.087 / 132° | `#343E2B` | `#3E4D32` | `#6F885A` | `#8FAF76` | `#ADC897` | 5.9:1 | Terminal green, nested brackets and headings |
+| `amber` | 0.807 / 0.051 / 93° | `#3E3A2E` | `#4D4837` | `#A49A7C` | `#CBC09B` | `#E5DCBC` | 8.0:1 | Types, classes, namespaces |
+| `moss` | 0.780 / 0.106 / 74° | `#483721` | `#5A4322` | `#B38A51` | `#E0AD67` | `#F7CA8F` | 7.2:1 | Functions, builtins, headings, warnings, cursor, UI accent |
+| `sage` | 0.730 / 0.062 / 170° | `#31433D` | `#395249` | `#638E7F` | `#80B5A2` | `#A1CEBD` | 6.3:1 | Strings, additions |
+| `slate` | 0.702 / 0.057 / 251° | `#323C47` | `#3B4958` | `#667D97` | `#85A2C2` | `#A3BCD8` | 5.5:1 | Escapes, regex, macros, links, info |
+| `plum` | 0.716 / 0.093 / 350° | `#4A333D` | `#5D3C4B` | `#A36B85` | `#D08BAB` | `#E6A9C4` | 5.5:1 | Numbers, constants, enum members |
 
-These colors are used exactly as given and are not tuned to the contrast and color-blindness targets.
+Accent steps: `tint` at L 0.350 and `muted` at L 0.400 for every hue; `soft` -0.120 and `strong` +0.085 from each accent's base lightness.
+
+#### Ochre Light (light)
+
+![Ochre Light palette](assets/palette-ochre-light.png)
+
+Contrast is the WCAG 2 ratio against `bg`.
+
+| Role | Hex | OKLCH L / C / H | Contrast | Used for |
+|------|-----|-----------------|----------|----------|
+| `bg-deep` | `#E5E1D4` | 0.909 / 0.018 / 93° | 1.2:1 | Sidebars, tab strip, status bar, code blocks |
+| `bg` | `#F4F1E8` | 0.958 / 0.012 / 92° | 1.0:1 | Editor background |
+| `bg-hl` | `#EBE7DB` | 0.928 / 0.017 / 92° | 1.1:1 | Current line, inputs, header line |
+| `bg-raised` | `#EBE7DB` | 0.928 / 0.017 / 92° | 1.1:1 | Popups, mode line, tooltips |
+| `region` | `#DCD6C5` | 0.876 / 0.024 / 91° | 1.3:1 | Selection, matching paren |
+| `border` | `#CFC9B8` | 0.836 / 0.024 / 91° | 1.5:1 | Borders, dividers, whitespace marks |
+| `guide` | `#B3AD9C` | 0.748 / 0.025 / 91° | 2.0:1 | Active indent guide, scrollbar thumb |
+| `faint` | `#8C8678` | 0.621 / 0.022 / 88° | 3.2:1 | Line numbers, inlay hints |
+| `comment` | `#67635A` | 0.501 / 0.015 / 87° | 5.3:1 | Comments (italic) |
+| `fg-dim` | `#57534A` | 0.443 / 0.015 / 87° | 6.8:1 | Docs, operators, punctuation |
+| `fg` | `#35342E` | 0.324 / 0.010 / 99° | 11.1:1 | Body text |
+| `fg-bright` | `#1F1F1B` | 0.238 / 0.007 / 107° | 14.6:1 | Emphasis, selected items |
+
+| Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
+|--------|-----------------|---|---|---|---|---|----------|----------|
+| `rose` | 0.528 / 0.142 / 18° | `#FACECE` | `#FCB3B4` | `#C65C63` | `#AE414B` | `#8D2834` | 5.1:1 | Errors, deletions |
+| `clay` | 0.480 / 0.110 / 42° | `#F7D8CC` | `#F5C0AC` | `#A75E42` | `#904527` | `#722D0F` | 6.1:1 | Keywords, tags, prompts |
+| `copper` | 0.511 / 0.080 / 136° | `#D8E4D2` | `#C0D5B6` | `#69885A` | `#517142` | `#39572C` | 4.9:1 | Terminal green, nested brackets and headings |
+| `amber` | 0.495 / 0.051 / 86° | `#E5DFD3` | `#D7CDB8` | `#867758` | `#6F6040` | `#55472A` | 5.4:1 | Types, classes, namespaces |
+| `moss` | 0.524 / 0.111 / 73° | `#F0DCC4` | `#E9C89E` | `#A7762F` | `#905E00` | `#6F4700` | 4.9:1 | Functions, builtins, headings, warnings, cursor, UI accent |
+| `sage` | 0.487 / 0.067 / 179° | `#D5EAE5` | `#B7DCD3` | `#4A8377` | `#2E6C60` | `#155247` | 5.4:1 | Strings, additions |
+| `slate` | 0.511 / 0.059 / 255° | `#D7E1EE` | `#BFCFE5` | `#677F9F` | `#4F6888` | `#384F6C` | 5.1:1 | Escapes, regex, macros, links, info |
+| `plum` | 0.533 / 0.107 / 348° | `#F4D6E4` | `#EFBDD5` | `#B16A8E` | `#995177` | `#7B395D` | 4.9:1 | Numbers, constants, enum members |
+
+Accent steps: `tint` at L 0.905 and `muted` at L 0.850 for every hue; `soft` +0.080 and `strong` -0.090 from each accent's base lightness.
 <!-- END GENERATED PALETTE -->
 
 ### Building
 
-Everything is generated from `tools/variants.py` (and, for VS Code,
-`tools/sources/ochre.json`). The Makefile wraps the build:
+Everything is generated from the colors in `tools/variants.py`; the VS Code
+themes also use the template in `tools/sources/ochre.json`. The Makefile wraps the build:
 
 | Command               | What it does                                                 |
 | --------------------- | ------------------------------------------------------------ |
@@ -141,9 +181,9 @@ Everything is generated from `tools/variants.py` (and, for VS Code,
 | `make check`          | Build, then run the consistency checks                       |
 | `make dist`           | Build, check and write every bundle to `dist/`               |
 | `make vsix`           | VS Code extension, `dist/ochre-theme-<version>.vsix`         |
-| `make chrome`         | Chrome theme, `dist/ochre-theme-chrome-<version>.zip`        |
+| `make chrome`         | Chrome themes, `dist/ochre-theme[-light]-chrome-<version>.zip` |
 | `make emacs`          | Byte-compile, then `dist/ochre-theme-emacs-<version>.tar.gz` |
-| `make terminals`      | `dist/Ochre.ghostty` and `dist/Ochre.itermcolors`            |
+| `make terminals`      | Ghostty themes and iTerm2 presets in `dist/`                 |
 | `make screens`        | Re-render the README screenshots                             |
 | `make install-vscode` | Build the `.vsix` and install it into VS Code                |
 | `make clean`          | Remove `dist/` and build leftovers                           |
@@ -158,12 +198,12 @@ need Emacs.app, Visual Studio Code.app and Google Chrome.app.
 | Path                            | What                                                     |
 | ------------------------------- | -------------------------------------------------------- |
 | `Makefile`                      | Build, check and bundle targets                          |
-| `tools/sources/ochre.json`      | The VS Code theme, used verbatim                         |
-| `tools/variants.py`             | The Ochre colors for the other ports                     |
+| `tools/sources/ochre.json`      | VS Code theme template, written against role names       |
+| `tools/variants.py`             | The colors of both themes                                |
 | `tools/palette.py`              | Palette roles and terminal colors                        |
 | `tools/colorspace.py`           | OKLCH to sRGB, WCAG contrast, color-blindness simulation |
-| `tools/emacs.py`                | Writes `emacs/ochre-theme.el`                            |
-| `tools/vscode.py`               | VS Code generator (used by tuned variants)               |
+| `tools/emacs.py`                | Writes `emacs/ochre-theme.el` and `ochre-light-theme.el` |
+| `tools/vscode.py`               | Fills the VS Code template                               |
 | `tools/terminals.py`            | Ghostty theme and iTerm2 color preset                    |
 | `tools/chrome.py`               | Chrome theme extension                                   |
 | `tools/swatches.py`             | Palette image in `assets/`                               |
@@ -172,18 +212,19 @@ need Emacs.app, Visual Studio Code.app and Google Chrome.app.
 | `tools/check.py`                | Cross-port consistency checks                            |
 | `tools/screens/`                | Renders the README screenshots                           |
 | `emacs/ochre-common.el`         | Emacs faces, written against role names                  |
-| `emacs/ochre-theme.el`          | Generated: palette + `ochre-common-apply`                |
+| `emacs/ochre*-theme.el`         | Generated: palette + `ochre-common-apply`                |
 | `vscode/`                       | VS Code extension; `themes/` is generated                |
 | `ghostty/`, `iterm/`, `chrome/` | Terminal and browser themes; generated                   |
 
-To change a color, edit `tools/sources/ochre.json` (VS Code) and the
-matching entry in `tools/variants.py` (other ports), then run `make check`.
+To change a color, edit `tools/variants.py`, then run `make check`. To
+change which color something in VS Code uses, edit
+`tools/sources/ochre.json`.
 
 ### Emacs
 
 ```elisp
 (add-to-list 'custom-theme-load-path "/path/to/midnight-theme/emacs")
-(load-theme 'ochre t)
+(load-theme 'ochre t)        ; or 'ochre-light
 ```
 
 Supports built-in faces, tree-sitter font-lock (Emacs 29+), Emacs Lisp
@@ -201,30 +242,41 @@ and ANSI colors.
 make install-vscode
 ```
 
-Then pick **Ochre** under *Preferences: Color Theme*. See
+Then pick **Ochre** or **Ochre Light** under *Preferences: Color Theme*. To
+follow the system's light and dark mode, add this to `settings.json`:
+
+```json
+"window.autoDetectColorScheme": true,
+"workbench.preferredDarkColorTheme": "Ochre",
+"workbench.preferredLightColorTheme": "Ochre Light"
+```
+
+See
 [vscode/README.md](vscode/README.md).
 
 ### Ghostty
 
 ```sh
 mkdir -p ~/.config/ghostty/themes
-cp ghostty/Ochre ~/.config/ghostty/themes/
-echo 'theme = Ochre' >> ~/.config/ghostty/config
+cp ghostty/* ~/.config/ghostty/themes/
+echo 'theme = light:Ochre Light,dark:Ochre' >> ~/.config/ghostty/config
 ```
 
+This follows the system appearance; use `theme = Ochre` to stay dark.
 Reload the config with `cmd+shift+,`.
 
 ### iTerm2
 
-Run `open iterm/Ochre.itermcolors`, or use *Settings → Profiles → Colors →
-Color Presets… → Import…*, then pick **Ochre** from the same menu.
+Run `open iterm/*.itermcolors`, or use *Settings → Profiles → Colors →
+Color Presets… → Import…*, then pick **Ochre** or **Ochre Light** from the same menu.
 
 ### Chrome
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and choose the `chrome/Ochre` folder.
+2. Click **Load unpacked** and choose the `chrome/Ochre` or
+   `chrome/Ochre Light` folder.
 
-The window frame and tab strip use the deepest surface, the active tab and
+The window frame and tab strip use the darkest surface, the active tab and
 toolbar match the editor background, and the address bar is a raised
 input. To go back to the default look, open `chrome://settings/appearance`
 and click **Reset to default**.

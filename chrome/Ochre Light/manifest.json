@@ -1,0 +1,113 @@
+{
+  "manifest_version": 3,
+  "name": "Ochre Light",
+  "version": "3.1.0",
+  "description": "Ochre by daylight: fired-clay accents on warm paper.",
+  "theme": {
+    "colors": {
+      "frame": [
+        229,
+        225,
+        212
+      ],
+      "frame_inactive": [
+        229,
+        225,
+        212
+      ],
+      "frame_incognito": [
+        229,
+        225,
+        212
+      ],
+      "frame_incognito_inactive": [
+        229,
+        225,
+        212
+      ],
+      "background_tab": [
+        229,
+        225,
+        212
+      ],
+      "background_tab_inactive": [
+        229,
+        225,
+        212
+      ],
+      "toolbar": [
+        244,
+        241,
+        232
+      ],
+      "tab_text": [
+        53,
+        52,
+        46
+      ],
+      "tab_background_text": [
+        103,
+        99,
+        90
+      ],
+      "tab_background_text_inactive": [
+        105,
+        101,
+        92
+      ],
+      "tab_background_text_incognito": [
+        103,
+        99,
+        90
+      ],
+      "bookmark_text": [
+        87,
+        83,
+        74
+      ],
+      "toolbar_text": [
+        53,
+        52,
+        46
+      ],
+      "toolbar_button_icon": [
+        87,
+        83,
+        74
+      ],
+      "omnibox_background": [
+        235,
+        231,
+        219
+      ],
+      "omnibox_text": [
+        53,
+        52,
+        46
+      ],
+      "ntp_background": [
+        244,
+        241,
+        232
+      ],
+      "ntp_text": [
+        53,
+        52,
+        46
+      ],
+      "ntp_link": [
+        79,
+        104,
+        136
+      ],
+      "ntp_header": [
+        235,
+        231,
+        219
+      ]
+    }
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

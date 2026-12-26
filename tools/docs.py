@@ -48,14 +48,10 @@ def section(variant, p, image):
         cells = " | ".join(f"`{p[accent_key(name, s)]}`" for s in ACCENT_STEPS)
         lines.append(f"| `{name}` | {L:.3f} / {C:.3f} / {hue}° | {cells} | "
                      f"{ratio(p, name):.1f}:1 | {use} |")
-    if v.get("exact"):
-        lines += ["", "These colors are used exactly as given and are not tuned to the "
-                  "contrast and color-blindness targets.", ""]
-    else:
-        st = v["accent_steps"]
-        lines += ["", f"Accent steps: `tint` at L {st['tint'][0]:.3f} and `muted` at L "
-                  f"{st['muted'][0]:.3f} for every hue; `soft` {st['soft'][0]:+.3f} and "
-                  f"`strong` {st['strong'][0]:+.3f} from each accent's base lightness.", ""]
+    st = v["accent_steps"]
+    lines += ["", f"Accent steps: `tint` at L {st['tint'][0]:.3f} and `muted` at L "
+              f"{st['muted'][0]:.3f} for every hue; `soft` {st['soft'][0]:+.3f} and "
+              f"`strong` {st['strong'][0]:+.3f} from each accent's base lightness.", ""]
     return "\n".join(lines)
 
 

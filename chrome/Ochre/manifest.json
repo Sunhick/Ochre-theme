@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ochre",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Ochre and basalt, washed out: fired-clay accents on olive-gray.",
   "theme": {
     "colors": {
@@ -46,19 +46,19 @@
         217
       ],
       "tab_background_text": [
-        128,
-        124,
-        115
+        147,
+        143,
+        134
       ],
       "tab_background_text_inactive": [
-        89,
-        87,
-        80
+        141,
+        138,
+        129
       ],
       "tab_background_text_incognito": [
-        128,
-        124,
-        115
+        147,
+        143,
+        134
       ],
       "bookmark_text": [
         176,
@@ -96,9 +96,9 @@
         217
       ],
       "ntp_link": [
-        126,
-        155,
-        184
+        133,
+        162,
+        194
       ],
       "ntp_header": [
         50,

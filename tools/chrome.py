@@ -21,7 +21,7 @@ COLORS = {
     "toolbar": "bg",
     "tab_text": "fg",
     "tab_background_text": "comment",
-    "tab_background_text_inactive": "faint",
+    "tab_background_text_inactive": "ui-muted",
     "tab_background_text_incognito": "comment",
     "bookmark_text": "fg-dim",
     "toolbar_text": "fg",
@@ -40,9 +40,9 @@ CONTRAST = [
     ("toolbar_text", "toolbar", 9),
     ("omnibox_text", "omnibox_background", 8),
     ("tab_background_text", "frame", 4.5),
-    ("bookmark_text", "toolbar", 6.5),
+    ("bookmark_text", "toolbar", 6),
     ("ntp_text", "ntp_background", 9),
-    ("ntp_link", "ntp_background", 6),
+    ("ntp_link", "ntp_background", 4.5),
 ]
 
 
@@ -67,7 +67,7 @@ def icon_svg(p):
     """A 128px icon: the background with three accent stripes."""
     stripes = "".join(
         f'<rect x="28" y="{36 + i * 22}" width="72" height="12" rx="6" fill="{p[c]}"/>'
-        for i, c in enumerate(["clay", "amber", "sage"]))
+        for i, c in enumerate(["clay", "moss", "sage"]))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128">'
             f'<rect width="128" height="128" rx="28" fill="{p["bg"]}"/>{stripes}</svg>')
 

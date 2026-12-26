@@ -31,7 +31,7 @@ to `settings.json`:
 <!-- BEGIN GENERATED PALETTE -->
 #### Ochre (dark)
 
-![Ochre palette](https://raw.githubusercontent.com/Sunhick/midnight-theme/master/assets/palette-ochre.png)
+![Ochre palette](https://raw.githubusercontent.com/Sunhick/Ochre-theme/master/assets/palette-ochre.png)
 
 Contrast is the WCAG 2 ratio against `bg`.
 
@@ -64,7 +64,7 @@ Accent steps: `tint` at L 0.350 and `muted` at L 0.400 for every hue; `soft` -0.
 
 #### Ochre Light (light)
 
-![Ochre Light palette](https://raw.githubusercontent.com/Sunhick/midnight-theme/master/assets/palette-ochre-light.png)
+![Ochre Light palette](https://raw.githubusercontent.com/Sunhick/Ochre-theme/master/assets/palette-ochre-light.png)
 
 Contrast is the WCAG 2 ratio against `bg`.
 

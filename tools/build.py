@@ -30,7 +30,7 @@ import variants  # noqa: E402
 import vscode  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = "https://raw.githubusercontent.com/Sunhick/midnight-theme/master/"
+RAW = "https://raw.githubusercontent.com/Sunhick/Ochre-theme/master/"
 
 
 def path(*parts):

@@ -3,7 +3,7 @@
 ;; Copyright (C) 2018 by Sunil
 
 ;; Author: sunil <sunhick@gmail.com>
-;; URL: https://github.com/Sunhick/midnight-theme
+;; URL: https://github.com/Sunhick/Ochre-theme
 ;; Version: 3.0
 ;; Package-Requires: ((emacs "26.1"))
 

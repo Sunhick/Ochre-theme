@@ -3,7 +3,7 @@
 ;; Copyright (C) 2018 by Sunil
 
 ;; Author: sunil <sunhick@gmail.com>
-;; URL: https://github.com/Sunhick/midnight-theme
+;; URL: https://github.com/Sunhick/Ochre-theme
 
 ;; This file is not part of GNU Emacs.
 

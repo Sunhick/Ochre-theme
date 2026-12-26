@@ -268,7 +268,7 @@ change which color something in VS Code uses, edit
 ### Emacs
 
 ```elisp
-(add-to-list 'custom-theme-load-path "/path/to/midnight-theme/emacs")
+(add-to-list 'custom-theme-load-path "/path/to/Ochre-theme/emacs")
 (load-theme 'ochre t)        ; or 'ochre-light
 ```
 

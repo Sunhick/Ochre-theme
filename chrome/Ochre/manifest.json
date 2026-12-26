@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Ochre",
   "version": "3.1.0",
-  "description": "Ochre and basalt, washed out: fired-clay accents on olive-gray.",
+  "description": "Mineral pigments on dark stone, led by ochre gold.",
   "theme": {
     "colors": {
       "frame": [
@@ -96,9 +96,9 @@
         217
       ],
       "ntp_link": [
-        133,
-        162,
-        194
+        139,
+        170,
+        211
       ],
       "ntp_header": [
         50,

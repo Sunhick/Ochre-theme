@@ -22,13 +22,13 @@ Fields:
   terminal_ui   optional exact terminal background/foreground/cursor colors
 """
 
-# Ochre: fired-clay accents on a washed-out olive-gray, for the evening.
+# Ochre: mineral pigments on olive-gray stone, for the evening.
 OCHRE = {
     "id": "ochre",
     "theme": "ochre",
     "label": "Ochre",
     "kind": "dark",
-    "description": "Ochre and basalt, washed out: fired-clay accents on olive-gray",
+    "description": "Mineral pigments on dark stone, led by ochre gold",
     "vscode_source": "tools/sources/ochre.json",
     "neutrals": [
         "#1E1F1D",  # bg-deep: activity bar, status bar, title bar
@@ -45,14 +45,13 @@ OCHRE = {
         "#F0EFE9",  # fg-bright
     ],
     "accents": {
-        "rose":   "#E8747B",   # errors
-        "clay":   "#E58D62",   # keywords, tags
-        "copper": "#8FAF76",   # terminal green
-        "amber":  "#CBC09B",   # types
-        "moss":   "#E0AD67",   # functions, cursor, UI accent
-        "sage":   "#80B5A2",   # strings
-        "slate":  "#85A2C2",   # escapes, regex, links
-        "plum":   "#D08BAB",   # constants, numbers
+        "ochre":     "#EEBA61",
+        "verdigris": "#71C3BE",
+        "lichen":    "#B7C792",
+        "woad":      "#8BAAD3",
+        "madder":    "#CF85AA",
+        "sienna":    "#DA9F79",
+        "cinnabar":  "#EC7364",
     },
     "accent_steps": {
         "tint":   (0.350, 0.40),
@@ -61,7 +60,7 @@ OCHRE = {
         "strong": (0.085, 0.85),
     },
     # Diff lines differ in lightness as well as hue, for color blindness.
-    "tint_offsets": {"rose": -0.015, "sage": 0.015},
+    "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018},
     "syntax_text": {"comment-text": "#A8A398", "property-text": "#CFCAC0"},
     "ui": {
         "ui-panel":     "#242421",   # sidebar, panel, terminal
@@ -74,7 +73,7 @@ OCHRE = {
         "ui-hover":     "#2D2D29",
         "ui-inactive":  "#30302C",   # selection in an unfocused list
         "ui-button":    "#3A3A35",   # secondary button
-        "ui-accent":    "#C99652",   # primary button
+        "ui-accent":    "#D6A34C",   # primary button
         "ui-on-accent": "#1E1F1D",   # text on an accent
         "ui-shadow":    "#0D0D0B",
     },
@@ -91,37 +90,36 @@ OCHRE = {
     },
 }
 
-# Ochre Light: the same hues, deepened, on book paper, for daytime.
+# Ochre Light: the same hues, deepened, on a buff page, for daytime.
 OCHRE_LIGHT = {
     "id": "ochre-light",
     "theme": "ochre-light",
     "label": "Ochre Light",
     "kind": "light",
-    "description": "Ochre by daylight: fired-clay accents on book paper",
+    "description": "Mineral pigments on a buff page, led by ochre",
     "vscode_source": "tools/sources/ochre.json",
     "neutrals": [
-        "#E8DDC5",  # bg-deep
-        "#F8EDD5",  # bg
-        "#EEE3CB",  # bg-hl
-        "#EEE3CB",  # bg-raised
-        "#DDD2BA",  # region
-        "#D0C5AE",  # border
-        "#B5A99D",  # guide
-        "#8E8377",  # faint
-        "#6A6055",  # comment
-        "#5A5045",  # fg-dim
-        "#3A3026",  # fg
-        "#241C12",  # fg-bright
+        "#E4D6C7",  # bg-deep
+        "#F4E6D7",  # bg
+        "#EADCCD",  # bg-hl
+        "#EADCCD",  # bg-raised
+        "#D9CBBC",  # region
+        "#CCBEAF",  # border
+        "#B3A49B",  # guide
+        "#8D7E75",  # faint
+        "#695B53",  # comment
+        "#584C44",  # fg-dim
+        "#382C24",  # fg
+        "#231811",  # fg-bright
     ],
     "accents": {
-        "rose":   "#AE414B",
-        "clay":   "#8A4024",
-        "copper": "#4E6E3F",
-        "amber":  "#6F6040",
-        "moss":   "#8D5B00",
-        "sage":   "#2E6C60",
-        "slate":  "#4F6888",
-        "plum":   "#964E74",
+        "ochre":     "#7E5300",
+        "verdigris": "#0F6E71",
+        "lichen":    "#4D663C",
+        "woad":      "#395786",
+        "madder":    "#833354",
+        "sienna":    "#753C22",
+        "cinnabar":  "#B3353A",
     },
     "accent_steps": {
         "tint":   (0.905, 0.35),
@@ -129,33 +127,33 @@ OCHRE_LIGHT = {
         "soft":   (0.080, 0.95),
         "strong": (-0.090, 0.95),
     },
-    "tint_offsets": {"rose": -0.015, "sage": 0.015},
-    "syntax_text": {"comment-text": "#5F564B", "property-text": "#4E453A"},
+    "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018},
+    "syntax_text": {"comment-text": "#5E5149", "property-text": "#4D4139"},
     "ui": {
-        "ui-panel":     "#F1E6CE",
-        "ui-text":      "#4E453A",
-        "ui-label":     "#61574C",
-        "ui-muted":     "#6C6257",
-        "ui-disabled":  "#857B6F",
-        "ui-divider":   "#DCD1B9",
-        "ui-guide":     "#E1D6BE",
-        "ui-hover":     "#ECE1C9",
-        "ui-inactive":  "#E5DAC2",
-        "ui-button":    "#D9CEB6",
-        "ui-accent":    "#7B4F00",
-        "ui-on-accent": "#FFF5E0",
-        "ui-shadow":    "#B5A99D",
+        "ui-panel":     "#EDDFD0",
+        "ui-text":      "#4D4139",
+        "ui-label":     "#60534A",
+        "ui-muted":     "#6B5D54",
+        "ui-disabled":  "#84766D",
+        "ui-divider":   "#D8CABB",
+        "ui-guide":     "#DDCFC0",
+        "ui-hover":     "#E8DACB",
+        "ui-inactive":  "#E1D3C4",
+        "ui-button":    "#D5C7B8",
+        "ui-accent":    "#6B4500",
+        "ui-on-accent": "#FDEDDE",
+        "ui-shadow":    "#B3A49B",
     },
     "terminal": {
-        "term-black": "#3A3026",
-        "term-bright-black": "#6A6055",
-        "term-white": "#7C7266",
-        "term-bright-white": "#887E72",
+        "term-black": "#382C24",
+        "term-bright-black": "#695B53",
+        "term-white": "#7B6D64",
+        "term-bright-white": "#877970",
     },
     "terminal_ui": {
-        "background": "#F1E6CE",
-        "cursor-text": "#FFF5E0",
-        "selection-foreground": "#3A3026",
+        "background": "#EDDFD0",
+        "cursor-text": "#FDEDDE",
+        "selection-foreground": "#382C24",
     },
 }
 

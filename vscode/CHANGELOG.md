@@ -2,11 +2,12 @@
 
 ## 3.1.0
 
-- New **Ochre Light** theme for daytime: the same hues, deepened, on
-  cream book paper.
-- Ochre: brighter comments, line numbers, accents and inactive labels.
-- Ochre: errors are a cooler red, apart from keywords; types are a paler
-  khaki, apart from functions.
+- New palette of mineral and plant pigments, with new roles: ochre gold for
+  keywords and the interface, verdigris for functions, lichen for strings,
+  woad for types, madder for numbers, sienna for escapes and cinnabar for
+  errors.
+- New **Ochre Light** theme for daytime: the same pigments on a buff page.
+- Ochre: brighter comments, line numbers and inactive labels.
 - Colors for diffs, git commits, doc comments, docstrings, Markdown lists,
   quotes and links, config keys and CSS selectors.
 - Terminal black is visible on the terminal background.

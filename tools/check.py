@@ -34,18 +34,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Pairs that sit side by side in code or carry a signal, as (a, b, label).
 # They must stay apart under every simulated color-vision deficiency.
 CVD_PAIRS = [
-    ("clay", "rose", "keyword vs error"),
-    ("clay", "moss", "keyword vs function"),
-    ("moss", "sage", "function vs string"),
-    ("moss", "amber", "function vs type"),
-    ("clay", "sage", "keyword vs string"),
-    ("rose", "sage", "removed vs added text"),
-    ("rose-soft", "sage-soft", "removed vs added gutter"),
-    ("moss", "rose", "warning vs error"),
+    ("ochre", "cinnabar", "keyword or warning vs error"),
+    ("ochre", "verdigris", "keyword vs function"),
+    ("ochre", "lichen", "keyword vs string"),
+    ("verdigris", "lichen", "function vs string"),
+    ("verdigris", "woad", "function vs type"),
+    ("lichen", "madder", "string vs number"),
+    ("lichen", "sienna", "string vs escape"),
+    ("cinnabar", "lichen", "removed vs added text"),
+    ("cinnabar-soft", "lichen-soft", "removed vs added gutter"),
 ]
 CVD_MIN = 0.045
 DIFF_TINT_MIN = 0.03      # removed vs added line backgrounds
-ACCENT_MIN = 0.050        # any two accents, normal vision
+ACCENT_MIN = 0.070        # any two accents, normal vision
 
 # Minimum contrast, as (role, background role, ratio).
 CONTRAST = [
@@ -55,7 +56,7 @@ CONTRAST = [
     ("ui-text", "ui-panel", 6), ("ui-label", "bg-deep", 4.5),
     ("ui-muted", "ui-panel", 4.5), ("ui-muted", "bg-deep", 4.3),
     ("ui-disabled", "ui-panel", 3),
-    ("ui-on-accent", "moss", 4.5), ("ui-on-accent", "ui-accent", 4.5),
+    ("ui-on-accent", "ochre", 4.5), ("ui-on-accent", "ui-accent", 4.5),
 ]
 ACCENT_CONTRAST = 4.8     # every accent on the editor background
 TERMINAL_CONTRAST = 4.4   # terminal colors, on the terminal background
@@ -232,8 +233,8 @@ def main():
                 if d < CVD_MIN:
                     failures.append(f"{v['id']}: {label} ({a}/{b}) is {d:.3f} for {kind}")
         for kind in colorspace.CVD:
-            d = math.dist(colorspace.simulate(p["rose-tint"], kind),
-                          colorspace.simulate(p["sage-tint"], kind))
+            d = math.dist(colorspace.simulate(p["cinnabar-tint"], kind),
+                          colorspace.simulate(p["lichen-tint"], kind))
             if d < DIFF_TINT_MIN:
                 failures.append(f"{v['id']}: diff line backgrounds are {d:.3f} for {kind}")
 

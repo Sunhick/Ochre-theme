@@ -30,7 +30,7 @@ COLORS = {
     "omnibox_text": "fg",
     "ntp_background": "bg",
     "ntp_text": "fg",
-    "ntp_link": "slate",
+    "ntp_link": "woad",
     "ntp_header": "bg-raised",
 }
 
@@ -67,7 +67,7 @@ def icon_svg(p):
     """A 128px icon: the background with three accent stripes."""
     stripes = "".join(
         f'<rect x="28" y="{36 + i * 22}" width="72" height="12" rx="6" fill="{p[c]}"/>'
-        for i, c in enumerate(["clay", "moss", "sage"]))
+        for i, c in enumerate(["ochre", "verdigris", "madder"]))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128">'
             f'<rect width="128" height="128" rx="28" fill="{p["bg"]}"/>{stripes}</svg>')
 

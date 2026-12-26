@@ -37,18 +37,17 @@ NEUTRAL_ROLES = [
 
 ACCENT_STEPS = ["tint", "muted", "soft", "base", "strong"]
 
-# (name, default OKLCH hue, role).  The names are historical: moss is the
-# amber UI accent, amber is khaki, copper is green.  Each one keeps its
-# meaning in every editor and every language.
+# (name, default OKLCH hue, role).  Each accent is named after the mineral or
+# plant pigment it is modelled on, and keeps its meaning in every editor and
+# every language.
 ACCENTS = [
-    ("rose",  28, "Errors, deletions"),
-    ("clay",   4, "Keywords, tags, prompts"),
-    ("copper",  56, "Terminal green, nested brackets and headings"),
-    ("amber",  84, "Types, classes, namespaces"),
-    ("moss", 110, "Functions, builtins, headings, warnings, cursor, UI accent"),
-    ("sage", 160, "Strings, additions"),
-    ("slate", 225, "Escapes, regex, macros, links, info"),
-    ("plum", 305, "Numbers, constants, enum members"),
+    ("ochre",      79, "Keywords, tags, headings, warnings, cursor, UI accent"),
+    ("verdigris", 193, "Functions, methods, builtins, decorators"),
+    ("lichen",    125, "Strings, additions"),
+    ("woad",      257, "Types, classes, namespaces, links, info"),
+    ("madder",    355, "Numbers, constants, enum members"),
+    ("sienna",     50, "Escapes, regex, macros, search matches, bold"),
+    ("cinnabar",   27, "Errors, deletions"),
 ]
 
 
@@ -58,12 +57,12 @@ ACCENTS = [
 # the terminal background.
 TERMINAL = [
     ("black", "faint", "comment"),
-    ("red", "rose", "rose-strong"),
-    ("green", "copper", "copper-strong"),
-    ("yellow", "moss", "moss-strong"),
-    ("blue", "slate", "slate-strong"),
-    ("magenta", "plum", "plum-strong"),
-    ("cyan", "sage", "sage-strong"),
+    ("red", "cinnabar", "cinnabar-strong"),
+    ("green", "lichen", "lichen-strong"),
+    ("yellow", "ochre", "ochre-strong"),
+    ("blue", "woad", "woad-strong"),
+    ("magenta", "madder", "madder-strong"),
+    ("cyan", "verdigris", "verdigris-strong"),
     ("white", "fg-dim", "fg-bright"),
 ]
 

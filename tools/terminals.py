@@ -13,13 +13,13 @@ TERMINAL_UI = {
     "background": "bg",
     "foreground": "fg",
     "bold": "fg-bright",
-    "cursor": "moss",
+    "cursor": "ochre",
     "cursor-text": "bg-deep",
     "selection-background": "region",
     "selection-foreground": "fg-bright",
-    "link": "slate",
+    "link": "woad",
     "cursor-guide": "bg-hl",
-    "badge": "moss-soft",
+    "badge": "ochre-soft",
 }
 
 

@@ -1,7 +1,7 @@
 {
   "name": "ochre-theme",
   "displayName": "Ochre",
-  "description": "Fired-clay accents on a soft olive-gray for the night, and on book paper for the day.",
+  "description": "Old mineral pigments led by ochre gold, on dark stone for the night and a buff page for the day.",
   "version": "3.1.0",
   "publisher": "sunhick",
   "license": "MIT",
@@ -29,7 +29,7 @@
     "warm"
   ],
   "galleryBanner": {
-    "color": "#2C2723",
+    "color": "#1E1F1D",
     "theme": "dark"
   },
   "contributes": {

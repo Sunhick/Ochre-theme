@@ -1,18 +1,19 @@
 # Ochre for VS Code
 
-Two themes with the same earthy, fired-clay accents: **Ochre**, on a soft
-olive-gray for the night, and **Ochre Light**, on book paper for the day.
+Two themes built from old pigments, led by ochre gold: **Ochre**, on dark
+olive-gray stone for the night, and **Ochre Light**, on a buff page for the
+day.
 
-| Role                                             | Color      | Ochre     | Ochre Light |
-|--------------------------------------------------|------------|-----------|-------------|
-| Keywords, tags                                   | Terracotta | `#E58D62` | `#8A4024`   |
-| Functions, cursor, active tab, badges            | Amber      | `#E0AD67` | `#8D5B00`   |
-| Strings                                          | Teal       | `#80B5A2` | `#2E6C60`   |
-| Types, classes, namespaces                       | Khaki      | `#CBC09B` | `#6F6040`   |
-| Numbers, constants                               | Rose       | `#D08BAB` | `#964E74`   |
-| Escapes, regex, macros                           | Blue       | `#85A2C2` | `#4F6888`   |
-| Errors, deletions                                | Red        | `#E8747B` | `#AE414B`   |
-| Comments (italic)                                | Gray       | `#A8A398` | `#5F564B`   |
+| Role                                                 | Color     | Ochre     | Ochre Light |
+| ---------------------------------------------------- | --------- | --------- | ----------- |
+| Keywords, tags, headings, cursor, active tab, badges | Ochre     | `#EEBA61` | `#7E5300`   |
+| Functions, methods, decorators                       | Verdigris | `#71C3BE` | `#0F6E71`   |
+| Strings, added lines                                 | Lichen    | `#B7C792` | `#4D663C`   |
+| Types, classes, namespaces, links                    | Woad      | `#8BAAD3` | `#395786`   |
+| Numbers, constants                                   | Madder    | `#CF85AA` | `#833354`   |
+| Escapes, regex, macros, search matches               | Sienna    | `#DA9F79` | `#753C22`   |
+| Errors, deleted lines                                | Cinnabar  | `#EC7364` | `#B3353A`   |
+| Comments (italic)                                    | Gray      | `#A8A398` | `#5E5149`   |
 
 ## Follow the system appearance
 
@@ -51,14 +52,13 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 | Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
 |--------|-----------------|---|---|---|---|---|----------|----------|
-| `rose` | 0.695 / 0.144 / 18° | `#502A2C` | `#673033` | `#B6575D` | `#E8747B` | `#FC969A` | 5.0:1 | Errors, deletions |
-| `clay` | 0.726 / 0.122 / 46° | `#503224` | `#653C28` | `#B56D4A` | `#E58D62` | `#FAAC87` | 5.8:1 | Keywords, tags, prompts |
-| `copper` | 0.716 / 0.087 / 132° | `#343E2B` | `#3E4D32` | `#6F885A` | `#8FAF76` | `#ADC897` | 5.9:1 | Terminal green, nested brackets and headings |
-| `amber` | 0.807 / 0.051 / 93° | `#3E3A2E` | `#4D4837` | `#A49A7C` | `#CBC09B` | `#E5DCBC` | 8.0:1 | Types, classes, namespaces |
-| `moss` | 0.780 / 0.106 / 74° | `#483721` | `#5A4322` | `#B38A51` | `#E0AD67` | `#F7CA8F` | 7.2:1 | Functions, builtins, headings, warnings, cursor, UI accent |
-| `sage` | 0.730 / 0.062 / 170° | `#31433D` | `#395249` | `#638E7F` | `#80B5A2` | `#A1CEBD` | 6.3:1 | Strings, additions |
-| `slate` | 0.702 / 0.057 / 251° | `#323C47` | `#3B4958` | `#667D97` | `#85A2C2` | `#A3BCD8` | 5.5:1 | Escapes, regex, macros, links, info |
-| `plum` | 0.716 / 0.093 / 350° | `#4A333D` | `#5D3C4B` | `#A36B85` | `#D08BAB` | `#E6A9C4` | 5.5:1 | Numbers, constants, enum members |
+| `ochre` | 0.818 / 0.122 / 79° | `#48371B` | `#5B4318` | `#C1964D` | `#EEBA61` | `#FFD99C` | 8.2:1 | Keywords, tags, headings, warnings, cursor, UI accent |
+| `verdigris` | 0.764 / 0.081 / 191° | `#26403E` | `#294F4D` | `#589B97` | `#71C3BE` | `#98DCD7` | 7.1:1 | Functions, methods, builtins, decorators |
+| `lichen` | 0.804 / 0.074 / 122° | `#3C4231` | `#495037` | `#93A075` | `#B7C792` | `#D3E2B4` | 8.1:1 | Strings, additions |
+| `woad` | 0.730 / 0.069 / 256° | `#313B49` | `#3A495C` | `#6C85A6` | `#8BAAD3` | `#AAC5E9` | 6.1:1 | Types, classes, namespaces, links, info |
+| `madder` | 0.704 / 0.102 / 349° | `#4B323E` | `#5E3B4D` | `#A26684` | `#CF85AA` | `#E5A4C3` | 5.3:1 | Numbers, constants, enum members |
+| `sienna` | 0.750 / 0.087 / 54° | `#493629` | `#5C412F` | `#AD7D5E` | `#DA9F79` | `#F0BC9B` | 6.4:1 | Escapes, regex, macros, search matches, bold |
+| `cinnabar` | 0.694 / 0.153 / 29° | `#512923` | `#682F28` | `#B9564A` | `#EC7364` | `#FE9688` | 5.0:1 | Errors, deletions |
 
 Accent steps: `tint` at L 0.350 and `muted` at L 0.400 for every hue; `soft` -0.120 and `strong` +0.085 from each accent's base lightness.
 
@@ -70,29 +70,28 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 | Role | Hex | OKLCH L / C / H | Contrast | Used for |
 |------|-----|-----------------|----------|----------|
-| `bg-deep` | `#E8DDC5` | 0.900 / 0.034 / 86° | 1.2:1 | Sidebars, tab strip, status bar, code blocks |
-| `bg` | `#F8EDD5` | 0.948 / 0.034 / 86° | 1.0:1 | Editor background |
-| `bg-hl` | `#EEE3CB` | 0.918 / 0.034 / 86° | 1.1:1 | Current line, inputs, header line |
-| `bg-raised` | `#EEE3CB` | 0.918 / 0.034 / 86° | 1.1:1 | Popups, mode line, tooltips |
-| `region` | `#DDD2BA` | 0.866 / 0.034 / 86° | 1.3:1 | Selection, matching paren |
-| `border` | `#D0C5AE` | 0.826 / 0.034 / 85° | 1.5:1 | Borders, dividers, whitespace marks |
-| `guide` | `#B5A99D` | 0.742 / 0.022 / 67° | 2.0:1 | Active indent guide, scrollbar thumb |
-| `faint` | `#8E8377` | 0.616 / 0.022 / 70° | 3.2:1 | Line numbers, inlay hints |
-| `comment` | `#6A6055` | 0.495 / 0.021 / 70° | 5.3:1 | Inactive tabs, hints, secondary labels |
-| `fg-dim` | `#5A5045` | 0.438 / 0.022 / 70° | 6.8:1 | Docs, operators, punctuation |
-| `fg` | `#3A3026` | 0.317 / 0.022 / 67° | 11.1:1 | Body text |
-| `fg-bright` | `#241C12` | 0.233 / 0.022 / 73° | 14.5:1 | Emphasis, selected items |
+| `bg-deep` | `#E4D6C7` | 0.883 / 0.026 / 69° | 1.2:1 | Sidebars, tab strip, status bar, code blocks |
+| `bg` | `#F4E6D7` | 0.932 / 0.025 / 69° | 1.0:1 | Editor background |
+| `bg-hl` | `#EADCCD` | 0.902 / 0.025 / 69° | 1.1:1 | Current line, inputs, header line |
+| `bg-raised` | `#EADCCD` | 0.902 / 0.025 / 69° | 1.1:1 | Popups, mode line, tooltips |
+| `region` | `#D9CBBC` | 0.849 / 0.026 / 69° | 1.3:1 | Selection, matching paren |
+| `border` | `#CCBEAF` | 0.809 / 0.026 / 69° | 1.5:1 | Borders, dividers, whitespace marks |
+| `guide` | `#B3A49B` | 0.729 / 0.022 / 53° | 2.0:1 | Active indent guide, scrollbar thumb |
+| `faint` | `#8D7E75` | 0.604 / 0.023 / 53° | 3.2:1 | Line numbers, inlay hints |
+| `comment` | `#695B53` | 0.482 / 0.022 / 52° | 5.3:1 | Inactive tabs, hints, secondary labels |
+| `fg-dim` | `#584C44` | 0.426 / 0.021 / 56° | 6.8:1 | Docs, operators, punctuation |
+| `fg` | `#382C24` | 0.304 / 0.023 / 55° | 11.0:1 | Body text |
+| `fg-bright` | `#231811` | 0.221 / 0.022 / 54° | 14.2:1 | Emphasis, selected items |
 
 | Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
 |--------|-----------------|---|---|---|---|---|----------|----------|
-| `rose` | 0.528 / 0.142 / 18° | `#FACECE` | `#FCB3B4` | `#C65C63` | `#AE414B` | `#8D2834` | 4.9:1 | Errors, deletions |
-| `clay` | 0.462 / 0.109 / 41° | `#F7D8CD` | `#F4C0AD` | `#A1593E` | `#8A4024` | `#6C280C` | 6.4:1 | Keywords, tags, prompts |
-| `copper` | 0.501 / 0.080 / 136° | `#D8E4D2` | `#C0D6B7` | `#668557` | `#4E6E3F` | `#375429` | 5.0:1 | Terminal green, nested brackets and headings |
-| `amber` | 0.495 / 0.051 / 86° | `#E5DFD3` | `#D7CDB8` | `#867758` | `#6F6040` | `#55472A` | 5.3:1 | Types, classes, namespaces |
-| `moss` | 0.514 / 0.110 / 72° | `#F0DCC4` | `#E9C89F` | `#A4732E` | `#8D5B00` | `#6C4501` | 5.0:1 | Functions, builtins, headings, warnings, cursor, UI accent |
-| `sage` | 0.487 / 0.067 / 179° | `#D5EAE5` | `#B7DCD3` | `#4A8377` | `#2E6C60` | `#155247` | 5.3:1 | Strings, additions |
-| `slate` | 0.511 / 0.059 / 255° | `#D7E1EE` | `#BFCFE5` | `#677F9F` | `#4F6888` | `#384F6C` | 4.9:1 | Escapes, regex, macros, links, info |
-| `plum` | 0.523 / 0.107 / 349° | `#F4D6E4` | `#EFBDD5` | `#AE678B` | `#964E74` | `#78365A` | 5.0:1 | Numbers, constants, enum members |
+| `ochre` | 0.478 / 0.101 / 75° | `#EEDDC7` | `#E6C9A2` | `#956B2B` | `#7E5300` | `#5E3D00` | 5.5:1 | Keywords, tags, headings, warnings, cursor, UI accent |
+| `verdigris` | 0.490 / 0.080 / 198° | `#CBE6E7` | `#AAD8D9` | `#378588` | `#0F6E71` | `#005355` | 4.9:1 | Functions, methods, builtins, decorators |
+| `lichen` | 0.479 / 0.071 / 134° | `#DFE9D9` | `#C9DABE` | `#647D54` | `#4D663C` | `#364C25` | 5.2:1 | Strings, additions |
+| `woad` | 0.456 / 0.085 / 259° | `#D4E1F4` | `#BACFF0` | `#516E9C` | `#395786` | `#233E69` | 6.0:1 | Types, classes, namespaces, links, info |
+| `madder` | 0.443 / 0.116 / 357° | `#F7D5E0` | `#F4BBCE` | `#9B4C6A` | `#833354` | `#651B3C` | 6.7:1 | Numbers, constants, enum members |
+| `sienna` | 0.423 / 0.089 / 44° | `#F2DAD0` | `#EDC3B2` | `#8C543B` | `#753C22` | `#58250B` | 7.1:1 | Escapes, regex, macros, search matches, bold |
+| `cinnabar` | 0.519 / 0.162 / 23° | `#FDCCC9` | `#FEB1AD` | `#CB5353` | `#B3353A` | `#911A24` | 4.9:1 | Errors, deletions |
 
 Accent steps: `tint` at L 0.905 and `muted` at L 0.850 for every hue; `soft` +0.080 and `strong` -0.090 from each accent's base lightness.
 <!-- END GENERATED PALETTE -->

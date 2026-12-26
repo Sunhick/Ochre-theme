@@ -2,24 +2,24 @@
   "$schema": "vscode://schemas/color-theme",
   "semanticHighlighting": true,
   "colors": {
-    "focusBorder": "moss/88",
+    "focusBorder": "ochre/88",
     "foreground": "ui-text",
     "disabledForeground": "ui-disabled",
     "widget.shadow": "ui-shadow/99",
-    "selection.background": "moss/30",
+    "selection.background": "ochre/30",
     "descriptionForeground": "ui-label",
-    "errorForeground": "rose",
+    "errorForeground": "cinnabar",
     "icon.foreground": "fg-dim",
     "window.activeBorder": "ui-button",
     "window.inactiveBorder": "ui-panel",
-    "textLink.foreground": "sage",
-    "textLink.activeForeground": "sage-strong",
+    "textLink.foreground": "woad",
+    "textLink.activeForeground": "woad-strong",
     "textBlockQuote.background": "bg-hl",
-    "textBlockQuote.border": "moss",
+    "textBlockQuote.border": "ochre",
     "textCodeBlock.background": "ui-panel",
     "button.background": "ui-accent",
     "button.foreground": "ui-on-accent",
-    "button.hoverBackground": "moss",
+    "button.hoverBackground": "ochre",
     "button.secondaryBackground": "ui-button",
     "button.secondaryForeground": "fg",
     "button.secondaryHoverBackground": "border",
@@ -31,32 +31,32 @@
     "input.border": "border",
     "input.foreground": "fg",
     "input.placeholderForeground": "ui-muted",
-    "inputOption.activeBorder": "moss",
-    "inputOption.activeBackground": "moss/26",
-    "inputValidation.errorBackground": "rose-tint",
-    "inputValidation.errorBorder": "rose",
+    "inputOption.activeBorder": "ochre",
+    "inputOption.activeBackground": "ochre/26",
+    "inputValidation.errorBackground": "cinnabar-tint",
+    "inputValidation.errorBorder": "cinnabar",
     "scrollbar.shadow": "ui-shadow/66",
     "scrollbarSlider.background": "faint/44",
     "scrollbarSlider.hoverBackground": "faint/77",
     "scrollbarSlider.activeBackground": "comment/99",
-    "badge.background": "moss",
+    "badge.background": "ochre",
     "badge.foreground": "ui-on-accent",
-    "progressBar.background": "moss",
+    "progressBar.background": "ochre",
     "list.activeSelectionBackground": "region",
     "list.activeSelectionForeground": "fg",
     "list.inactiveSelectionBackground": "ui-inactive",
     "list.inactiveSelectionForeground": "ui-text",
     "list.hoverBackground": "ui-hover",
     "list.hoverForeground": "fg",
-    "list.focusOutline": "moss/66",
-    "list.highlightForeground": "moss",
-    "list.errorForeground": "rose",
-    "list.warningForeground": "moss",
+    "list.focusOutline": "ochre/66",
+    "list.highlightForeground": "ochre",
+    "list.errorForeground": "cinnabar",
+    "list.warningForeground": "ochre",
     "activityBar.background": "bg-deep",
     "activityBar.foreground": "fg",
     "activityBar.inactiveForeground": "ui-muted",
     "activityBar.border": "ui-divider",
-    "activityBarBadge.background": "moss",
+    "activityBarBadge.background": "ochre",
     "activityBarBadge.foreground": "ui-on-accent",
     "sideBar.background": "ui-panel",
     "sideBar.foreground": "ui-text",
@@ -65,16 +65,16 @@
     "sideBarSectionHeader.background": "ui-panel",
     "sideBarSectionHeader.foreground": "fg-dim",
     "sideBarSectionHeader.border": "bg-hl",
-    "minimap.findMatchHighlight": "moss/66",
-    "minimap.selectionHighlight": "moss/44",
-    "minimap.errorHighlight": "rose/99",
-    "minimap.warningHighlight": "moss/99",
+    "minimap.findMatchHighlight": "ochre/66",
+    "minimap.selectionHighlight": "ochre/44",
+    "minimap.errorHighlight": "cinnabar/99",
+    "minimap.warningHighlight": "ochre/99",
     "editorGroup.border": "bg-hl",
     "editorGroupHeader.tabsBackground": "ui-panel",
     "editorGroupHeader.tabsBorder": "ui-divider",
     "tab.activeBackground": "bg",
     "tab.activeForeground": "fg",
-    "tab.activeBorderTop": "moss",
+    "tab.activeBorderTop": "ochre",
     "tab.inactiveBackground": "ui-panel",
     "tab.inactiveForeground": "comment",
     "tab.border": "ui-panel",
@@ -83,59 +83,59 @@
     "editor.background": "bg",
     "editor.foreground": "fg",
     "editorLineNumber.foreground": "faint",
-    "editorLineNumber.activeForeground": "moss",
-    "editorCursor.foreground": "moss",
-    "editor.selectionBackground": "moss/2B",
-    "editor.inactiveSelectionBackground": "moss/18",
-    "editor.selectionHighlightBackground": "sage/24",
-    "editor.wordHighlightBackground": "slate/26",
-    "editor.wordHighlightStrongBackground": "slate/3D",
-    "editor.findMatchBackground": "clay/44",
-    "editor.findMatchHighlightBackground": "clay/22",
+    "editorLineNumber.activeForeground": "ochre",
+    "editorCursor.foreground": "ochre",
+    "editor.selectionBackground": "ochre/2B",
+    "editor.inactiveSelectionBackground": "ochre/18",
+    "editor.selectionHighlightBackground": "verdigris/24",
+    "editor.wordHighlightBackground": "woad/26",
+    "editor.wordHighlightStrongBackground": "woad/3D",
+    "editor.findMatchBackground": "sienna/44",
+    "editor.findMatchHighlightBackground": "sienna/22",
     "editor.findRangeHighlightBackground": "ui-button/55",
     "editor.lineHighlightBackground": "bg-hl",
     "editor.lineHighlightBorder": "bg-hl",
-    "editorLink.activeForeground": "sage",
+    "editorLink.activeForeground": "woad",
     "editorWhitespace.foreground": "border/88",
     "editorIndentGuide.background1": "ui-guide",
     "editorIndentGuide.activeBackground1": "guide",
     "editorRuler.foreground": "ui-guide",
-    "editorBracketMatch.background": "sage/26",
-    "editorBracketMatch.border": "sage/77",
-    "editorBracketHighlight.foreground1": "moss",
-    "editorBracketHighlight.foreground2": "clay",
-    "editorBracketHighlight.foreground3": "sage",
-    "editorBracketHighlight.foreground4": "plum",
+    "editorBracketMatch.background": "verdigris/26",
+    "editorBracketMatch.border": "verdigris/77",
+    "editorBracketHighlight.foreground1": "ochre",
+    "editorBracketHighlight.foreground2": "sienna",
+    "editorBracketHighlight.foreground3": "verdigris",
+    "editorBracketHighlight.foreground4": "madder",
     "editorOverviewRuler.border": "ui-divider",
-    "editorOverviewRuler.findMatchForeground": "clay/88",
-    "editorOverviewRuler.errorForeground": "rose",
-    "editorOverviewRuler.warningForeground": "moss",
-    "editorOverviewRuler.infoForeground": "slate",
-    "editorError.foreground": "rose",
-    "editorWarning.foreground": "moss",
-    "editorInfo.foreground": "slate",
-    "editorHint.foreground": "sage",
-    "editorGutter.addedBackground": "sage",
-    "editorGutter.modifiedBackground": "moss",
-    "editorGutter.deletedBackground": "rose",
-    "diffEditor.insertedTextBackground": "sage/20",
-    "diffEditor.removedTextBackground": "rose/20",
+    "editorOverviewRuler.findMatchForeground": "sienna/88",
+    "editorOverviewRuler.errorForeground": "cinnabar",
+    "editorOverviewRuler.warningForeground": "ochre",
+    "editorOverviewRuler.infoForeground": "woad",
+    "editorError.foreground": "cinnabar",
+    "editorWarning.foreground": "ochre",
+    "editorInfo.foreground": "woad",
+    "editorHint.foreground": "verdigris",
+    "editorGutter.addedBackground": "lichen",
+    "editorGutter.modifiedBackground": "ochre",
+    "editorGutter.deletedBackground": "cinnabar",
+    "diffEditor.insertedTextBackground": "lichen/20",
+    "diffEditor.removedTextBackground": "cinnabar/20",
     "editorWidget.background": "bg-hl",
     "editorWidget.border": "border",
     "editorSuggestWidget.background": "bg-hl",
     "editorSuggestWidget.border": "border",
     "editorSuggestWidget.foreground": "ui-text",
     "editorSuggestWidget.selectedBackground": "region",
-    "editorSuggestWidget.highlightForeground": "moss",
+    "editorSuggestWidget.highlightForeground": "ochre",
     "editorHoverWidget.background": "bg-hl",
     "editorHoverWidget.border": "border",
-    "peekView.border": "moss",
+    "peekView.border": "ochre",
     "peekViewEditor.background": "ui-panel",
     "peekViewResult.background": "ui-hover",
     "peekViewTitle.background": "bg-hl",
     "panel.background": "ui-panel",
     "panel.border": "bg-hl",
-    "panelTitle.activeBorder": "moss",
+    "panelTitle.activeBorder": "ochre",
     "panelTitle.activeForeground": "fg",
     "panelTitle.inactiveForeground": "comment",
     "statusBar.background": "bg-deep",
@@ -152,37 +152,37 @@
     "titleBar.border": "ui-divider",
     "breadcrumb.foreground": "comment",
     "breadcrumb.focusForeground": "fg",
-    "breadcrumb.activeSelectionForeground": "moss",
-    "gitDecoration.addedResourceForeground": "sage",
-    "gitDecoration.modifiedResourceForeground": "moss",
-    "gitDecoration.deletedResourceForeground": "rose",
-    "gitDecoration.untrackedResourceForeground": "slate",
+    "breadcrumb.activeSelectionForeground": "ochre",
+    "gitDecoration.addedResourceForeground": "lichen",
+    "gitDecoration.modifiedResourceForeground": "ochre",
+    "gitDecoration.deletedResourceForeground": "cinnabar",
+    "gitDecoration.untrackedResourceForeground": "woad",
     "gitDecoration.ignoredResourceForeground": "ui-disabled",
-    "gitDecoration.conflictingResourceForeground": "plum",
+    "gitDecoration.conflictingResourceForeground": "madder",
     "terminal.background": "ui-panel",
     "terminal.foreground": "fg",
-    "terminalCursor.foreground": "moss",
-    "terminal.selectionBackground": "moss/33"
+    "terminalCursor.foreground": "ochre",
+    "terminal.selectionBackground": "ochre/33"
   },
   "semanticTokenColors": {
     "variable": "fg",
-    "variable.readonly": "plum",
+    "variable.readonly": "madder",
     "parameter": "fg",
     "property": "property-text",
-    "function": "moss",
-    "method": "moss",
-    "class": "amber",
-    "interface": "amber",
-    "struct": "amber",
-    "enum": "amber",
-    "enumMember": "plum",
-    "type": "amber",
-    "typeParameter": "slate",
-    "namespace": "amber",
-    "keyword": "clay",
-    "string": "sage",
-    "number": "plum",
-    "regexp": "slate",
+    "function": "verdigris",
+    "method": "verdigris",
+    "class": "woad",
+    "interface": "woad",
+    "struct": "woad",
+    "enum": "woad",
+    "enumMember": "madder",
+    "type": "woad",
+    "typeParameter": "woad",
+    "namespace": "woad",
+    "keyword": "ochre",
+    "string": "lichen",
+    "number": "madder",
+    "regexp": "sienna",
     "operator": "fg-dim",
     "comment": {
       "foreground": "comment-text",
@@ -213,7 +213,7 @@
         "keyword.operator.logical"
       ],
       "settings": {
-        "foreground": "clay"
+        "foreground": "ochre"
       }
     },
     {
@@ -237,7 +237,7 @@
         "variable.function"
       ],
       "settings": {
-        "foreground": "moss"
+        "foreground": "verdigris"
       }
     },
     {
@@ -249,7 +249,7 @@
         "punctuation.definition.string"
       ],
       "settings": {
-        "foreground": "sage"
+        "foreground": "lichen"
       }
     },
     {
@@ -261,7 +261,7 @@
         "entity.name.function.macro"
       ],
       "settings": {
-        "foreground": "slate"
+        "foreground": "sienna"
       }
     },
     {
@@ -275,7 +275,7 @@
         "support.class"
       ],
       "settings": {
-        "foreground": "amber"
+        "foreground": "woad"
       }
     },
     {
@@ -288,7 +288,7 @@
         "variable.other.enummember"
       ],
       "settings": {
-        "foreground": "plum"
+        "foreground": "madder"
       }
     },
     {
@@ -330,7 +330,7 @@
         "punctuation.definition.tag"
       ],
       "settings": {
-        "foreground": "clay"
+        "foreground": "ochre"
       }
     },
     {
@@ -340,7 +340,7 @@
         "entity.name.section"
       ],
       "settings": {
-        "foreground": "moss",
+        "foreground": "ochre",
         "fontStyle": "bold"
       }
     },
@@ -350,7 +350,7 @@
         "markup.bold"
       ],
       "settings": {
-        "foreground": "clay",
+        "foreground": "sienna",
         "fontStyle": "bold"
       }
     },
@@ -360,7 +360,7 @@
         "markup.italic"
       ],
       "settings": {
-        "foreground": "amber",
+        "foreground": "fg",
         "fontStyle": "italic"
       }
     },
@@ -371,7 +371,7 @@
         "markup.fenced_code.block"
       ],
       "settings": {
-        "foreground": "sage"
+        "foreground": "lichen"
       }
     },
     {
@@ -380,7 +380,7 @@
         "markup.underline.link"
       ],
       "settings": {
-        "foreground": "slate"
+        "foreground": "woad"
       }
     },
     {
@@ -403,7 +403,7 @@
         "keyword.other.documentation"
       ],
       "settings": {
-        "foreground": "slate",
+        "foreground": "sienna",
         "fontStyle": "italic"
       }
     },
@@ -414,7 +414,7 @@
         "punctuation.definition.annotation"
       ],
       "settings": {
-        "foreground": "moss"
+        "foreground": "verdigris"
       }
     },
     {
@@ -425,7 +425,7 @@
         "keyword.control.anchor.regexp"
       ],
       "settings": {
-        "foreground": "slate"
+        "foreground": "sienna"
       }
     },
     {
@@ -434,7 +434,7 @@
         "constant.other.keyword"
       ],
       "settings": {
-        "foreground": "moss"
+        "foreground": "verdigris"
       }
     },
     {
@@ -443,7 +443,7 @@
         "constant.other.symbol"
       ],
       "settings": {
-        "foreground": "plum"
+        "foreground": "madder"
       }
     },
     {
@@ -453,7 +453,7 @@
         "entity.other.attribute-name.id.css"
       ],
       "settings": {
-        "foreground": "clay"
+        "foreground": "ochre"
       }
     },
     {
@@ -471,7 +471,7 @@
         "entity.name.section.group-title.ini"
       ],
       "settings": {
-        "foreground": "amber",
+        "foreground": "woad",
         "fontStyle": ""
       }
     },
@@ -481,7 +481,7 @@
         "string.other.link"
       ],
       "settings": {
-        "foreground": "slate"
+        "foreground": "woad"
       }
     },
     {
@@ -500,7 +500,7 @@
         "punctuation.definition.list"
       ],
       "settings": {
-        "foreground": "clay"
+        "foreground": "ochre"
       }
     },
     {
@@ -511,7 +511,7 @@
         "punctuation.definition.inserted"
       ],
       "settings": {
-        "foreground": "sage"
+        "foreground": "lichen"
       }
     },
     {
@@ -522,7 +522,7 @@
         "punctuation.definition.deleted"
       ],
       "settings": {
-        "foreground": "rose"
+        "foreground": "cinnabar"
       }
     },
     {
@@ -532,7 +532,7 @@
         "punctuation.definition.changed"
       ],
       "settings": {
-        "foreground": "moss"
+        "foreground": "ochre"
       }
     },
     {
@@ -552,7 +552,7 @@
         "meta.scope.subject.git-commit"
       ],
       "settings": {
-        "foreground": "moss"
+        "foreground": "ochre"
       }
     },
     {
@@ -561,7 +561,7 @@
         "support.function.git-rebase"
       ],
       "settings": {
-        "foreground": "clay"
+        "foreground": "ochre"
       }
     },
     {

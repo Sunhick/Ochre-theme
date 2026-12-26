@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Emacs and rsvg-convert
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends emacs-nox librsvg2-bin zip
+
+      - name: Build and check
+        run: make check
+
+      - name: Generated files are up to date
+        # PNGs are excluded: rsvg-convert versions render them slightly differently.
+        run: |
+          if ! git diff --quiet -- . ':(exclude)*.png'; then
+            echo "::error::Generated files differ from the commit. Run 'make build' and commit the result."
+            git diff --stat -- . ':(exclude)*.png'
+            exit 1
+          fi
+
+      - name: Build bundles
+        run: make dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ochre-theme-bundles
+          path: dist/
+          if-no-files-found: error

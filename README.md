@@ -193,6 +193,24 @@ path is broken, point the Makefile at another one, for example
 `make NPX=~/.nvm/versions/node/v22.14.0/bin/npx vsix`. Screenshots also
 need Emacs.app, Visual Studio Code.app and Google Chrome.app.
 
+### Releases
+
+GitHub Actions builds every push and pull request (`.github/workflows/ci.yml`):
+it runs `make check`, fails if the generated files are out of date, and
+attaches the `make dist` bundles to the run.
+
+To publish a release, bump `"version"` in `vscode/package.json`, run
+`make build`, commit, then push a matching tag:
+
+```sh
+git tag v3.0.1
+git push origin v3.0.1
+```
+
+`.github/workflows/release.yml` checks that the tag matches the version,
+runs `make dist`, and creates a GitHub Release with the `.vsix`, the Chrome
+`.zip`, the Emacs `.tar.gz`, and the Ghostty and iTerm2 themes attached.
+
 ### Layout
 
 | Path                            | What                                                     |

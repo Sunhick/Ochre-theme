@@ -11,6 +11,11 @@
   quotes and links, config keys and CSS selectors.
 - Terminal black is visible on the terminal background.
 
+## 3.0.1
+
+- Darker Ochre background (editor `#292926`).
+- Makefile bundles and GitHub Actions CI and release workflows.
+
 ## 3.0.0
 
 - A single theme, **Ochre**: the Ochre & Basalt palette with its surfaces

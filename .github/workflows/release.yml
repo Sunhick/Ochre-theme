@@ -1,0 +1,48 @@
+name: Release
+
+# Push a tag like v3.0.0 (matching "version" in vscode/package.json) to build
+# every bundle and publish them as a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Emacs and rsvg-convert
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends emacs-nox librsvg2-bin zip
+
+      - name: Tag matches the extension version
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('vscode/package.json'))['version'])")
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match vscode/package.json version ${version}."
+            exit 1
+          fi
+
+      - name: Build bundles
+        run: make dist
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --title "Ochre ${GITHUB_REF_NAME}" \
+            --generate-notes

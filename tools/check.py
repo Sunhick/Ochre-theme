@@ -6,6 +6,8 @@
   3. Contrast stays within the design targets.
      This includes text on selections, search matches and diffs, and the
      3:1 that WCAG asks of focus outlines and input borders.
+  1b. Interface colors (selection, search, brackets, change marks, tabs)
+     match between Emacs, VS Code, Ghostty and Chrome.
   4. The Chrome theme uses palette colors and readable text pairs.
   5. Harmony: the neutral ramp runs steadily from background to text,
      accents stay distinct, and the pairs that carry meaning stay distinct
@@ -149,6 +151,35 @@ ROLES = [
     ("link", "link", "markup.underline.link.markdown"),
 ]
 
+# (idea, Emacs face, attribute, VS Code color).  These must share a palette
+# color; its step (tint, soft, ...) and alpha may differ to suit the editor.
+UI_ROLES = [
+    ("selection", "region", "background", "editor.selectionBackground"),
+    ("terminal selection", "region", "background", "terminal.selectionBackground"),
+    ("current match", "isearch", "background", "editor.findMatchBackground"),
+    ("other matches", "lazy-highlight", "background", "editor.findMatchHighlightBackground"),
+    ("match border", "isearch", "background", "editor.findMatchBorder"),
+    ("listed match", "match", "background", "peekViewResult.matchHighlightBackground"),
+    ("filter match", "orderless-match-face-0", "foreground", "list.highlightForeground"),
+    ("completion match", "company-tooltip-common", "foreground",
+     "editorSuggestWidget.highlightForeground"),
+    ("matching bracket", "show-paren-match", "foreground", "editorBracketMatch.border"),
+    ("added mark", "diff-hl-insert", "background", "editorGutter.addedBackground"),
+    ("changed mark", "diff-hl-change", "background", "editorGutter.modifiedBackground"),
+    ("deleted mark", "diff-hl-delete", "background", "editorGutter.deletedBackground"),
+    ("tab strip", "tab-bar", "background", "editorGroupHeader.tabsBackground"),
+    ("inactive tab", "tab-bar-tab-inactive", "background", "tab.inactiveBackground"),
+    ("active tab", "tab-line-tab-current", "background", "tab.activeBackground"),
+    ("current line", "hl-line", "background", "editor.lineHighlightBackground"),
+    ("cursor", "cursor", "background", "editorCursor.foreground"),
+    ("line number", "line-number", "foreground", "editorLineNumber.foreground"),
+    ("current line number", "line-number-current-line", "foreground",
+     "editorLineNumber.activeForeground"),
+    ("error", "error", "foreground", "editorError.foreground"),
+    ("warning", "warning", "foreground", "editorWarning.foreground"),
+    ("link", "link", "foreground", "textLink.foreground"),
+]
+
 
 # Emacs faces that only draw lines, dots or fills, not text to read.
 DECORATIVE = re.compile(r"^(cursor|vertical-border|window-divider|fill-column|separator-line|"
@@ -224,9 +255,38 @@ def vscode_role(rules, scope, p):
     return next(k for k, v in p.items() if v == hex_ and not k.startswith("term-"))
 
 
+def family(role):
+    """The palette color behind a role: "ochre-soft" and "ochre/24" -> "ochre"."""
+    role = role.partition("/")[0]
+    name = role.rpartition("-")[0]
+    return name if name in {n for n, _, _ in palette.ACCENTS} else role
+
+
+def ui_failures(faces):
+    """Interface colors that differ between ports."""
+    out = []
+    for source in sorted({v["vscode_source"] for v in variants.VARIANTS}):
+        colors = json.load(open(os.path.join(ROOT, source)))["colors"]
+        for idea, face, attr, key in UI_ROLES:
+            m = re.search(rf":{attr} ([\w-]+)", faces.get(face, ""))
+            e, c = m and m[1], colors.get(key)
+            if not e or not c or family(e) != family(c):
+                out.append(f"{idea}: Emacs {face}={e}, VS Code {key}={c}")
+    strip = re.search(r":background ([\w-]+)", faces["tab-bar"])[1]
+    if chrome.COLORS["background_tab"] != strip:
+        out.append(f"tab strip: Emacs tab-bar={strip}, Chrome={chrome.COLORS['background_tab']}")
+    for v in variants.VARIANTS:
+        p = palette.build(v)
+        text = open(os.path.join(ROOT, "ghostty", terminals.ghostty_file(v))).read()
+        if re.search(r"^selection-background = (#\w+)", text, re.M)[1].upper() != p["region"]:
+            out.append(f"{v['id']}: Ghostty selection is not region")
+    return out
+
+
 def main():
-    failures = []
     faces = emacs_faces()
+    failures = ui_failures(faces)
+    print(f"Checked {len(UI_ROLES)} interface colors across Emacs, VS Code, Ghostty and Chrome")
     for v in variants.VARIANTS:
         p = palette.build(v)
         limits = {**LIMITS[v["kind"]], **v.get("limits", {})}

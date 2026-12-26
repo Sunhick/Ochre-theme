@@ -58,7 +58,7 @@
     (bg              . "#1A231D")
     (bg-hl           . "#222A24")
     (bg-raised       . "#222A24")
-    (region          . "#2C342E")
+    (region          . "#2E3630")
     (border          . "#353E38")
     (guide           . "#454F48")
     (faint           . "#938870")

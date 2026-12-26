@@ -6,7 +6,7 @@ against role names.
 
 Neutral roles, from the editor's background toward its text:
 
-  bg-deep    window chrome: sidebars, tab strip, status bar, code blocks
+  bg-deep    window chrome: frame, tab strip, status bar, code blocks
   bg         editor background
   bg-hl      current line, inputs, header line
   bg-raised  popups, mode line, tooltips

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Selected text is slate instead of a gold tint, as in Emacs and Ghostty.
+- Ochre and Ochre Dim: a brighter selection, easier to see on the current line.
+- Search matches are sienna everywhere, including lists and suggestions.
+- The tab strip uses the darkest surface, so the active tab stands out more.
+- Emacs: sienna search matches, ochre marks for changed lines and a verdigris
+  matching bracket, as in VS Code.
+
 ## 3.1.1
 
 - Extension icon.

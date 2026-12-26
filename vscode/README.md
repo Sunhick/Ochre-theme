@@ -37,11 +37,11 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 | Role | Hex | OKLCH L / C / H | Contrast | Used for |
 |------|-----|-----------------|----------|----------|
-| `bg-deep` | `#101913` | 0.202 / 0.018 / 155° | 1.1:1 | Sidebars, tab strip, status bar, code blocks |
+| `bg-deep` | `#101913` | 0.202 / 0.018 / 155° | 1.1:1 | Window frame, tab strip, status bar, code blocks |
 | `bg` | `#1A231D` | 0.245 / 0.017 / 156° | 1.0:1 | Editor background |
 | `bg-hl` | `#222A24` | 0.275 / 0.016 / 153° | 1.1:1 | Current line, inputs, header line |
 | `bg-raised` | `#222A24` | 0.275 / 0.016 / 153° | 1.1:1 | Popups, mode line, tooltips |
-| `region` | `#2C342E` | 0.315 / 0.015 / 153° | 1.3:1 | Selection, matching paren |
+| `region` | `#313A34` | 0.338 / 0.016 / 156° | 1.4:1 | Selection |
 | `border` | `#353E38` | 0.353 / 0.016 / 156° | 1.5:1 | Borders, dividers, whitespace marks |
 | `guide` | `#454F48` | 0.416 / 0.017 / 155° | 1.9:1 | Active indent guide, scrollbar thumb |
 | `faint` | `#988C74` | 0.644 / 0.037 / 85° | 4.9:1 | Line numbers, inlay hints |
@@ -70,11 +70,11 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 | Role | Hex | OKLCH L / C / H | Contrast | Used for |
 |------|-----|-----------------|----------|----------|
-| `bg-deep` | `#101913` | 0.202 / 0.018 / 155° | 1.1:1 | Sidebars, tab strip, status bar, code blocks |
+| `bg-deep` | `#101913` | 0.202 / 0.018 / 155° | 1.1:1 | Window frame, tab strip, status bar, code blocks |
 | `bg` | `#1A231D` | 0.245 / 0.017 / 156° | 1.0:1 | Editor background |
 | `bg-hl` | `#222A24` | 0.275 / 0.016 / 153° | 1.1:1 | Current line, inputs, header line |
 | `bg-raised` | `#222A24` | 0.275 / 0.016 / 153° | 1.1:1 | Popups, mode line, tooltips |
-| `region` | `#2C342E` | 0.315 / 0.015 / 153° | 1.3:1 | Selection, matching paren |
+| `region` | `#2E3630` | 0.323 / 0.015 / 153° | 1.3:1 | Selection |
 | `border` | `#353E38` | 0.353 / 0.016 / 156° | 1.5:1 | Borders, dividers, whitespace marks |
 | `guide` | `#454F48` | 0.416 / 0.017 / 155° | 1.9:1 | Active indent guide, scrollbar thumb |
 | `faint` | `#938870` | 0.630 / 0.037 / 86° | 4.6:1 | Line numbers, inlay hints |
@@ -103,11 +103,11 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 | Role | Hex | OKLCH L / C / H | Contrast | Used for |
 |------|-----|-----------------|----------|----------|
-| `bg-deep` | `#E5D1B4` | 0.870 / 0.045 / 77° | 1.2:1 | Sidebars, tab strip, status bar, code blocks |
+| `bg-deep` | `#E5D1B4` | 0.870 / 0.045 / 77° | 1.2:1 | Window frame, tab strip, status bar, code blocks |
 | `bg` | `#F4E1C5` | 0.918 / 0.042 / 78° | 1.0:1 | Editor background |
 | `bg-hl` | `#EBD7BA` | 0.888 / 0.044 / 77° | 1.1:1 | Current line, inputs, header line |
 | `bg-raised` | `#EBD7BA` | 0.888 / 0.044 / 77° | 1.1:1 | Popups, mode line, tooltips |
-| `region` | `#DFCBAE` | 0.851 / 0.045 / 77° | 1.2:1 | Selection, matching paren |
+| `region` | `#DFCBAE` | 0.851 / 0.045 / 77° | 1.2:1 | Selection |
 | `border` | `#CDB99C` | 0.795 / 0.046 / 77° | 1.5:1 | Borders, dividers, whitespace marks |
 | `guide` | `#B0A093` | 0.716 / 0.026 / 61° | 2.0:1 | Active indent guide, scrollbar thumb |
 | `faint` | `#706156` | 0.504 / 0.026 / 58° | 4.6:1 | Line numbers, inlay hints |

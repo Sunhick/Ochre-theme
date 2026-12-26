@@ -5,7 +5,7 @@
 #   make check      run the consistency checks
 #   make dist       build, check and write all release bundles to dist/
 #   make vsix       VS Code extension (.vsix)
-#   make chrome     Chrome themes (.zip, the Web Store upload format)
+#   make chrome     Chrome themes and Ochre Pages (.zip, the Web Store upload format)
 #   make emacs      Emacs theme (.tar.gz) after a warning-free byte-compile
 #   make terminals  Ghostty themes and iTerm2 presets
 #   make screens    re-render the README screenshots
@@ -45,11 +45,12 @@ vsix: check
 
 chrome: check
 	@mkdir -p $(DIST)
-	rm -f $(DIST)/$(NAME)-chrome-$(VERSION).zip $(DIST)/$(NAME)-dim-chrome-$(VERSION).zip $(DIST)/$(NAME)-light-chrome-$(VERSION).zip
-	cd chrome/Ochre && zip -qr ../../$(DIST)/$(NAME)-chrome-$(VERSION).zip .
-	cd "chrome/Ochre Dim" && zip -qr ../../$(DIST)/$(NAME)-dim-chrome-$(VERSION).zip .
-	cd "chrome/Ochre Light" && zip -qr ../../$(DIST)/$(NAME)-light-chrome-$(VERSION).zip .
-	@echo "wrote $(DIST)/$(NAME)[-dim|-light]-chrome-$(VERSION).zip"
+	rm -f $(DIST)/$(NAME)-chrome-$(VERSION).zip $(DIST)/$(NAME)-dim-chrome-$(VERSION).zip $(DIST)/$(NAME)-light-chrome-$(VERSION).zip $(DIST)/$(NAME)-pages-chrome-$(VERSION).zip
+	cd chrome/Ochre && zip -qr ../../$(DIST)/$(NAME)-chrome-$(VERSION).zip . -x "Cached Theme.pak"
+	cd "chrome/Ochre Dim" && zip -qr ../../$(DIST)/$(NAME)-dim-chrome-$(VERSION).zip . -x "Cached Theme.pak"
+	cd "chrome/Ochre Light" && zip -qr ../../$(DIST)/$(NAME)-light-chrome-$(VERSION).zip . -x "Cached Theme.pak"
+	cd "chrome/Ochre Pages" && zip -qr ../../$(DIST)/$(NAME)-pages-chrome-$(VERSION).zip . -x "Cached Theme.pak"
+	@echo "wrote $(DIST)/$(NAME)[-dim|-light|-pages]-chrome-$(VERSION).zip"
 
 emacs: check
 	@mkdir -p $(DIST)

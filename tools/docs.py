@@ -4,11 +4,11 @@ from colorspace import oklch_of
 from palette import ACCENTS, ACCENT_STEPS, NEUTRAL_ROLES, accent_key, ratio
 
 NEUTRAL_USE = {
-    "bg-deep": "Sidebars, tab strip, status bar, code blocks",
+    "bg-deep": "Window frame, tab strip, status bar, code blocks",
     "bg": "Editor background",
     "bg-hl": "Current line, inputs, header line",
     "bg-raised": "Popups, mode line, tooltips",
-    "region": "Selection, matching paren",
+    "region": "Selection",
     "border": "Borders, dividers, whitespace marks",
     "guide": "Active indent guide, scrollbar thumb",
     "faint": "Line numbers, inlay hints",

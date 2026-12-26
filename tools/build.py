@@ -8,6 +8,7 @@
   iterm/<label>.itermcolors                  iTerm2 color preset
   vscode/icon.png                            Marketplace icon (needs rsvg-convert)
   chrome/<label>/manifest.json, icon.png      Chrome theme extension
+  chrome/Ochre Pages/                        manifest.json, palette.js, icon.png
   assets/palette-<id>.svg / .png             swatches (PNG needs rsvg-convert)
   README.md, vscode/README.md                palette tables between markers
 
@@ -24,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chrome  # noqa: E402
 import docs  # noqa: E402
 import emacs  # noqa: E402
+import pages  # noqa: E402
 import palette  # noqa: E402
 import swatches  # noqa: E402
 import terminals  # noqa: E402
@@ -85,7 +87,11 @@ def main():
               f"{len(theme['tokenColors'])} token rules, "
               f"{len(theme['semanticTokenColors'])} semantic rules")
 
-    chrome.write_icon(palette.build(variants.OCHRE), path("vscode", "icon.png"))
+    p = palette.build(variants.OCHRE)
+    chrome.write_icon(p, path("vscode", "icon.png"))
+    has_icon = chrome.write_icon(p, path("chrome", pages.FOLDER, "icon.png"))
+    write(os.path.join("chrome", pages.FOLDER, "manifest.json"), pages.manifest(version, has_icon))
+    write(os.path.join("chrome", pages.FOLDER, "palette.js"), pages.palette_js(p))
 
     pkg_path = path("vscode", "package.json")
     pkg = json.load(open(pkg_path))

@@ -114,12 +114,13 @@ text, and operators use the dimmed text color, so the accents only mark
 things worth noticing.
 
 **One accent for attention.** In the interface, ochre marks what is active
-and sienna marks search matches, so matches stand apart from selection.
+and sienna marks search matches, so matches stand apart from the slate
+selection. A matching bracket is verdigris and changed lines are ochre.
 
 **One palette, every tool.** Every port reads the same colors, and the 16
 terminal colors are identical in Emacs, the VS Code terminal, Ghostty and
-iTerm2. `tools/check.py` verifies this, and that syntax roles match between
-Emacs and VS Code.
+iTerm2. `tools/check.py` verifies this, and that syntax and interface colors
+(selection, search, brackets, change marks, tabs) match between editors.
 
 **Restrained type styles.** Italic is for comments, docs, quotes and
 Markdown italics. In code, bold is kept for warnings and errors.
@@ -162,11 +163,11 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 | Role | Hex | OKLCH L / C / H | Contrast | Used for |
 |------|-----|-----------------|----------|----------|
-| `bg-deep` | `#101913` | 0.202 / 0.018 / 155° | 1.1:1 | Sidebars, tab strip, status bar, code blocks |
+| `bg-deep` | `#101913` | 0.202 / 0.018 / 155° | 1.1:1 | Window frame, tab strip, status bar, code blocks |
 | `bg` | `#1A231D` | 0.245 / 0.017 / 156° | 1.0:1 | Editor background |
 | `bg-hl` | `#222A24` | 0.275 / 0.016 / 153° | 1.1:1 | Current line, inputs, header line |
 | `bg-raised` | `#222A24` | 0.275 / 0.016 / 153° | 1.1:1 | Popups, mode line, tooltips |
-| `region` | `#2C342E` | 0.315 / 0.015 / 153° | 1.3:1 | Selection, matching paren |
+| `region` | `#313A34` | 0.338 / 0.016 / 156° | 1.4:1 | Selection |
 | `border` | `#353E38` | 0.353 / 0.016 / 156° | 1.5:1 | Borders, dividers, whitespace marks |
 | `guide` | `#454F48` | 0.416 / 0.017 / 155° | 1.9:1 | Active indent guide, scrollbar thumb |
 | `faint` | `#988C74` | 0.644 / 0.037 / 85° | 4.9:1 | Line numbers, inlay hints |
@@ -195,11 +196,11 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 | Role | Hex | OKLCH L / C / H | Contrast | Used for |
 |------|-----|-----------------|----------|----------|
-| `bg-deep` | `#101913` | 0.202 / 0.018 / 155° | 1.1:1 | Sidebars, tab strip, status bar, code blocks |
+| `bg-deep` | `#101913` | 0.202 / 0.018 / 155° | 1.1:1 | Window frame, tab strip, status bar, code blocks |
 | `bg` | `#1A231D` | 0.245 / 0.017 / 156° | 1.0:1 | Editor background |
 | `bg-hl` | `#222A24` | 0.275 / 0.016 / 153° | 1.1:1 | Current line, inputs, header line |
 | `bg-raised` | `#222A24` | 0.275 / 0.016 / 153° | 1.1:1 | Popups, mode line, tooltips |
-| `region` | `#2C342E` | 0.315 / 0.015 / 153° | 1.3:1 | Selection, matching paren |
+| `region` | `#2E3630` | 0.323 / 0.015 / 153° | 1.3:1 | Selection |
 | `border` | `#353E38` | 0.353 / 0.016 / 156° | 1.5:1 | Borders, dividers, whitespace marks |
 | `guide` | `#454F48` | 0.416 / 0.017 / 155° | 1.9:1 | Active indent guide, scrollbar thumb |
 | `faint` | `#938870` | 0.630 / 0.037 / 86° | 4.6:1 | Line numbers, inlay hints |
@@ -228,11 +229,11 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 | Role | Hex | OKLCH L / C / H | Contrast | Used for |
 |------|-----|-----------------|----------|----------|
-| `bg-deep` | `#E5D1B4` | 0.870 / 0.045 / 77° | 1.2:1 | Sidebars, tab strip, status bar, code blocks |
+| `bg-deep` | `#E5D1B4` | 0.870 / 0.045 / 77° | 1.2:1 | Window frame, tab strip, status bar, code blocks |
 | `bg` | `#F4E1C5` | 0.918 / 0.042 / 78° | 1.0:1 | Editor background |
 | `bg-hl` | `#EBD7BA` | 0.888 / 0.044 / 77° | 1.1:1 | Current line, inputs, header line |
 | `bg-raised` | `#EBD7BA` | 0.888 / 0.044 / 77° | 1.1:1 | Popups, mode line, tooltips |
-| `region` | `#DFCBAE` | 0.851 / 0.045 / 77° | 1.2:1 | Selection, matching paren |
+| `region` | `#DFCBAE` | 0.851 / 0.045 / 77° | 1.2:1 | Selection |
 | `border` | `#CDB99C` | 0.795 / 0.046 / 77° | 1.5:1 | Borders, dividers, whitespace marks |
 | `guide` | `#B0A093` | 0.716 / 0.026 / 61° | 2.0:1 | Active indent guide, scrollbar thumb |
 | `faint` | `#706156` | 0.504 / 0.026 / 58° | 4.6:1 | Line numbers, inlay hints |
@@ -266,7 +267,7 @@ themes also use the template in `tools/sources/ochre.json`. The Makefile wraps t
 | `make check`          | Build, then run the consistency checks                       |
 | `make dist`           | Build, check and write every bundle to `dist/`               |
 | `make vsix`           | VS Code extension, `dist/ochre-theme-<version>.vsix`         |
-| `make chrome`         | Chrome themes, `dist/ochre-theme[-dim\|-light]-chrome-<version>.zip` |
+| `make chrome`         | Chrome themes and Ochre Pages, `dist/ochre-theme[-dim\|-light\|-pages]-chrome-<version>.zip` |
 | `make emacs`          | Byte-compile, then `dist/ochre-theme-emacs-<version>.tar.gz` |
 | `make terminals`      | Ghostty themes and iTerm2 presets in `dist/`                 |
 | `make screens`        | Re-render the README screenshots                             |
@@ -319,6 +320,7 @@ token. To turn that on:
 | `tools/vscode.py`               | Fills the VS Code template                               |
 | `tools/terminals.py`            | Ghostty theme and iTerm2 color preset                    |
 | `tools/chrome.py`               | Chrome theme extension                                   |
+| `tools/pages.py`                | Manifest and colors for `chrome/Ochre Pages/`            |
 | `tools/swatches.py`             | Palette image in `assets/`                               |
 | `tools/docs.py`                 | Palette tables in the READMEs                            |
 | `tools/build.py`                | Runs all of the above                                    |
@@ -328,6 +330,7 @@ token. To turn that on:
 | `emacs/ochre*-theme.el`         | Generated: palette + `ochre-theme-common-apply`          |
 | `vscode/`                       | VS Code extension; `themes/` is generated                |
 | `ghostty/`, `iterm/`, `chrome/` | Terminal and browser themes; generated                   |
+| `chrome/Ochre Pages/*.js`       | Dark page extension; written by hand except `palette.js` |
 
 To change a color, edit `tools/variants.py`, then run `make check`. To
 change which color something in VS Code uses, edit
@@ -404,3 +407,22 @@ The window frame and tab strip use the darkest surface, the active tab and
 toolbar match the editor background, and the address bar is a raised
 input. To go back to the default look, open `chrome://settings/appearance`
 and click **Reset to default**.
+
+#### Dark web pages
+
+A Chrome theme can't change web pages, so sites with a dark mode stay black.
+**Ochre Pages** is a separate extension that paints their near-black
+backgrounds with Ochre's slate. Load the `chrome/Ochre Pages` folder the same
+way as a theme; the two work together.
+
+- Light pages, text, images, buttons and colored areas are left alone.
+- With Chrome's Auto Dark Mode on (`chrome://flags/#enable-force-dark`), light
+  sites get the slate too, instead of Chrome's `#121212`.
+- If a site looks wrong, click the extension's icon to turn it off for that
+  site. Click again to turn it back on.
+- Chrome asks for access to all sites because the extension has to restyle
+  them. It makes no network requests, and the list of sites you turn off stays
+  in your browser profile.
+- The slate is lighter than black, so gray text on those sites loses some
+  contrast.
+- Chrome doesn't let extensions change its own pages or the Web Store.

@@ -19,3 +19,6 @@ __pycache__/
 
 # Release bundles (make dist)
 dist/
+
+# Written by Chrome when a theme is loaded unpacked
+Cached Theme.pak

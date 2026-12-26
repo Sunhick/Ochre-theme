@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Ochre Pages",
+  "version": "3.1.1",
+  "description": "Paints dark web pages with Ochre's green slate instead of black.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Ochre Pages",
+    "default_icon": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "palette.js",
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "icons": {
+    "128": "icon.png"
+  }
+}

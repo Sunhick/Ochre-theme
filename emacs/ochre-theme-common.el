@@ -198,14 +198,14 @@
     (git-rebase-comment-heading :foreground ochre-soft)
 
     ;; Search and matching
-    (isearch :background ochre :foreground bg :weight bold)
+    (isearch :background sienna :foreground bg :weight bold)
     (isearch-fail :background cinnabar-muted :foreground cinnabar-strong)
-    (isearch-group-1 :background sienna :foreground bg)
+    (isearch-group-1 :background ochre :foreground bg)
     (isearch-group-2 :background lichen :foreground bg)
-    (lazy-highlight :background ochre-muted :foreground ochre-strong)
-    (match :background woad-muted :foreground woad-strong :weight bold)
+    (lazy-highlight :background sienna-muted :foreground sienna-strong)
+    (match :background sienna-muted :foreground sienna-strong :weight bold)
     (query-replace :inherit isearch)
-    (show-paren-match :background region :foreground ochre :weight bold)
+    (show-paren-match :background verdigris-tint :foreground verdigris :weight bold)
     (show-paren-match-expression :background bg-raised)
     (show-paren-mismatch :background cinnabar :foreground bg :weight bold)
 
@@ -227,8 +227,8 @@
     (corfu-border :background border)
     (corfu-bar :background guide)
     (vertico-current :background region :extend t)
-    (orderless-match-face-0 :foreground ochre :weight bold)
-    (orderless-match-face-1 :foreground sienna :weight bold)
+    (orderless-match-face-0 :foreground sienna :weight bold)
+    (orderless-match-face-1 :foreground ochre :weight bold)
     (orderless-match-face-2 :foreground madder :weight bold)
     (orderless-match-face-3 :foreground lichen :weight bold)
     (marginalia-documentation :foreground comment :slant italic)
@@ -251,7 +251,7 @@
     (diff-refine-changed :background ochre-muted :foreground ochre-strong :weight bold)
     (diff-hl-insert :background lichen-soft :foreground lichen-soft)
     (diff-hl-delete :background cinnabar-soft :foreground cinnabar-soft)
-    (diff-hl-change :background woad-soft :foreground woad-soft)
+    (diff-hl-change :background ochre-soft :foreground ochre-soft)
 
     ;; Magit
     (magit-section-heading :foreground ochre :weight bold)

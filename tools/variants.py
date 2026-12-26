@@ -36,7 +36,7 @@ OCHRE = {
         "#1A231D",  # bg: editor
         "#222A24",  # bg-hl: current line
         "#222A24",  # bg-raised: widgets, popups
-        "#2C342E",  # region: selection
+        "#313A34",  # region: selection
         "#353E38",  # border
         "#454F48",  # guide: active indent guide
         "#988C74",  # faint: line numbers
@@ -106,7 +106,7 @@ OCHRE_DIM = {
         "#1A231D",  # bg: editor
         "#222A24",  # bg-hl: current line
         "#222A24",  # bg-raised: widgets, popups
-        "#2C342E",  # region: selection
+        "#2E3630",  # region: selection
         "#353E38",  # border
         "#454F48",  # guide: active indent guide
         "#938870",  # faint: line numbers

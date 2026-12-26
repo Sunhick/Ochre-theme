@@ -31,13 +31,13 @@ OCHRE = {
     "description": "Mineral pigments on green slate, led by ochre gold",
     "vscode_source": "tools/sources/ochre.json",
     "neutrals": [
-        "#141D17",  # bg-deep: activity bar, status bar, title bar
-        "#1E2721",  # bg: editor
-        "#252F29",  # bg-hl: current line
-        "#252F29",  # bg-raised: widgets, popups
-        "#303933",  # region: selection
-        "#3A433D",  # border
-        "#4A544D",  # guide: active indent guide
+        "#101913",  # bg-deep: activity bar, status bar, title bar
+        "#1A231D",  # bg: editor
+        "#222A24",  # bg-hl: current line
+        "#222A24",  # bg-raised: widgets, popups
+        "#2C342E",  # region: selection
+        "#353E38",  # border
+        "#454F48",  # guide: active indent guide
         "#958C79",  # faint: line numbers
         "#A29985",  # comment
         "#B3A992",  # fg-dim: operators
@@ -63,30 +63,30 @@ OCHRE = {
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018},
     "syntax_text": {"comment-text": "#ADA490", "property-text": "#D2C8B1"},
     "ui": {
-        "ui-panel":     "#19221C",   # sidebar, panel, terminal
+        "ui-panel":     "#151E18",   # sidebar, panel, terminal
         "ui-text":      "#D2C8B1",   # sidebar and widget text
         "ui-label":     "#A99F88",   # section titles, status bar
         "ui-muted":     "#9C937F",   # inactive icons, placeholders
         "ui-disabled":  "#867E6B",   # disabled and git-ignored items
         "ui-control":   "#727B71",   # input borders, scrollbar
-        "ui-divider":   "#242D27",
-        "ui-guide":     "#2C342E",
-        "ui-hover":     "#222B25",
-        "ui-inactive":  "#252E28",   # selection in an unfocused list
-        "ui-button":    "#2F3731",   # secondary button
+        "ui-divider":   "#202923",
+        "ui-guide":     "#27302A",
+        "ui-hover":     "#1E2721",
+        "ui-inactive":  "#212923",   # selection in an unfocused list
+        "ui-button":    "#2A332D",   # secondary button
         "ui-accent":    "#D6A34C",   # primary button
-        "ui-on-accent": "#141D17",   # text on an accent
-        "ui-shadow":    "#050B06",
+        "ui-on-accent": "#101913",   # text on an accent
+        "ui-shadow":    "#030804",
     },
     "terminal": {
-        "term-black": "#4C554E",
+        "term-black": "#475049",
         "term-bright-black": "#9C937F",
         "term-white": "#D2C8B1",
         "term-bright-white": "#F7ECD4",
     },
     "terminal_ui": {
-        "background": "#19221C",
-        "cursor-text": "#141D17",
+        "background": "#151E18",
+        "cursor-text": "#101913",
         "selection-foreground": "#E9DEC6",
     },
 }

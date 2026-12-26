@@ -7,7 +7,7 @@
   woad for types, madder for numbers, sienna for escapes and cinnabar for
   errors.
 - New **Ochre Light** theme for daytime: the same pigments on a buff page.
-- Ochre: a green slate background (`#1E2721`) instead of olive-gray.
+- Ochre: a green slate background (`#1A231D`) instead of olive-gray.
 - Ochre: brighter comments, line numbers and inactive labels.
 - Less blue light: warmer text and page colors and grayer blues.
 - Accessibility: text keeps 4.5:1 contrast on selections, search matches

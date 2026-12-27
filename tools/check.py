@@ -48,6 +48,7 @@ CVD_PAIRS = [
     ("verdigris", "woad", "function vs type"),
     ("lichen", "madder", "string vs number"),
     ("lichen", "sienna", "string vs escape"),
+    ("sienna", "cinnabar", "search match or escape vs error"),
     ("cinnabar", "lichen", "removed vs added text"),
     ("cinnabar-soft", "lichen-soft", "removed vs added gutter"),
 ]

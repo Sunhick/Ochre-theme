@@ -11,8 +11,8 @@ dark rooms; and **Ochre Light**, on a buff page for the day.
 | Strings, added lines                                 | Lichen    | `#AAC688` | `#99B578` | `#455C38`   |
 | Types, classes, namespaces, links                    | Woad      | `#90A3B3` | `#8295A5` | `#38597C`   |
 | Numbers, constants                                   | Madder    | `#D58CA6` | `#C57E98` | `#7A3054`   |
-| Escapes, regex, macros, search matches               | Sienna    | `#D79B71` | `#C68C62` | `#693118`   |
-| Errors, deleted lines                                | Cinnabar  | `#F3847A` | `#E2746B` | `#A02E33`   |
+| Escapes, regex, macros, search matches               | Sienna    | `#DE984E` | `#BD8D74` | `#693118`   |
+| Errors, deleted lines                                | Cinnabar  | `#F3847A` | `#EB7357` | `#A02E33`   |
 | Comments (italic)                                    | Gray      | `#ADA084` | `#9F9276` | `#645449`   |
 
 ## Follow the system appearance
@@ -57,7 +57,7 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `lichen` | 0.790 / 0.089 / 128° | `#3A432F` | `#455235` | `#93AA77` | `#AAC688` | `#C7E0AB` | 8.6:1 | Strings, additions |
 | `woad` | 0.706 / 0.032 / 244° | `#32383D` | `#3D464D` | `#7A8A97` | `#90A3B3` | `#ADBDCB` | 6.2:1 | Types, classes, namespaces, links, info |
 | `madder` | 0.721 / 0.094 / 357° | `#493139` | `#5D3A46` | `#B4778C` | `#D58CA6` | `#EBABC1` | 6.2:1 | Numbers, constants, enum members |
-| `sienna` | 0.738 / 0.092 / 56° | `#493628` | `#5D402C` | `#B68562` | `#D79B71` | `#EDB894` | 6.8:1 | Escapes, regex, macros, search matches, bold |
+| `sienna` | 0.735 / 0.123 / 65° | `#4C351E` | `#613F1C` | `#BC8246` | `#DE984E` | `#F3B67A` | 6.7:1 | Escapes, regex, macros, search matches, bold |
 | `cinnabar` | 0.733 / 0.137 / 26° | `#4F2A26` | `#65312D` | `#CD7269` | `#F3847A` | `#FEAAA1` | 6.4:1 | Errors, deletions |
 
 Accent steps: `tint` at L 0.350 and `muted` at L 0.400 (shifted for cinnabar -0.018, lichen +0.018, woad -0.012, madder -0.006); `soft` -0.082 and `strong` +0.085 from each accent's base lightness.
@@ -90,8 +90,8 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `lichen` | 0.737 / 0.089 / 128° | `#333C28` | `#3E4B2E` | `#91A875` | `#99B578` | `#B6CF9A` | 7.1:1 | Strings, additions |
 | `woad` | 0.660 / 0.032 / 244° | `#2C3237` | `#363F47` | `#7A8A97` | `#8295A5` | `#9EAFBD` | 5.2:1 | Types, classes, namespaces, links, info |
 | `madder` | 0.674 / 0.094 / 356° | `#422B33` | `#553440` | `#B3778D` | `#C57E98` | `#DB9CB2` | 5.2:1 | Numbers, constants, enum members |
-| `sienna` | 0.688 / 0.091 / 56° | `#432F21` | `#553A26` | `#B48461` | `#C68C62` | `#DCA985` | 5.6:1 | Escapes, regex, macros, search matches, bold |
-| `cinnabar` | 0.683 / 0.138 / 26° | `#482421` | `#5E2B27` | `#CC7068` | `#E2746B` | `#F6958C` | 5.3:1 | Errors, deletions |
+| `sienna` | 0.683 / 0.069 / 49° | `#403028` | `#523B2F` | `#AD846F` | `#BD8D74` | `#D4A993` | 5.5:1 | Escapes, regex, macros, search matches, bold |
+| `cinnabar` | 0.691 / 0.155 / 34° | `#4A231A` | `#61291C` | `#D47058` | `#EB7357` | `#FE967D` | 5.5:1 | Errors, deletions |
 
 Accent steps: `tint` at L 0.325 and `muted` at L 0.375 (shifted for cinnabar -0.018, lichen +0.018, woad -0.012, madder -0.006); `soft` -0.036 and `strong` +0.085 from each accent's base lightness.
 

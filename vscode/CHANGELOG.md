@@ -25,6 +25,10 @@
   read it in woad.
 - Emacs: sienna search matches, ochre marks for changed lines and a verdigris
   matching bracket, as in VS Code.
+- Ochre and Ochre Dim: sienna and cinnabar are easier to tell apart with
+  red-green color blindness, so search matches don't look like errors.
+- Ochre Light: the terminal's white, bright white and bright black are
+  distinct and readable.
 
 ## 3.1.1
 

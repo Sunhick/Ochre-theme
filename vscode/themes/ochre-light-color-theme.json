@@ -350,8 +350,8 @@
     "terminal.ansiBrightMagenta": "#5C193C",
     "terminal.ansiCyan": "#0B524C",
     "terminal.ansiBrightCyan": "#023833",
-    "terminal.ansiWhite": "#6F6055",
-    "terminal.ansiBrightWhite": "#7B6C60"
+    "terminal.ansiWhite": "#4B3D32",
+    "terminal.ansiBrightWhite": "#20150B"
   },
   "semanticTokenColors": {
     "variable": "#35281E",

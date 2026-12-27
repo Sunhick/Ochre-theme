@@ -100,11 +100,11 @@
     (madder          . "#D58CA6")
     (madder-strong   . "#EBABC1")
     ;; sienna: escapes, regex, macros, search matches, bold
-    (sienna-tint     . "#493628")
-    (sienna-muted    . "#5D402C")
-    (sienna-soft     . "#B68562")
-    (sienna          . "#D79B71")
-    (sienna-strong   . "#EDB894")
+    (sienna-tint     . "#4C351E")
+    (sienna-muted    . "#613F1C")
+    (sienna-soft     . "#BC8246")
+    (sienna          . "#DE984E")
+    (sienna-strong   . "#F3B67A")
     ;; cinnabar: errors, deletions
     (cinnabar-tint   . "#4F2A26")
     (cinnabar-muted  . "#65312D")

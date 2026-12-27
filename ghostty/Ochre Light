@@ -7,7 +7,7 @@ palette = 3=#6F4900
 palette = 4=#38597C
 palette = 5=#7A3054
 palette = 6=#0B524C
-palette = 7=#6F6055
+palette = 7=#4B3D32
 palette = 8=#66574C
 palette = 9=#7F121D
 palette = 10=#2E4322
@@ -15,7 +15,7 @@ palette = 11=#4F3302
 palette = 12=#224060
 palette = 13=#5C193C
 palette = 14=#023833
-palette = 15=#7B6C60
+palette = 15=#20150B
 background = #EEDABD
 foreground = #35281E
 cursor-color = #6F4900

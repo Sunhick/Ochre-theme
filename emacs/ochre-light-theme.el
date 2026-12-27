@@ -120,7 +120,7 @@
     (term-blue           . "#38597C")
     (term-magenta        . "#7A3054")
     (term-cyan           . "#0B524C")
-    (term-white          . "#6F6055")
+    (term-white          . "#4B3D32")
     (term-bright-black   . "#66574C")
     (term-bright-red     . "#7F121D")
     (term-bright-green   . "#2E4322")
@@ -128,7 +128,7 @@
     (term-bright-blue    . "#224060")
     (term-bright-magenta . "#5C193C")
     (term-bright-cyan    . "#023833")
-    (term-bright-white   . "#7B6C60"))
+    (term-bright-white   . "#20150B"))
   "Palette for the `ochre-light' theme, as (ROLE . COLOR).")
 
 (ochre-theme-common-apply 'ochre-light ochre-theme-light-palette)

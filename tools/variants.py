@@ -52,7 +52,7 @@ OCHRE = {
         "lichen":    "#AAC688",
         "woad":      "#90A3B3",
         "madder":    "#D58CA6",
-        "sienna":    "#D79B71",
+        "sienna":    "#DE984E",
         "cinnabar":  "#F3847A",
     },
     "accent_steps": {
@@ -122,8 +122,8 @@ OCHRE_DIM = {
         "lichen":    "#99B578",
         "woad":      "#8295A5",
         "madder":    "#C57E98",
-        "sienna":    "#C68C62",
-        "cinnabar":  "#E2746B",
+        "sienna":    "#BD8D74",
+        "cinnabar":  "#EB7357",
     },
     "accent_steps": {
         "tint":   (0.325, 0.40),
@@ -234,8 +234,8 @@ OCHRE_LIGHT = {
     "terminal": {
         "term-black": "#35281E",
         "term-bright-black": "#66574C",
-        "term-white": "#6F6055",
-        "term-bright-white": "#7B6C60",
+        "term-white": "#4B3D32",
+        "term-bright-white": "#20150B",
     },
     "terminal_ui": {
         "background": "#EEDABD",

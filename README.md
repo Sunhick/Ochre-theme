@@ -217,8 +217,8 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `lichen` | 0.737 / 0.089 / 128° | `#333C28` | `#3E4B2E` | `#91A875` | `#99B578` | `#B6CF9A` | 7.1:1 | Strings, additions |
 | `woad` | 0.660 / 0.032 / 244° | `#2C3237` | `#363F47` | `#7A8A97` | `#8295A5` | `#9EAFBD` | 5.2:1 | Types, classes, namespaces, links, info |
 | `madder` | 0.674 / 0.094 / 356° | `#422B33` | `#553440` | `#B3778D` | `#C57E98` | `#DB9CB2` | 5.2:1 | Numbers, constants, enum members |
-| `sienna` | 0.683 / 0.069 / 49° | `#403028` | `#523B2F` | `#AD846F` | `#BD8D74` | `#D4A993` | 5.5:1 | Escapes, regex, macros, search matches, bold |
-| `cinnabar` | 0.691 / 0.155 / 34° | `#4A231A` | `#61291C` | `#D47058` | `#EB7357` | `#FE967D` | 5.5:1 | Errors, deletions |
+| `sienna` | 0.674 / 0.120 / 70° | `#443017` | `#573A15` | `#B38041` | `#C58839` | `#DAA566` | 5.3:1 | Escapes, regex, macros, search matches, bold |
+| `cinnabar` | 0.683 / 0.138 / 26° | `#482421` | `#5E2B27` | `#CC7068` | `#E2746B` | `#F6958C` | 5.3:1 | Errors, deletions |
 
 Accent steps: `tint` at L 0.325 and `muted` at L 0.375 (shifted for cinnabar -0.018, lichen +0.018, woad -0.012, madder -0.006); `soft` -0.036 and `strong` +0.085 from each accent's base lightness.
 
@@ -232,9 +232,9 @@ Contrast is the WCAG 2 ratio against `bg`.
 |------|-----|-----------------|----------|----------|
 | `bg-deep` | `#E5D1B4` | 0.870 / 0.045 / 77° | 1.2:1 | Window frame, tab strip, status bar, code blocks |
 | `bg` | `#F4E1C5` | 0.918 / 0.042 / 78° | 1.0:1 | Editor background |
-| `bg-hl` | `#EBD7BA` | 0.888 / 0.044 / 77° | 1.1:1 | Current line, inputs, header line |
+| `bg-hl` | `#EDD9BC` | 0.894 / 0.044 / 77° | 1.1:1 | Current line, inputs, header line |
 | `bg-raised` | `#EBD7BA` | 0.888 / 0.044 / 77° | 1.1:1 | Popups, mode line, tooltips |
-| `region` | `#DFCBAE` | 0.851 / 0.045 / 77° | 1.2:1 | Selection |
+| `region` | `#E6C9A3` | 0.851 / 0.060 / 74° | 1.2:1 | Selection |
 | `border` | `#CDB99C` | 0.795 / 0.046 / 77° | 1.5:1 | Borders, dividers, whitespace marks |
 | `guide` | `#B0A093` | 0.716 / 0.026 / 61° | 2.0:1 | Active indent guide, scrollbar thumb |
 | `faint` | `#706156` | 0.504 / 0.026 / 58° | 4.6:1 | Line numbers, inlay hints |
@@ -245,7 +245,7 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 | Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
 |--------|-----------------|---|---|---|---|---|----------|----------|
-| `ochre` | 0.437 / 0.092 / 75° | `#EDDDC8` | `#E4C9A6` | `#7B561B` | `#6F4900` | `#4F3302` | 6.2:1 | Keywords, tags, headings, warnings, cursor, UI accent |
+| `ochre` | 0.437 / 0.092 / 75° | `#F4D4AA` | `#DEC3A0` | `#7B561B` | `#6F4900` | `#4F3302` | 6.2:1 | Keywords, tags, headings, warnings, cursor, UI accent |
 | `verdigris` | 0.397 / 0.066 / 186° | `#D0E5E2` | `#B2D7D2` | `#225E58` | `#0B524C` | `#023833` | 7.1:1 | Functions, methods, builtins, decorators |
 | `lichen` | 0.446 / 0.063 / 135° | `#E0E9DA` | `#C9DAC1` | `#526845` | `#455C38` | `#2E4322` | 5.8:1 | Strings, additions |
 | `woad` | 0.454 / 0.069 / 251° | `#D4E1F0` | `#BAD0E9` | `#466688` | `#38597C` | `#224060` | 5.7:1 | Types, classes, namespaces, links, info |
@@ -253,7 +253,7 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `sienna` | 0.383 / 0.088 / 43° | `#F2DAD0` | `#EDC3B2` | `#753F28` | `#693118` | `#4D1A02` | 8.0:1 | Escapes, regex, macros, search matches, bold |
 | `cinnabar` | 0.477 / 0.150 / 23° | `#FBCDCA` | `#FDB1AD` | `#AC4042` | `#A02E33` | `#7F121D` | 5.6:1 | Errors, deletions |
 
-Accent steps: `tint` at L 0.905 and `muted` at L 0.850 (shifted for cinnabar -0.018, lichen +0.018); `soft` +0.045 and `strong` -0.090 from each accent's base lightness.
+Accent steps: `tint` at L 0.905 and `muted` at L 0.850 (shifted for cinnabar -0.018, lichen +0.018, ochre -0.018); `soft` +0.045 and `strong` -0.090 from each accent's base lightness.
 <!-- END GENERATED PALETTE -->
 
 ### Building

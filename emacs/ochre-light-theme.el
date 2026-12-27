@@ -56,9 +56,9 @@
     ;; Neutrals
     (bg-deep         . "#E5D1B4")
     (bg              . "#F4E1C5")
-    (bg-hl           . "#EBD7BA")
+    (bg-hl           . "#EDD9BC")
     (bg-raised       . "#EBD7BA")
-    (region          . "#DFCBAE")
+    (region          . "#E6C9A3")
     (border          . "#CDB99C")
     (guide           . "#B0A093")
     (faint           . "#706156")
@@ -67,8 +67,8 @@
     (fg              . "#35281E")
     (fg-bright       . "#20150B")
     ;; ochre: keywords, tags, headings, warnings, cursor, ui accent
-    (ochre-tint      . "#EDDDC8")
-    (ochre-muted     . "#E4C9A6")
+    (ochre-tint      . "#F4D4AA")
+    (ochre-muted     . "#DEC3A0")
     (ochre-soft      . "#7B561B")
     (ochre           . "#6F4900")
     (ochre-strong    . "#4F3302")

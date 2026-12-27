@@ -107,6 +107,8 @@ def build(variant):
             elif step in ("tint", "muted"):
                 sL, sC = steps[step][0], C * steps[step][1]
                 sL += variant.get("tint_offsets", {}).get(name, 0.0)
+                if step == "tint":
+                    sC = variant.get("tint_chroma", {}).get(name, sC)
             else:
                 sL, sC = L + steps[step][0], C * steps[step][1]
             p[accent_key(name, step)] = exact if (exact and step == "base") else oklch(sL, sC, hue)

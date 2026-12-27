@@ -14,6 +14,7 @@ Fields:
   accent_steps  tint/muted: (L, chroma factor), same L for every hue;
                 soft/strong: (L offset from base, chroma factor)
   tint_offsets  optional {name: L offset} for tint/muted of one accent
+  tint_chroma   optional {name: chroma} for the tint of one accent
   syntax_text   optional {role: spec} for the roles in palette.SYNTAX_TEXT
   ui            extra workbench grays used by tools/sources/ochre.json
   vscode_source VS Code theme template, written against role names
@@ -122,8 +123,8 @@ OCHRE_DIM = {
         "lichen":    "#99B578",
         "woad":      "#8295A5",
         "madder":    "#C57E98",
-        "sienna":    "#BD8D74",
-        "cinnabar":  "#EB7357",
+        "sienna":    "#C58839",
+        "cinnabar":  "#E2746B",
     },
     "accent_steps": {
         "tint":   (0.325, 0.40),
@@ -180,9 +181,9 @@ OCHRE_LIGHT = {
     "neutrals": [
         "#E5D1B4",  # bg-deep
         "#F4E1C5",  # bg
-        "#EBD7BA",  # bg-hl
+        "#EDD9BC",  # bg-hl
         "#EBD7BA",  # bg-raised
-        "#DFCBAE",  # region
+        "#E6C9A3",  # region
         "#CDB99C",  # border
         "#B0A093",  # guide
         "#706156",  # faint
@@ -206,7 +207,8 @@ OCHRE_LIGHT = {
         "soft":   (0.045, 0.95),
         "strong": (-0.090, 0.95),
     },
-    "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018},
+    "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018, "ochre": -0.018},
+    "tint_chroma": {"ochre": 0.065},
     # The page leaves less room for contrast, so match fills are lighter.
     "vscode_colors": {
         "editor.findMatchBackground": "sienna/22",
@@ -224,7 +226,7 @@ OCHRE_LIGHT = {
         "ui-control":   "#82715E",   # input borders, scrollbar
         "ui-divider":   "#D9C5A8",
         "ui-guide":     "#DFCBAE",
-        "ui-hover":     "#E9D5B8",
+        "ui-hover":     "#E5D0B2",
         "ui-inactive":  "#E2CEB1",
         "ui-button":    "#D6C2A5",
         "ui-accent":    "#5E3D00",

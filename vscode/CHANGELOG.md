@@ -29,6 +29,9 @@
   red-green color blindness, so search matches don't look like errors.
 - Ochre Light: the terminal's white, bright white and bright black are
   distinct and readable.
+- Ochre Dim: escapes and macros no longer look like comments.
+- Ochre Light: the selection, list hover and changed-line backgrounds are
+  easier to see.
 
 ## 3.1.1
 

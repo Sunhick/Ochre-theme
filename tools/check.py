@@ -55,6 +55,7 @@ CVD_PAIRS = [
 CVD_MIN = 0.045
 DIFF_TINT_MIN = 0.03      # removed vs added line backgrounds
 ACCENT_MIN = 0.070        # any two accents, normal vision
+COMMENT_MIN = 0.060       # any accent and comments, which are also italic
 
 # VS Code highlights that sit behind text; all text on them needs 4.5:1.
 HIGHLIGHTS = [
@@ -514,6 +515,8 @@ def main():
         for n in names:
             if colorspace.delta_e(p[n], p["fg"]) < ACCENT_MIN:
                 failures.append(f"{v['id']}: {n} is too close to plain text")
+            if colorspace.delta_e(p[n], p["comment-text"]) < COMMENT_MIN:
+                failures.append(f"{v['id']}: {n} is too close to comments")
         for i, a in enumerate(names):
             for b in names[i + 1:]:
                 if colorspace.delta_e(p[a], p[b]) < ACCENT_MIN:

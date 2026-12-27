@@ -17,6 +17,7 @@ Fields:
   syntax_text   optional {role: spec} for the roles in palette.SYNTAX_TEXT
   ui            extra workbench grays used by tools/sources/ochre.json
   vscode_source VS Code theme template, written against role names
+  vscode_colors optional {VS Code color: role} overrides for the template
   terminal      optional {term-* role: color} for black and white, which
                 have no accent to follow
   terminal_ui   optional exact terminal background/foreground/cursor colors
@@ -62,7 +63,7 @@ OCHRE = {
     },
     # Diff lines differ in lightness as well as hue, for color blindness.
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018, "woad": -0.012, "madder": -0.006},
-    "syntax_text": {"comment-text": "#B2A488", "property-text": "#C7B899"},
+    "syntax_text": {"comment-text": "#ADA084", "doc-text": "#BFB194", "property-text": "#C7B899"},
     "ui": {
         "ui-panel":     "#151E18",   # sidebar, panel, terminal
         "ui-text":      "#C7B899",   # sidebar and widget text
@@ -132,7 +133,7 @@ OCHRE_DIM = {
     },
     # Diff lines differ in lightness as well as hue, for color blindness.
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018, "woad": -0.012, "madder": -0.006},
-    "syntax_text": {"comment-text": "#A29579", "property-text": "#B6A889"},
+    "syntax_text": {"comment-text": "#9F9276", "doc-text": "#AFA184", "property-text": "#B6A889"},
     "ui": {
         "ui-panel":     "#151E18",   # sidebar, panel, terminal
         "ui-text":      "#B6A889",   # sidebar and widget text
@@ -206,7 +207,14 @@ OCHRE_LIGHT = {
         "strong": (-0.090, 0.95),
     },
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018},
-    "syntax_text": {"comment-text": "#5D4E43", "property-text": "#4B3D32"},
+    # The page leaves less room for contrast, so match fills are lighter.
+    "vscode_colors": {
+        "editor.findMatchBackground": "sienna/22",
+        "editor.findMatchHighlightBackground": "sienna/1C",
+        "peekViewResult.matchHighlightBackground": "sienna/22",
+        "peekViewEditor.matchHighlightBackground": "sienna/22",
+    },
+    "syntax_text": {"comment-text": "#645449", "doc-text": "#504237", "property-text": "#4B3D32"},
     "ui": {
         "ui-panel":     "#EEDABD",
         "ui-text":      "#4B3D32",

@@ -67,7 +67,7 @@
     "sideBarSectionHeader.background": "#EEDABD",
     "sideBarSectionHeader.foreground": "#56483D",
     "sideBarSectionHeader.border": "#EBD7BA",
-    "minimap.findMatchHighlight": "#69311866",
+    "minimap.findMatchHighlight": "#69311888",
     "minimap.selectionHighlight": "#B0A093",
     "minimap.errorHighlight": "#A02E3399",
     "minimap.warningHighlight": "#6F490099",
@@ -91,7 +91,7 @@
     "editor.inactiveSelectionBackground": "#DFCBAEB0",
     "editor.selectionHighlightBackground": "#0B524C1A",
     "editor.wordHighlightBackground": "#38597C1C",
-    "editor.wordHighlightStrongBackground": "#38597C1C",
+    "editor.wordHighlightStrongBackground": "#6F490024",
     "editor.findMatchBackground": "#69311822",
     "editor.findMatchHighlightBackground": "#6931181C",
     "editor.findRangeHighlightBackground": "#D6C2A555",
@@ -168,7 +168,7 @@
     "checkbox.border": "#82715E",
     "checkbox.background": "#EEDABD",
     "checkbox.foreground": "#35281E",
-    "editor.wordHighlightStrongBorder": "#38597C",
+    "editor.wordHighlightStrongBorder": "#6F4900CC",
     "editor.findMatchBorder": "#4D1A02",
     "editor.findMatchHighlightBorder": "#69311899",
     "activityBarTop.foreground": "#35281E",
@@ -331,7 +331,7 @@
     "mergeEditor.conflict.handled.minimapOverViewRuler": "#82715E",
     "editorOverviewRuler.selectionHighlightForeground": "#0B524C88",
     "editorOverviewRuler.wordHighlightForeground": "#38597C88",
-    "editorOverviewRuler.wordHighlightStrongForeground": "#38597C88",
+    "editorOverviewRuler.wordHighlightStrongForeground": "#6F4900AA",
     "peekViewResult.matchHighlightBackground": "#69311822",
     "peekViewEditor.matchHighlightBackground": "#69311822",
     "peekViewResult.selectionBackground": "#DFCBAE",
@@ -374,7 +374,7 @@
     "regexp": "#693118",
     "operator": "#56483D",
     "comment": {
-      "foreground": "#5D4E43",
+      "foreground": "#645449",
       "fontStyle": "italic"
     },
     "variable.readonly:javascript": "#35281E",
@@ -391,7 +391,7 @@
         "punctuation.definition.comment"
       ],
       "settings": {
-        "foreground": "#5D4E43",
+        "foreground": "#645449",
         "fontStyle": "italic"
       }
     },
@@ -593,7 +593,7 @@
         "string.quoted.docstring punctuation.definition.string"
       ],
       "settings": {
-        "foreground": "#56483D",
+        "foreground": "#504237",
         "fontStyle": "italic"
       }
     },

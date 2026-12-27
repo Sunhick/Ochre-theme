@@ -106,7 +106,7 @@ the text color.
 | Madder    | `#D58CA6` | 6.2:1    | `#7A3054`   | 6.9:1    | Numbers, constants                                   |
 | Sienna    | `#D79B71` | 6.8:1    | `#693118`   | 8.0:1    | Escapes, regex, macros, search matches               |
 | Cinnabar  | `#F3847A` | 6.4:1    | `#A02E33`   | 5.6:1    | Errors, deleted lines                                |
-| Gray      | `#B2A488` | 6.6:1    | `#5D4E43`   | 6.2:1    | Comments (italic)                                    |
+| Gray      | `#ADA084` | 6.3:1    | `#645449`   | 5.7:1    | Comments (italic)                                    |
 | Dim gray  | `#988C74` | 4.9:1    | `#706156`   | 4.6:1    | Line numbers                                         |
 
 Variables, parameters and properties stay in plain or slightly dimmed

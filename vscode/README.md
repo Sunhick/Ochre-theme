@@ -13,7 +13,7 @@ dark rooms; and **Ochre Light**, on a buff page for the day.
 | Numbers, constants                                   | Madder    | `#D58CA6` | `#C57E98` | `#7A3054`   |
 | Escapes, regex, macros, search matches               | Sienna    | `#D79B71` | `#C68C62` | `#693118`   |
 | Errors, deleted lines                                | Cinnabar  | `#F3847A` | `#E2746B` | `#A02E33`   |
-| Comments (italic)                                    | Gray      | `#B2A488` | `#A29579` | `#5D4E43`   |
+| Comments (italic)                                    | Gray      | `#ADA084` | `#9F9276` | `#645449`   |
 
 ## Follow the system appearance
 

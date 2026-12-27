@@ -112,8 +112,8 @@
     (cinnabar        . "#F3847A")
     (cinnabar-strong . "#FEAAA1")
     ;; Syntax text: comments and doc comments
-    (comment-text    . "#B2A488")
-    (doc-text        . "#B7A98C")
+    (comment-text    . "#ADA084")
+    (doc-text        . "#BFB194")
     (property-text   . "#C7B899")
     ;; Terminal ANSI colors (shared with VS Code, Ghostty, iTerm2)
     (term-black          . "#475049")

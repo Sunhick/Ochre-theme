@@ -18,6 +18,11 @@
   language server is running.
 - Emacs: Org headings are all ochre, as in Markdown, and diff section lines
   are dim.
+- Comments are a little quieter and doc comments a little brighter, so both
+  stand apart from operators.
+- Stronger search match fills in Ochre and Ochre Dim.
+- The places that change a variable are marked in ochre, and the places that
+  read it in woad.
 - Emacs: sienna search matches, ochre marks for changed lines and a verdigris
   matching bracket, as in VS Code.
 

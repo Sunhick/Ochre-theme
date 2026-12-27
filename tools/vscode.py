@@ -16,7 +16,8 @@ def from_template(variant, p, template):
     def settings(s):
         return dict(s, foreground=color(s["foreground"])) if "foreground" in s else s
 
-    colors = {k: color(v) for k, v in template["colors"].items()}
+    colors = {k: color(v)
+              for k, v in {**template["colors"], **variant.get("vscode_colors", {})}.items()}
     for name, *_ in TERMINAL:
         colors[f"terminal.ansi{name.capitalize()}"] = p[f"term-{name}"]
         colors[f"terminal.ansiBright{name.capitalize()}"] = p[f"term-bright-{name}"]

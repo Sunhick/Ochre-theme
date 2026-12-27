@@ -279,6 +279,7 @@ SEMANTIC = [
     ("variable.readonly:typescript", "variable.other.constant.ts"),
     ("keyword", "keyword.control"), ("string", "string.quoted"), ("number", "constant.numeric"),
     ("regexp", "string.regexp"), ("operator", "keyword.operator"), ("comment", "comment.line"),
+    ("comment.documentation", "comment.block.documentation"),
 ]
 
 

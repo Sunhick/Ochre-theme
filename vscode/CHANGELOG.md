@@ -19,7 +19,7 @@
 - Emacs: Org headings are all ochre, as in Markdown, and diff section lines
   are dim.
 - Comments are a little quieter and doc comments a little brighter, so both
-  stand apart from operators.
+  stand apart from operators, with or without a language server.
 - Stronger search match fills in Ochre and Ochre Dim.
 - The places that change a variable are marked in ochre, and the places that
   read it in woad.

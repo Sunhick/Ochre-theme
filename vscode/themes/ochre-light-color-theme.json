@@ -377,6 +377,10 @@
       "foreground": "#645449",
       "fontStyle": "italic"
     },
+    "comment.documentation": {
+      "foreground": "#504237",
+      "fontStyle": "italic"
+    },
     "variable.readonly:javascript": "#35281E",
     "variable.readonly:javascriptreact": "#35281E",
     "variable.readonly:typescript": "#35281E",

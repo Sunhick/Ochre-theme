@@ -359,6 +359,10 @@
       "foreground": "comment-text",
       "fontStyle": "italic"
     },
+    "comment.documentation": {
+      "foreground": "doc-text",
+      "fontStyle": "italic"
+    },
     "variable.readonly:javascript": "fg",
     "variable.readonly:javascriptreact": "fg",
     "variable.readonly:typescript": "fg",

@@ -112,7 +112,7 @@
     (font-lock-constant-face :foreground madder)
     (font-lock-string-face :foreground lichen)
     (font-lock-preprocessor-face :foreground ochre)
-    (font-lock-negation-char-face :foreground cinnabar)
+    (font-lock-negation-char-face :foreground fg-dim)
     (font-lock-warning-face :foreground ochre :weight bold)
     (font-lock-regexp-grouping-backslash :foreground sienna)
     (font-lock-regexp-grouping-construct :foreground sienna)

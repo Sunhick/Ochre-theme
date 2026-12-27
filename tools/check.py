@@ -2,6 +2,7 @@
 """Consistency checks across every Ochre port.
 
   1. Each syntax role gets the same palette role in Emacs and VS Code.
+  1c. The same kind of code gets the same color in every language.
   2. Emacs, VS Code, Ghostty and iTerm2 use the same 16 terminal colors.
   3. Contrast stays within the design targets.
      This includes text on selections, search matches and diffs, and the
@@ -120,6 +121,7 @@ ROLES = [
     ("builtin", "font-lock-builtin-face", "support.function.builtin.python"),
     ("preprocessor", "font-lock-preprocessor-face", "keyword.control.directive.include.c"),
     ("operator", "font-lock-operator-face", "keyword.operator.arithmetic.ts"),
+    ("negation", "font-lock-negation-char-face", "keyword.operator.logical.ts"),
     ("bracket", "font-lock-bracket-face", "punctuation.definition.block.ts"),
     ("delimiter", "font-lock-delimiter-face", "punctuation.separator.comma.ts"),
     ("regexp construct", "font-lock-regexp-grouping-construct",
@@ -149,6 +151,73 @@ ROLES = [
     ("elisp keyword symbol", "font-lock-builtin-face", "constant.other.keyword.elisp"),
     ("elisp quoted symbol", "highlight-quoted-symbol", "constant.other.symbol.lisp"),
     ("link", "link", "markup.underline.link.markdown"),
+]
+# Scope stacks that VS Code's bundled grammars give real code, outermost
+# first, as (language, code, stack, role).  Languages name the same thing
+# differently, so each needs its own case.
+LANGUAGES = [
+    # Types, built in or not
+    ("Go", "string", "storage.type.string.go", "woad"),
+    ("Go", "int", "storage.type.numeric.go", "woad"),
+    ("Go", "bool", "storage.type.boolean.go", "woad"),
+    ("Go", "error", "storage.type.error.go", "woad"),
+    ("Rust", "str", "storage.type.primitive.rust", "woad"),
+    ("Rust", "u32", "storage.type.numeric.rust", "woad"),
+    ("Java", "int", "storage.type.primitive.java", "woad"),
+    ("Java", "String", "storage.type.java", "woad"),
+    ("Java", "List<String>", "storage.type.generic.java", "woad"),
+    ("Java", "java.util", "storage.modifier.import.java", "woad"),
+    ("C", "int", "storage.type.built-in.primitive.c", "woad"),
+    ("C", "size_t", "storage.type.built-in.c", "woad"),
+    ("C++", "bool", "storage.type.primitive.cpp storage.type.built-in.primitive.cpp", "woad"),
+    ("C#", "int", "keyword.type.int.cs", "woad"),
+    ("PHP", "string", "keyword.other.type.php", "woad"),
+    ("PowerShell", "[int]", "storage.type.powershell", "woad"),
+    ("Python", "int", "support.type.python", "woad"),
+    ("TypeScript", "boolean", "support.type.primitive.tsx", "woad"),
+    ("Swift", "Int", "support.type.swift", "woad"),
+    ("Dart", "int", "support.class.dart", "woad"),
+    # Words that declare things stay keywords
+    ("Go", "type", "keyword.type.go", "ochre"),
+    ("Go", "func", "keyword.function.go", "ochre"),
+    ("Rust", "let", "keyword.other.rust storage.type.rust", "ochre"),
+    ("Java", "class", "storage.modifier.java", "ochre"),
+    ("C", "struct", "storage.type.struct.c", "ochre"),
+    ("C#", "var", "storage.type.var.cs", "ochre"),
+    ("Python", "def", "storage.type.function.python", "ochre"),
+    ("TypeScript", "const", "storage.type.tsx", "ochre"),
+    ("PHP", "function", "storage.type.function.php", "ochre"),
+    # Names
+    ("TypeScript", "const x", "variable.other.constant.tsx", "fg"),
+    ("JavaScript", "const x", "variable.other.constant.js", "fg"),
+    ("TypeScript", "const f = () =>", "variable.other.constant.tsx entity.name.function.tsx",
+     "verdigris"),
+    ("TypeScript", "a.length", "support.variable.property.tsx", "property-text"),
+    ("Java", "this.n", "variable.other.object.property.java", "property-text"),
+    # Config keys
+    ("YAML", "key:", "string.unquoted.plain.yaml entity.name.tag.yaml", "property-text"),
+    ("JSON", '"key":', "string.json support.type.property-name.json", "property-text"),
+    ("CSS", "margin:", "support.type.property-name.css", "property-text"),
+    ("YAML", "value", "string.unquoted.plain.out.yaml", "lichen"),
+    # Operators: symbols are dim, words are keywords
+    ("TypeScript", "&&", "keyword.operator.logical.tsx", "fg-dim"),
+    ("Go", "!", "keyword.operator.logical.go", "fg-dim"),
+    ("Shell", "&&", "keyword.operator.logical.shell", "fg-dim"),
+    ("Python", "and", "keyword.operator.logical.python", "ochre"),
+    ("TypeScript", "typeof", "keyword.operator.expression.typeof.tsx", "ochre"),
+    # A number and its unit are one value
+    ("CSS", "px", "constant.numeric.css keyword.other.unit.px.css", "madder"),
+    ("CSS", "%", "constant.numeric.css keyword.other.unit.percentage.css", "madder"),
+    ("CSS", "#eab358", "constant.other.color.rgb-value.hex.css", "madder"),
+    # Code inside strings is colored as code
+    ("TypeScript", "${a.length}", "string.template.tsx meta.template.expression.tsx "
+     "meta.embedded.line.tsx support.variable.property.tsx", "property-text"),
+    ("TypeScript", "${a}", "string.template.tsx meta.template.expression.tsx", "fg"),
+    ("Ruby", "#{a}", "string.quoted.double.interpolated.ruby meta.embedded.line.ruby source.ruby",
+     "fg"),
+    ("C#", "{n}", "string.quoted.double.cs meta.embedded.interpolation.cs", "fg"),
+    ("Swift", "\\(b.", "string.quoted.double.single-line.swift meta.embedded.line.swift", "fg"),
+    ("TypeScript", "/a/g", "string.regexp.tsx keyword.other.tsx", "sienna"),
 ]
 
 # (idea, Emacs face, attribute, VS Code color).  These must share a palette
@@ -255,6 +324,34 @@ def vscode_role(rules, scope, p):
     return next(k for k, v in p.items() if v == hex_ and not k.startswith("term-"))
 
 
+def stack_role(rules, stack, p):
+    """Palette role of the innermost scope in a stack, as TextMate picks it.
+
+    Each scope takes the most specific rule that matches it; a scope with no
+    rule keeps the color of the scope around it.
+    """
+    def matches(sel, scope):
+        return scope == sel or scope.startswith(sel + ".")
+
+    color, scopes = p["fg"], stack.split()
+    for depth, scope in enumerate(scopes):
+        best = None
+        for i, r in enumerate(rules):
+            if "foreground" not in r["settings"]:
+                continue
+            for sel in r["scope"]:
+                *parents, last = sel.split()
+                outer = iter(reversed(scopes[:depth]))
+                if matches(last, scope) and all(any(matches(q, s) for s in outer)
+                                                for q in reversed(parents)):
+                    score = (last.count("."), len(parents), i)
+                    if best is None or score > best[0]:
+                        best = (score, r["settings"]["foreground"])
+        if best:
+            color = best[1]
+    return next(k for k, v in p.items() if v == color and not k.startswith("term-"))
+
+
 def family(role):
     """The palette color behind a role: "ochre-soft" and "ochre/24" -> "ochre"."""
     role = role.partition("/")[0]
@@ -305,6 +402,11 @@ def main():
                 failures.append(f"{v['id']}: Emacs has no face {face} ({role})")
             elif e != c and p.get(e) != p.get(c):
                 failures.append(f"{v['id']}: {role}: Emacs {face}={e}, VS Code {scope}={c}")
+
+        for lang, code, stack, want in LANGUAGES:
+            got = stack_role(rules, stack, p)
+            if p[got] != p[want]:
+                failures.append(f"{v['id']}: {lang} {code} is {got}, not {want}")
 
         # 2. Terminal colors agree across every port.
         keys = palette.terminal_keys()
@@ -412,7 +514,8 @@ def main():
             if r < lo:
                 failures.append(f"{v['id']}: Chrome {text} on {bg} is {r:.2f}:1 < {lo}")
 
-        print(f"{v['label']}: checked {len(ROLES)} syntax roles, 16 terminal colors "
+        print(f"{v['label']}: checked {len(ROLES)} syntax roles, "
+              f"{len(LANGUAGES)} cases in {len({c[0] for c in LANGUAGES})} languages, 16 terminal colors "
               f"in 4 ports, {len(targets)} contrast targets, "
               f"{len(chrome.CONTRAST)} Chrome contrast pairs, "
               f"{len(CVD_PAIRS) + 1} pairs under 3 color-vision deficiencies")

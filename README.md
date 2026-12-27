@@ -119,7 +119,8 @@ selection. A matching bracket is verdigris and changed lines are ochre.
 
 **One palette, every tool.** Every port reads the same colors, and the 16
 terminal colors are identical in Emacs, the VS Code terminal, Ghostty and
-iTerm2. `tools/check.py` verifies this, and that syntax and interface colors
+iTerm2, and the same kind of code gets the same color in every language.
+`tools/check.py` verifies this, and that syntax and interface colors
 (selection, search, brackets, change marks, tabs) match between editors.
 
 **Restrained type styles.** Italic is for comments, docs, quotes and

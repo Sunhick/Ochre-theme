@@ -6,6 +6,13 @@
 - Ochre and Ochre Dim: a brighter selection, easier to see on the current line.
 - Search matches are sienna everywhere, including lists and suggestions.
 - The tab strip uses the darkest surface, so the active tab stands out more.
+- Built-in types are woad in every language, including Go, Rust, Java, C, C#
+  and PHP, where they looked like keywords.
+- JavaScript and TypeScript `const` names are plain text, not the number color.
+- YAML keys are quiet like JSON keys, so values stand out.
+- Operator symbols such as `!` and `&&` are dim in every language.
+- CSS units and hex colors match numbers, and code inside template strings is
+  colored as code.
 - Emacs: sienna search matches, ochre marks for changed lines and a verdigris
   matching bracket, as in VS Code.
 

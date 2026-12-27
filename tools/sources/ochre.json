@@ -358,7 +358,11 @@
     "comment": {
       "foreground": "comment-text",
       "fontStyle": "italic"
-    }
+    },
+    "variable.readonly:javascript": "fg",
+    "variable.readonly:javascriptreact": "fg",
+    "variable.readonly:typescript": "fg",
+    "variable.readonly:typescriptreact": "fg"
   },
   "tokenColors": [
     {
@@ -381,7 +385,7 @@
         "keyword.control",
         "keyword.operator.new",
         "keyword.operator.expression",
-        "keyword.operator.logical"
+        "keyword.operator.logical.python"
       ],
       "settings": {
         "foreground": "ochre"
@@ -456,7 +460,9 @@
         "constant.language",
         "constant.character",
         "variable.other.constant",
-        "variable.other.enummember"
+        "variable.other.enummember",
+        "constant.other.color",
+        "keyword.other.unit"
       ],
       "settings": {
         "foreground": "madder"
@@ -488,7 +494,11 @@
         "variable.other.property",
         "support.type.property-name",
         "meta.object-literal.key",
-        "entity.other.attribute-name"
+        "entity.other.attribute-name",
+        "support.variable.property",
+        "variable.other.object.property",
+        "variable.object.property",
+        "entity.name.tag.yaml"
       ],
       "settings": {
         "foreground": "property-text"
@@ -593,7 +603,8 @@
       "scope": [
         "keyword.operator.quantifier.regexp",
         "keyword.operator.or.regexp",
-        "keyword.control.anchor.regexp"
+        "keyword.control.anchor.regexp",
+        "string.regexp keyword.other"
       ],
       "settings": {
         "foreground": "sienna"
@@ -742,6 +753,79 @@
       ],
       "settings": {
         "foreground": "comment"
+      }
+    },
+    {
+      "name": "Built-in Types",
+      "scope": [
+        "storage.type.primitive",
+        "storage.type.built-in",
+        "storage.type.numeric",
+        "storage.type.boolean",
+        "storage.type.char",
+        "storage.type.string.go",
+        "storage.type.error.go",
+        "storage.type.byte.go",
+        "storage.type.rune.go",
+        "storage.type.uintptr.go",
+        "storage.type.java",
+        "storage.type.generic.java",
+        "storage.type.object.array.java",
+        "storage.type.powershell",
+        "keyword.other.type.php",
+        "keyword.type.bool.cs",
+        "keyword.type.byte.cs",
+        "keyword.type.sbyte.cs",
+        "keyword.type.char.cs",
+        "keyword.type.decimal.cs",
+        "keyword.type.double.cs",
+        "keyword.type.float.cs",
+        "keyword.type.int.cs",
+        "keyword.type.uint.cs",
+        "keyword.type.long.cs",
+        "keyword.type.ulong.cs",
+        "keyword.type.nint.cs",
+        "keyword.type.nuint.cs",
+        "keyword.type.short.cs",
+        "keyword.type.ushort.cs",
+        "keyword.type.object.cs",
+        "keyword.type.string.cs",
+        "keyword.type.void.cs",
+        "keyword.type.dynamic.cs"
+      ],
+      "settings": {
+        "foreground": "woad"
+      }
+    },
+    {
+      "name": "Package Names",
+      "scope": [
+        "storage.modifier.package",
+        "storage.modifier.import"
+      ],
+      "settings": {
+        "foreground": "woad"
+      }
+    },
+    {
+      "name": "JavaScript const Names",
+      "scope": [
+        "variable.other.constant.js",
+        "variable.other.constant.ts",
+        "variable.other.constant.tsx"
+      ],
+      "settings": {
+        "foreground": "fg"
+      }
+    },
+    {
+      "name": "Code Inside Strings and Fences",
+      "scope": [
+        "meta.embedded",
+        "meta.template.expression"
+      ],
+      "settings": {
+        "foreground": "fg"
       }
     }
   ]

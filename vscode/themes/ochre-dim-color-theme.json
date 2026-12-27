@@ -196,7 +196,7 @@
     "editorOverviewRuler.modifiedForeground": "#D8A246",
     "minimapGutter.modifiedBackground": "#D8A246",
     "settings.modifiedItemIndicator": "#D8A246",
-    "textPreformat.foreground": "#D8A246",
+    "textPreformat.foreground": "#99B578",
     "activityErrorBadge.background": "#E2746B",
     "chat.linesRemovedForeground": "#E2746B",
     "debugExceptionWidget.border": "#E2746B",
@@ -217,7 +217,7 @@
     "scmGraph.historyItemBaseRefColor": "#C68C62",
     "editorBracketHighlight.foreground6": "#C68C62",
     "symbolIcon.eventForeground": "#C68C62",
-    "symbolIcon.operatorForeground": "#C68C62",
+    "symbolIcon.operatorForeground": "#A79A7D",
     "debugIcon.pauseForeground": "#63AE9D",
     "debugIcon.stepOutForeground": "#63AE9D",
     "debugIcon.stepOverForeground": "#63AE9D",
@@ -380,7 +380,8 @@
     "variable.readonly:javascript": "#C2B291",
     "variable.readonly:javascriptreact": "#C2B291",
     "variable.readonly:typescript": "#C2B291",
-    "variable.readonly:typescriptreact": "#C2B291"
+    "variable.readonly:typescriptreact": "#C2B291",
+    "macro": "#C68C62"
   },
   "tokenColors": [
     {
@@ -451,7 +452,8 @@
         "constant.character.escape",
         "string.regexp",
         "punctuation.definition.template-expression",
-        "entity.name.function.macro"
+        "entity.name.function.macro",
+        "constant.character.entity"
       ],
       "settings": {
         "foreground": "#C68C62"
@@ -844,6 +846,17 @@
       ],
       "settings": {
         "foreground": "#C2B291"
+      }
+    },
+    {
+      "name": "Doctype",
+      "scope": [
+        "meta.tag.metadata.doctype entity.name.tag",
+        "meta.tag.metadata.doctype punctuation.definition.tag",
+        "meta.tag.metadata.doctype entity.other.attribute-name"
+      ],
+      "settings": {
+        "foreground": "#9C9076"
       }
     }
   ]

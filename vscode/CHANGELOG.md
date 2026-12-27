@@ -13,6 +13,11 @@
 - Operator symbols such as `!` and `&&` are dim in every language.
 - CSS units and hex colors match numbers, and code inside template strings is
   colored as code.
+- HTML entities are sienna like other escapes, `<!DOCTYPE>` is gray, inline
+  code is lichen in hovers too, and Rust macros keep their color when a
+  language server is running.
+- Emacs: Org headings are all ochre, as in Markdown, and diff section lines
+  are dim.
 - Emacs: sienna search matches, ochre marks for changed lines and a verdigris
   matching bracket, as in VS Code.
 

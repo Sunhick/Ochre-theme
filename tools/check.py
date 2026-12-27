@@ -140,6 +140,15 @@ ROLES = [
     ("markdown link", "markdown-link-face", "string.other.link.title.markdown"),
     ("markdown quote", "markdown-blockquote-face", "markup.quote.markdown"),
     ("markdown list", "markdown-list-face", "punctuation.definition.list.begin.markdown"),
+    ("html entity", "nxml-entity-ref-name", "constant.character.entity.named.html"),
+    ("html entity", "web-mode-html-entity-face", "constant.character.entity.named.html"),
+    ("org heading 1", "org-level-1", "markup.heading.markdown"),
+    ("org heading 2", "org-level-2", "markup.heading.markdown"),
+    ("org heading 3", "org-level-3", "markup.heading.markdown"),
+    ("org code", "org-code", "markup.inline.raw.string.markdown"),
+    ("org verbatim", "org-verbatim", "markup.inline.raw.string.markdown"),
+    ("diff range", "diff-hunk-header", "meta.diff.range.unified"),
+    ("magit diff range", "magit-diff-hunk-heading", "meta.diff.range.unified"),
     ("diff added", "diff-indicator-added", "markup.inserted.diff"),
     ("diff removed", "diff-indicator-removed", "markup.deleted.diff"),
     ("conf key", "font-lock-variable-name-face", "keyword.other.definition.ini"),
@@ -217,6 +226,8 @@ LANGUAGES = [
      "fg"),
     ("C#", "{n}", "string.quoted.double.cs meta.embedded.interpolation.cs", "fg"),
     ("Swift", "\\(b.", "string.quoted.double.single-line.swift meta.embedded.line.swift", "fg"),
+    ("HTML", "<!DOCTYPE", "meta.tag.metadata.doctype.html entity.name.tag.html", "comment"),
+    ("HTML", "<a", "meta.tag.inline.a.start.html entity.name.tag.html", "ochre"),
     ("TypeScript", "/a/g", "string.regexp.tsx keyword.other.tsx", "sienna"),
 ]
 
@@ -247,6 +258,24 @@ UI_ROLES = [
     ("error", "error", "foreground", "editorError.foreground"),
     ("warning", "warning", "foreground", "editorWarning.foreground"),
     ("link", "link", "foreground", "textLink.foreground"),
+    ("inline code", "markdown-inline-code-face", "foreground", "textPreformat.foreground"),
+    ("operator icon", "font-lock-operator-face", "foreground", "symbolIcon.operatorForeground"),
+    ("function icon", "font-lock-function-name-face", "foreground",
+     "symbolIcon.functionForeground"),
+    ("type icon", "font-lock-type-face", "foreground", "symbolIcon.classForeground"),
+]
+
+# (semantic token, grammar scope): language servers must not recolor code.
+SEMANTIC = [
+    ("function", "entity.name.function"), ("method", "entity.name.function"),
+    ("macro", "entity.name.function.macro"), ("class", "entity.name.type.class"),
+    ("type", "entity.name.type"), ("namespace", "entity.name.namespace"),
+    ("enumMember", "variable.other.enummember"), ("property", "variable.other.property"),
+    ("variable", "variable.other.readwrite"), ("parameter", "variable.parameter"),
+    ("variable.readonly", "variable.other.constant.go"),
+    ("variable.readonly:typescript", "variable.other.constant.ts"),
+    ("keyword", "keyword.control"), ("string", "string.quoted"), ("number", "constant.numeric"),
+    ("regexp", "string.regexp"), ("operator", "keyword.operator"), ("comment", "comment.line"),
 ]
 
 
@@ -407,6 +436,13 @@ def main():
             got = stack_role(rules, stack, p)
             if p[got] != p[want]:
                 failures.append(f"{v['id']}: {lang} {code} is {got}, not {want}")
+
+        for token, scope in SEMANTIC:
+            s = theme["semanticTokenColors"].get(token)
+            s = s["foreground"] if isinstance(s, dict) else s
+            role = vscode_role(rules, scope, p)
+            if s != p[role]:
+                failures.append(f"{v['id']}: semantic {token} is {s}, but {scope} is {role}")
 
         # 2. Terminal colors agree across every port.
         keys = palette.terminal_keys()

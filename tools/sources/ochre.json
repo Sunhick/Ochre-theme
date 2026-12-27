@@ -194,7 +194,7 @@
     "editorOverviewRuler.modifiedForeground": "ochre",
     "minimapGutter.modifiedBackground": "ochre",
     "settings.modifiedItemIndicator": "ochre",
-    "textPreformat.foreground": "ochre",
+    "textPreformat.foreground": "lichen",
     "activityErrorBadge.background": "cinnabar",
     "chat.linesRemovedForeground": "cinnabar",
     "debugExceptionWidget.border": "cinnabar",
@@ -215,7 +215,7 @@
     "scmGraph.historyItemBaseRefColor": "sienna",
     "editorBracketHighlight.foreground6": "sienna",
     "symbolIcon.eventForeground": "sienna",
-    "symbolIcon.operatorForeground": "sienna",
+    "symbolIcon.operatorForeground": "fg-dim",
     "debugIcon.pauseForeground": "verdigris",
     "debugIcon.stepOutForeground": "verdigris",
     "debugIcon.stepOverForeground": "verdigris",
@@ -362,7 +362,8 @@
     "variable.readonly:javascript": "fg",
     "variable.readonly:javascriptreact": "fg",
     "variable.readonly:typescript": "fg",
-    "variable.readonly:typescriptreact": "fg"
+    "variable.readonly:typescriptreact": "fg",
+    "macro": "sienna"
   },
   "tokenColors": [
     {
@@ -433,7 +434,8 @@
         "constant.character.escape",
         "string.regexp",
         "punctuation.definition.template-expression",
-        "entity.name.function.macro"
+        "entity.name.function.macro",
+        "constant.character.entity"
       ],
       "settings": {
         "foreground": "sienna"
@@ -826,6 +828,17 @@
       ],
       "settings": {
         "foreground": "fg"
+      }
+    },
+    {
+      "name": "Doctype",
+      "scope": [
+        "meta.tag.metadata.doctype entity.name.tag",
+        "meta.tag.metadata.doctype punctuation.definition.tag",
+        "meta.tag.metadata.doctype entity.other.attribute-name"
+      ],
+      "settings": {
+        "foreground": "comment"
       }
     }
   ]

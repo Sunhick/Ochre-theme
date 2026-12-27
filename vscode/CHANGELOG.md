@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Ochre Light: a softer, deeper page in raw ochre, with deeper text colors to
+  match. It gives off about 40% less blue light than before.
 - Selected text is slate instead of a gold tint, as in Emacs and Ghostty.
 - Ochre and Ochre Dim: a brighter selection, easier to see on the current line.
 - Search matches are sienna everywhere, including lists and suggestions.

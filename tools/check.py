@@ -86,7 +86,7 @@ LIMITS = {
     "dark": {"fg": 9, "fg-dim": 6, "comment-text": 5.5, "accent": 5.5, "highlight": 4.5,
              "glare": {"fg": 9.6, "fg-bright": 11.5}, "blue": (0.03, 0.40, 0.46)},
     "light": {"fg": 9, "fg-dim": 6, "comment-text": 5.5, "accent": 5.5, "highlight": 4.5,
-              "glare": {}, "blue": (0.58, 0.03, 0.22)},
+              "glare": {}, "blue": (0.35, 0.03, 0.22)},
 }
 # Surfaces that text always sits on; anything else is a highlight.
 SURFACES = {"bg", "bg-deep", "bg-hl", "bg-raised", "ui-panel"}

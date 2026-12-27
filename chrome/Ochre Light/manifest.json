@@ -2,108 +2,108 @@
   "manifest_version": 3,
   "name": "Ochre Light",
   "version": "3.1.1",
-  "description": "Mineral pigments on a buff page, led by ochre.",
+  "description": "Mineral pigments on a raw ochre page, led by ochre.",
   "theme": {
     "colors": {
       "frame": [
-        229,
-        209,
-        180
+        215,
+        185,
+        137
       ],
       "frame_inactive": [
-        229,
-        209,
-        180
+        215,
+        185,
+        137
       ],
       "frame_incognito": [
-        229,
-        209,
-        180
+        215,
+        185,
+        137
       ],
       "frame_incognito_inactive": [
-        229,
-        209,
-        180
+        215,
+        185,
+        137
       ],
       "background_tab": [
-        229,
-        209,
-        180
+        215,
+        185,
+        137
       ],
       "background_tab_inactive": [
-        229,
-        209,
-        180
+        215,
+        185,
+        137
       ],
       "toolbar": [
-        244,
-        225,
-        197
+        230,
+        201,
+        154
       ],
       "tab_text": [
-        53,
-        40,
-        30
+        47,
+        34,
+        24
       ],
       "tab_background_text": [
-        102,
-        87,
-        76
+        89,
+        74,
+        63
       ],
       "tab_background_text_inactive": [
-        98,
-        83,
-        72
+        86,
+        71,
+        60
       ],
       "tab_background_text_incognito": [
-        102,
-        87,
-        76
+        89,
+        74,
+        63
       ],
       "bookmark_text": [
-        86,
-        72,
-        61
+        74,
+        60,
+        49
       ],
       "toolbar_text": [
-        53,
-        40,
-        30
+        47,
+        34,
+        24
       ],
       "toolbar_button_icon": [
-        86,
-        72,
-        61
+        74,
+        60,
+        49
       ],
       "omnibox_background": [
-        237,
-        217,
-        188
+        223,
+        193,
+        145
       ],
       "omnibox_text": [
-        53,
-        40,
-        30
+        47,
+        34,
+        24
       ],
       "ntp_background": [
-        244,
-        225,
-        197
+        230,
+        201,
+        154
       ],
       "ntp_text": [
-        53,
-        40,
-        30
+        47,
+        34,
+        24
       ],
       "ntp_link": [
-        56,
-        89,
-        124
+        39,
+        74,
+        107
       ],
       "ntp_header": [
-        235,
-        215,
-        186
+        221,
+        191,
+        143
       ]
     }
   },

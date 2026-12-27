@@ -14,7 +14,7 @@ madder, sienna and cinnabar.
 
 - **Ochre**, pigments on dark green slate, for long sessions at night.
 - **Ochre Dim**, the same slate with softer text, for very dark rooms.
-- **Ochre Light**, the same pigments on a buff page, for daylight.
+- **Ochre Light**, the same pigments on a raw ochre page, for daylight.
 
 #### Ochre
 
@@ -79,9 +79,9 @@ always means something.
 
 **One for the night, one for the day.** Nothing is pure black or pure
 white. Ochre's editor is a deep green slate (`#1A231D`) rather than near-black, so
-the screen never feels like a hole in a dark room. Ochre Light's is an
-unbleached buff page (`#F4E1C5`) rather than white, so it doesn't glare. Body
-text is 9.3:1 in Ochre and about 11:1 in Ochre Light.
+the screen never feels like a hole in a dark room. Ochre Light's is a
+raw ochre page (`#E6C99A`) rather than white, so it doesn't glare. Body
+text is 9.3:1 in Ochre and 9.7:1 in Ochre Light.
 
 **A dimmer switch.** Ochre Dim is Ochre with its text and accents turned down
 by about the same factor on the same slate, so nothing changes meaning. Body
@@ -98,16 +98,16 @@ the text color.
 
 | Color     | Ochre     | Contrast | Ochre Light | Contrast | Role                                                 |
 | --------- | --------- | -------- | ----------- | -------- | ---------------------------------------------------- |
-| Text      | `#D4C3A2` | 9.3:1    | `#35281E`   | 11.1:1   | Body text, variables                                 |
-| Ochre     | `#EAB358` | 8.5:1    | `#6F4900`   | 6.2:1    | Keywords, tags, headings, cursor, active tab, badges |
-| Verdigris | `#74BEAD` | 7.5:1    | `#0B524C`   | 7.1:1    | Functions, methods, decorators                       |
-| Lichen    | `#AAC688` | 8.6:1    | `#455C38`   | 5.8:1    | Strings, added lines                                 |
-| Woad      | `#90A3B3` | 6.2:1    | `#38597C`   | 5.7:1    | Types, classes, namespaces, links                    |
-| Madder    | `#D58CA6` | 6.2:1    | `#7A3054`   | 6.9:1    | Numbers, constants                                   |
-| Sienna    | `#DE984E` | 6.7:1    | `#6A2F1F`   | 8.1:1    | Escapes, regex, macros, search matches               |
-| Cinnabar  | `#F3847A` | 6.4:1    | `#A02E33`   | 5.6:1    | Errors, deleted lines                                |
-| Gray      | `#ADA084` | 6.3:1    | `#645449`   | 5.7:1    | Comments (italic)                                    |
-| Dim gray  | `#988C74` | 4.9:1    | `#706156`   | 4.6:1    | Line numbers                                         |
+| Text      | `#D4C3A2` | 9.3:1    | `#2F2218`   | 9.7:1    | Body text, variables                                 |
+| Ochre     | `#EAB358` | 8.5:1    | `#5D3900`   | 6.4:1    | Keywords, tags, headings, cursor, active tab, badges |
+| Verdigris | `#74BEAD` | 7.5:1    | `#03413D`   | 7.2:1    | Functions, methods, decorators                       |
+| Lichen    | `#AAC688` | 8.6:1    | `#334E2F`   | 5.8:1    | Strings, added lines                                 |
+| Woad      | `#90A3B3` | 6.2:1    | `#274A6B`   | 5.8:1    | Types, classes, namespaces, links                    |
+| Madder    | `#D58CA6` | 6.2:1    | `#762D52`   | 5.8:1    | Numbers, constants                                   |
+| Sienna    | `#DE984E` | 6.7:1    | `#5E2117`   | 7.7:1    | Escapes, regex, macros, search matches               |
+| Cinnabar  | `#F3847A` | 6.4:1    | `#8D1928`   | 5.8:1    | Errors, deleted lines                                |
+| Gray      | `#ADA084` | 6.3:1    | `#55463B`   | 5.7:1    | Comments (italic)                                    |
+| Dim gray  | `#988C74` | 4.9:1    | `#625348`   | 4.6:1    | Line numbers                                         |
 
 Variables, parameters and properties stay in plain or slightly dimmed
 text, and operators use the dimmed text color, so the accents only mark
@@ -129,8 +129,8 @@ Markdown italics. In code, bold is kept for warnings and errors.
 **Low glare, low blue.** Text on dark is capped at 9.6:1 (8:1 in
 Ochre Dim), because brighter
 text can look like it glows at night. Text and grays are a warm, golden cream rather than white, the light
-page is buff rather than white, and the blues lean toward gray. The page
-gives off a bit over half the blue of a white one. This helps in the
+page is raw ochre rather than white, and the blues lean toward gray. The page
+gives off about a third of the blue of a white one. This helps in the
 evening, but it doesn't replace dimming the screen or a system setting such
 as Night Shift.
 
@@ -230,30 +230,30 @@ Contrast is the WCAG 2 ratio against `bg`.
 
 | Role | Hex | OKLCH L / C / H | Contrast | Used for |
 |------|-----|-----------------|----------|----------|
-| `bg-deep` | `#E5D1B4` | 0.870 / 0.045 / 77° | 1.2:1 | Window frame, tab strip, status bar, code blocks |
-| `bg` | `#F4E1C5` | 0.918 / 0.042 / 78° | 1.0:1 | Editor background |
-| `bg-hl` | `#EDD9BC` | 0.894 / 0.044 / 77° | 1.1:1 | Current line, inputs, header line |
-| `bg-raised` | `#EBD7BA` | 0.888 / 0.044 / 77° | 1.1:1 | Popups, mode line, tooltips |
-| `region` | `#E6C9A3` | 0.851 / 0.060 / 74° | 1.2:1 | Selection |
-| `border` | `#CDB99C` | 0.795 / 0.046 / 77° | 1.5:1 | Borders, dividers, whitespace marks |
-| `guide` | `#B0A093` | 0.716 / 0.026 / 61° | 2.0:1 | Active indent guide, scrollbar thumb |
-| `faint` | `#706156` | 0.504 / 0.026 / 58° | 4.6:1 | Line numbers, inlay hints |
-| `comment` | `#66574C` | 0.468 / 0.026 / 58° | 5.4:1 | Inactive tabs, hints, secondary labels |
-| `fg-dim` | `#56483D` | 0.413 / 0.026 / 60° | 6.9:1 | Docs, operators, punctuation |
-| `fg` | `#35281E` | 0.289 / 0.026 / 59° | 11.1:1 | Body text |
-| `fg-bright` | `#20150B` | 0.207 / 0.026 / 63° | 14.0:1 | Emphasis, selected items |
+| `bg-deep` | `#D7B989` | 0.800 / 0.072 / 79° | 1.2:1 | Window frame, tab strip, status bar, code blocks |
+| `bg` | `#E6C99A` | 0.849 / 0.070 / 80° | 1.0:1 | Editor background |
+| `bg-hl` | `#DFC191` | 0.825 / 0.072 / 79° | 1.1:1 | Current line, inputs, header line |
+| `bg-raised` | `#DDBF8F` | 0.819 / 0.072 / 79° | 1.1:1 | Popups, mode line, tooltips |
+| `region` | `#D8B178` | 0.782 / 0.087 / 76° | 1.3:1 | Selection |
+| `border` | `#BFA272` | 0.727 / 0.073 / 80° | 1.5:1 | Borders, dividers, whitespace marks |
+| `guide` | `#A6886D` | 0.648 / 0.053 / 64° | 2.1:1 | Active indent guide, scrollbar thumb |
+| `faint` | `#625348` | 0.454 / 0.026 / 58° | 4.6:1 | Line numbers, inlay hints |
+| `comment` | `#594A3F` | 0.421 / 0.027 / 58° | 5.3:1 | Inactive tabs, hints, secondary labels |
+| `fg-dim` | `#4A3C31` | 0.368 / 0.027 / 60° | 6.7:1 | Docs, operators, punctuation |
+| `fg` | `#2F2218` | 0.264 / 0.027 / 59° | 9.7:1 | Body text |
+| `fg-bright` | `#1C1107` | 0.189 / 0.026 / 63° | 11.6:1 | Emphasis, selected items |
 
 | Accent | OKLCH L / C / H | tint | muted | soft | base | strong | Contrast | Used for |
 |--------|-----------------|---|---|---|---|---|----------|----------|
-| `ochre` | 0.437 / 0.092 / 75° | `#F4D4AA` | `#DEC3A0` | `#7B561B` | `#6F4900` | `#4F3302` | 6.2:1 | Keywords, tags, headings, warnings, cursor, UI accent |
-| `verdigris` | 0.397 / 0.066 / 186° | `#D0E5E2` | `#B2D7D2` | `#225E58` | `#0B524C` | `#023833` | 7.1:1 | Functions, methods, builtins, decorators |
-| `lichen` | 0.446 / 0.063 / 135° | `#E0E9DA` | `#C9DAC1` | `#526845` | `#455C38` | `#2E4322` | 5.8:1 | Strings, additions |
-| `woad` | 0.454 / 0.069 / 251° | `#D4E1F0` | `#BAD0E9` | `#466688` | `#38597C` | `#224060` | 5.7:1 | Types, classes, namespaces, links, info |
-| `madder` | 0.425 / 0.111 / 353° | `#F5D6E2` | `#F2BCD2` | `#863F60` | `#7A3054` | `#5C193C` | 6.9:1 | Numbers, constants, enum members |
-| `sienna` | 0.383 / 0.089 / 36° | `#F3D9D2` | `#EEC2B6` | `#763D2D` | `#6A2F1F` | `#4E1809` | 8.1:1 | Escapes, regex, macros, search matches, bold |
-| `cinnabar` | 0.477 / 0.150 / 23° | `#FBCDCA` | `#FDB1AD` | `#AC4042` | `#A02E33` | `#7F121D` | 5.6:1 | Errors, deletions |
+| `ochre` | 0.379 / 0.082 / 70° | `#ECB97C` | `#C8AD8E` | `#694617` | `#5D3900` | `#3E2501` | 6.4:1 | Keywords, tags, headings, warnings, cursor, UI accent |
+| `verdigris` | 0.339 / 0.058 / 188° | `#B7CFCC` | `#9DC0BC` | `#194D49` | `#03413D` | `#012825` | 7.2:1 | Functions, methods, builtins, decorators |
+| `lichen` | 0.393 / 0.061 / 141° | `#C6D4C3` | `#B0C4AD` | `#405A3C` | `#334E2F` | `#1D361A` | 5.8:1 | Strings, additions |
+| `woad` | 0.399 / 0.069 / 249° | `#BACBDD` | `#A2BBD4` | `#355676` | `#274A6B` | `#113250` | 5.8:1 | Types, classes, namespaces, links, info |
+| `madder` | 0.413 / 0.111 / 352° | `#E4BDCD` | `#DDA5BD` | `#823C5E` | `#762D52` | `#59153A` | 5.8:1 | Numbers, constants, enum members |
+| `sienna` | 0.338 / 0.092 / 32° | `#E3C0B9` | `#DBAAA0` | `#6A2F25` | `#5E2117` | `#420903` | 7.7:1 | Escapes, regex, macros, search matches, bold |
+| `cinnabar` | 0.421 / 0.150 / 20° | `#ECB3B1` | `#EA9998` | `#992E36` | `#8D1928` | `#690116` | 5.7:1 | Errors, deletions |
 
-Accent steps: `tint` at L 0.905 and `muted` at L 0.850 (shifted for cinnabar -0.018, lichen +0.018, ochre -0.018); `soft` +0.045 and `strong` -0.090 from each accent's base lightness.
+Accent steps: `tint` at L 0.836 and `muted` at L 0.781 (shifted for cinnabar -0.018, lichen +0.018, ochre -0.018); `soft` +0.045 and `strong` -0.090 from each accent's base lightness.
 <!-- END GENERATED PALETTE -->
 
 ### Building

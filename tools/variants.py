@@ -170,45 +170,45 @@ OCHRE_DIM = {
     },
 }
 
-# Ochre Light: the same hues, deepened, on a buff page, for daytime.
+# Ochre Light: the same hues, deepened, on a raw ochre page, for daytime.
 OCHRE_LIGHT = {
     "id": "ochre-light",
     "theme": "ochre-light",
     "label": "Ochre Light",
     "kind": "light",
-    "description": "Mineral pigments on a buff page, led by ochre",
+    "description": "Mineral pigments on a raw ochre page, led by ochre",
     "vscode_source": "tools/sources/ochre.json",
     "neutrals": [
-        "#E5D1B4",  # bg-deep
-        "#F4E1C5",  # bg
-        "#EDD9BC",  # bg-hl
-        "#EBD7BA",  # bg-raised
-        "#E6C9A3",  # region
-        "#CDB99C",  # border
-        "#B0A093",  # guide
-        "#706156",  # faint
-        "#66574C",  # comment
-        "#56483D",  # fg-dim
-        "#35281E",  # fg
-        "#20150B",  # fg-bright
+        "#D7B989",  # bg-deep
+        "#E6C99A",  # bg
+        "#DFC191",  # bg-hl
+        "#DDBF8F",  # bg-raised
+        "#D8B178",  # region
+        "#BFA272",  # border
+        "#A6886D",  # guide
+        "#625348",  # faint
+        "#594A3F",  # comment
+        "#4A3C31",  # fg-dim
+        "#2F2218",  # fg
+        "#1C1107",  # fg-bright
     ],
     "accents": {
-        "ochre":     "#6F4900",
-        "verdigris": "#0B524C",
-        "lichen":    "#455C38",
-        "woad":      "#38597C",
-        "madder":    "#7A3054",
-        "sienna":    "#6A2F1F",
-        "cinnabar":  "#A02E33",
+        "ochre":     "#5D3900",
+        "verdigris": "#03413D",
+        "lichen":    "#334E2F",
+        "woad":      "#274A6B",
+        "madder":    "#762D52",
+        "sienna":    "#5E2117",
+        "cinnabar":  "#8D1928",
     },
     "accent_steps": {
-        "tint":   (0.905, 0.35),
-        "muted":  (0.850, 0.60),
+        "tint":   (0.836, 0.45),
+        "muted":  (0.781, 0.65),
         "soft":   (0.045, 0.95),
         "strong": (-0.090, 0.95),
     },
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018, "ochre": -0.018},
-    "tint_chroma": {"ochre": 0.065},
+    "tint_chroma": {"ochre": 0.098},
     # The page leaves less room for contrast, so match fills are lighter.
     "vscode_colors": {
         "editor.findMatchBackground": "sienna/22",
@@ -216,33 +216,33 @@ OCHRE_LIGHT = {
         "peekViewResult.matchHighlightBackground": "sienna/22",
         "peekViewEditor.matchHighlightBackground": "sienna/22",
     },
-    "syntax_text": {"comment-text": "#645449", "doc-text": "#504237", "property-text": "#4B3D32"},
+    "syntax_text": {"comment-text": "#55463B", "doc-text": "#44372C", "property-text": "#3E3025"},
     "ui": {
-        "ui-panel":     "#EEDABD",
-        "ui-text":      "#4B3D32",
-        "ui-label":     "#5D4F44",
-        "ui-muted":     "#625348",
-        "ui-disabled":  "#7E6E62",
-        "ui-control":   "#82715E",   # input borders, scrollbar
-        "ui-divider":   "#D9C5A8",
-        "ui-guide":     "#DFCBAE",
-        "ui-hover":     "#E5D0B2",
-        "ui-inactive":  "#E2CEB1",
-        "ui-button":    "#D6C2A5",
-        "ui-accent":    "#5E3D00",
-        "ui-on-accent": "#FDE8CA",
-        "ui-shadow":    "#B0A093",
+        "ui-panel":     "#E0C292",
+        "ui-text":      "#3E3025",
+        "ui-label":     "#514439",
+        "ui-muted":     "#56473C",
+        "ui-disabled":  "#726256",
+        "ui-control":   "#746451",   # input borders, scrollbar
+        "ui-divider":   "#CBAD7D",
+        "ui-guide":     "#D1B383",
+        "ui-hover":     "#D7B887",
+        "ui-inactive":  "#D4B686",
+        "ui-button":    "#C8AB7B",
+        "ui-accent":    "#4F3002",
+        "ui-on-accent": "#F4E1C5",
+        "ui-shadow":    "#A6886D",
     },
     "terminal": {
-        "term-black": "#35281E",
-        "term-bright-black": "#66574C",
-        "term-white": "#4B3D32",
-        "term-bright-white": "#20150B",
+        "term-black": "#2F2218",
+        "term-bright-black": "#5B4C41",
+        "term-white": "#3E3025",
+        "term-bright-white": "#1C1107",
     },
     "terminal_ui": {
-        "background": "#EEDABD",
-        "cursor-text": "#FDE8CA",
-        "selection-foreground": "#35281E",
+        "background": "#E0C292",
+        "cursor-text": "#F4E1C5",
+        "selection-foreground": "#2F2218",
     },
 }
 

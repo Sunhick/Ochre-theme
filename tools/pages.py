@@ -1,4 +1,4 @@
-"""Ochre Pages, a Chrome extension that paints dark web pages with the slate.
+"""Ochre Pages, a Chrome extension that gives auto-darkened pages the slate.
 
 A Chrome theme cannot reach web pages, so this is a separate extension.
 content.js and background.js in chrome/Ochre Pages/ are written by hand;
@@ -17,7 +17,7 @@ def manifest(version, with_icon):
         "manifest_version": 3,
         "name": FOLDER,
         "version": version,
-        "description": "Paints dark web pages with Ochre's green slate instead of black.",
+        "description": "Gives light pages that Chrome darkens Ochre's green slate instead of black.",
         "permissions": ["storage", "activeTab"],
         "background": {"service_worker": "background.js"},
         "action": {"default_title": FOLDER},

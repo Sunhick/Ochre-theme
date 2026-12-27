@@ -35,6 +35,8 @@
 - Ochre Light: the selection, list hover and changed-line backgrounds are
   easier to see.
 - Ochre Light: a redder sienna, easier to tell from ochre.
+- Ochre Pages: sites that are already dark keep their own colors. Only light
+  sites that Chrome darkens get the slate.
 
 ## 3.1.1
 

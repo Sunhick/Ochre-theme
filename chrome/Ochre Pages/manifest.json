@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Ochre Pages",
   "version": "3.1.1",
-  "description": "Paints dark web pages with Ochre's green slate instead of black.",
+  "description": "Gives light pages that Chrome darkens Ochre's green slate instead of black.",
   "permissions": [
     "storage",
     "activeTab"

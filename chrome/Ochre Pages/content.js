@@ -1,13 +1,14 @@
-// Ochre Pages: paint near-black page surfaces with Ochre's slate.
-//
-// A page counts as dark when its own background is near-black.  Each dark,
-// near-neutral surface on it is moved to the slate, keeping its offset from
-// the page background so cards and sidebars stay visible.  Text, images,
-// controls and colored surfaces are left alone, and nothing leaves the page.
+// Ochre Pages: give light pages that Chrome darkens Ochre's slate.
 //
 // Chrome's Auto Dark Mode (chrome://flags/#enable-force-dark) draws light
-// pages dark but still reports their light colors.  When it is on, near-white
-// surfaces are treated as the near-black ones it draws.
+// pages near-black but still reports their light colors.  Each near-white,
+// near-neutral surface on such a page is moved to the slate, keeping its
+// offset from the page background so cards and sidebars stay visible.  Text,
+// images, controls and colored surfaces are left alone, and nothing leaves
+// the page.
+//
+// Pages that are already dark by themselves keep their own colors, and
+// without Auto Dark Mode nothing is painted.
 
 (() => {
   "use strict";
@@ -32,6 +33,10 @@
   const queue = new Set();
   let on = false, base = null, blank = null, autoDark = false, pageScheme = "", scheduled = false, rescanTimer = 0;
 
+  // Reloading or removing the extension cuts off the copy in open tabs, and
+  // its next Chrome call would throw.
+  const alive = () => Boolean(chrome.runtime?.id);
+
   // Frames follow the switch of the page that holds them.
   function siteHost() {
     if (top) return location.hostname;
@@ -44,9 +49,10 @@
     return m && { rgb: [+m[1], +m[2], +m[3]], a: m[4] === undefined ? 1 : +m[4] };
   }
 
-  function nearBlack(c) {
+  // A surface that Auto Dark Mode, not the page, made near-black.
+  function darkened(c) {
     const hi = Math.max(...c.rgb);
-    return c.a >= ALPHA_MIN && hi <= DARK_MAX && hi - Math.min(...c.rgb) <= NEUTRAL_MAX;
+    return c.auto && c.a >= ALPHA_MIN && hi <= DARK_MAX && hi - Math.min(...c.rgb) <= NEUTRAL_MAX;
   }
 
   const mean = (rgb) => (rgb[0] + rgb[1] + rgb[2]) / 3;
@@ -87,10 +93,14 @@
     const style = getComputedStyle(el);
     const c = parse(style.backgroundColor);
     if (!autoDark || !c || !c.a || Math.min(...c.rgb) < LIGHT_MIN) return c;
-    const scheme = style.colorScheme === "normal" ? pageScheme : style.colorScheme;
-    if (/dark|only/.test(scheme)) return c;       // these opt out
+    if (optsOut(style)) return c;
     // Measured: white is drawn as 18, and #F4F4F4 as 35.
-    return { rgb: c.rgb.map((v) => 18 + (255 - v) * 1.55), a: c.a };
+    return { rgb: c.rgb.map((v) => 18 + (255 - v) * 1.55), a: c.a, auto: true };
+  }
+
+  // Auto Dark Mode leaves pages and elements with these schemes alone.
+  function optsOut(style) {
+    return /dark|only/.test(style.colorScheme === "normal" ? pageScheme : style.colorScheme);
   }
 
   // Auto Dark Mode turns even a light page's default background dark.
@@ -123,7 +133,7 @@
   function apply(el) {
     let c = read(el);
     if (blank && el === document.documentElement && c && !c.a) c = blank;
-    if (!c || !nearBlack(c)) return;
+    if (!c || !darkened(c)) return;
     if (el.querySelector(":scope > video")) return;   // keep letterboxes black
     set(el, slate(c));
   }
@@ -139,7 +149,7 @@
     return c;
   }
 
-  // The color that fills the page, or null when the page is not dark.
+  // The color that fills the page, or null when Auto Dark Mode didn't darken it.
   function findBase() {
     const solid = (el) => {
       const c = el?.style && original(el);
@@ -147,18 +157,19 @@
     };
     const own = [document.documentElement, document.body].map(solid).filter(Boolean);
     blank = null;
-    if (own.length) return own.find(nearBlack)?.rgb ?? null;
-    if (top) {
-      const c = canvasColor();
-      if (c && nearBlack(c)) blank = c;       // shows in margins at least
+    if (!autoDark) return null;
+    if (own.length) return own.find(darkened)?.rgb ?? null;
+    if (top && !optsOut(getComputedStyle(document.documentElement))) {
+      const c = { ...canvasColor(), auto: true };
+      if (c.rgb && darkened(c)) blank = c;       // shows in margins at least
     }
     for (const el of document.elementsFromPoint(innerWidth / 2, innerHeight / 2)) {
       const r = el.getBoundingClientRect();
       if (r.width < innerWidth * 0.8 || r.height < innerHeight * 0.8) continue;
       const c = solid(el);
-      if (c) return nearBlack(c) ? c.rgb : null;
+      if (c) return darkened(c) ? c.rgb : null;
     }
-    if (!top) return [0, 0, 0];     // a see-through frame shows its parent
+    if (!top) return [18, 18, 18];  // a see-through frame shows its parent
     return blank && blank.rgb;
   }
 
@@ -176,7 +187,7 @@
     for (const el of root.children) add(el);
   }
 
-  // An element read in the middle of a fade may have become dark since.
+  // An element read in the middle of a fade may have become light since.
   function onFade(e) {
     if (e.propertyName !== "background-color" || painted.has(e.target)) return;
     if (!on || !base || e.target.matches(SKIP)) return;
@@ -187,12 +198,19 @@
   function schedule() {
     if (scheduled || !queue.size) return;
     scheduled = true;
-    // Hidden tabs get no animation frames, so they use a timer.
-    if (document.hidden) setTimeout(work, 50); else requestAnimationFrame(work);
+    // Hidden and idle tabs may get no animation frames, so a timer backs it up.
+    const run = () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      work();
+    };
+    const timer = setTimeout(run, document.hidden ? 50 : 200);
+    const frame = requestAnimationFrame(run);
   }
 
   function work() {
     scheduled = false;
+    if (!alive()) { stop(); return; }
     if (!on || !base) { queue.clear(); return; }
     const end = performance.now() + SLICE_MS;
     for (const el of queue) {
@@ -213,7 +231,7 @@
       if (r.type === "childList") {
         r.addedNodes.forEach(add);
         if (!base) {
-          // Apps often build a dark page after load.
+          // Apps often build the page after load.
           if ([...r.addedNodes].some((n) => n.nodeName === "BODY")) page = true;
           else rescanLater();
         }
@@ -253,6 +271,7 @@
 
   function rescan() {
     if (!on || !document.documentElement) return;
+    if (!alive()) { stop(); return; }
     detectAutoDark();
     const next = findBase();
     if (!next) {
@@ -303,7 +322,7 @@
   function update(off) {
     const paused = Boolean(off?.[host]);
     if (paused) stop(); else start();
-    if (top) chrome.runtime.sendMessage({ paused }).catch(() => {});
+    if (top && alive()) chrome.runtime.sendMessage({ paused }).catch(() => {});
   }
 
   chrome.storage.local.get("off").then(({ off }) => update(off));

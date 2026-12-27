@@ -331,7 +331,7 @@ token. To turn that on:
 | `emacs/ochre*-theme.el`         | Generated: palette + `ochre-theme-common-apply`          |
 | `vscode/`                       | VS Code extension; `themes/` is generated                |
 | `ghostty/`, `iterm/`, `chrome/` | Terminal and browser themes; generated                   |
-| `chrome/Ochre Pages/*.js`       | Dark page extension; written by hand except `palette.js` |
+| `chrome/Ochre Pages/*.js`       | Web page extension; written by hand except `palette.js`  |
 
 To change a color, edit `tools/variants.py`, then run `make check`. To
 change which color something in VS Code uses, edit
@@ -409,21 +409,22 @@ toolbar match the editor background, and the address bar is a raised
 input. To go back to the default look, open `chrome://settings/appearance`
 and click **Reset to default**.
 
-#### Dark web pages
+#### Web pages
 
-A Chrome theme can't change web pages, so sites with a dark mode stay black.
-**Ochre Pages** is a separate extension that paints their near-black
-backgrounds with Ochre's slate. Load the `chrome/Ochre Pages` folder the same
-way as a theme; the two work together.
+A Chrome theme can't change web pages. **Ochre Pages** is a separate extension
+that works with Chrome's Auto Dark Mode
+(`chrome://flags/#enable-force-dark`): the light sites Chrome darkens get
+Ochre's slate instead of `#121212`. Load the `chrome/Ochre Pages` folder the
+same way as a theme; the two work together.
 
-- Light pages, text, images, buttons and colored areas are left alone.
-- With Chrome's Auto Dark Mode on (`chrome://flags/#enable-force-dark`), light
-  sites get the slate too, instead of Chrome's `#121212`.
+- Sites that are already dark keep their own colors.
+- Without Auto Dark Mode it changes nothing.
+- Text, images, buttons and colored areas are left alone.
 - If a site looks wrong, click the extension's icon to turn it off for that
   site. Click again to turn it back on.
 - Chrome asks for access to all sites because the extension has to restyle
   them. It makes no network requests, and the list of sites you turn off stays
   in your browser profile.
-- The slate is lighter than black, so gray text on those sites loses some
+- The slate is lighter than `#121212`, so gray text on those sites loses some
   contrast.
 - Chrome doesn't let extensions change its own pages or the Web Store.

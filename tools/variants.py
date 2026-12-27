@@ -198,7 +198,7 @@ OCHRE_LIGHT = {
         "lichen":    "#455C38",
         "woad":      "#38597C",
         "madder":    "#7A3054",
-        "sienna":    "#693118",
+        "sienna":    "#6A2F1F",
         "cinnabar":  "#A02E33",
     },
     "accent_steps": {

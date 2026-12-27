@@ -97,11 +97,11 @@
     (madder          . "#7A3054")
     (madder-strong   . "#5C193C")
     ;; sienna: escapes, regex, macros, search matches, bold
-    (sienna-tint     . "#F2DAD0")
-    (sienna-muted    . "#EDC3B2")
-    (sienna-soft     . "#753F28")
-    (sienna          . "#693118")
-    (sienna-strong   . "#4D1A02")
+    (sienna-tint     . "#F3D9D2")
+    (sienna-muted    . "#EEC2B6")
+    (sienna-soft     . "#763D2D")
+    (sienna          . "#6A2F1F")
+    (sienna-strong   . "#4E1809")
     ;; cinnabar: errors, deletions
     (cinnabar-tint   . "#FBCDCA")
     (cinnabar-muted  . "#FDB1AD")

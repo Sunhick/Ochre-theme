@@ -11,7 +11,7 @@ dark rooms; and **Ochre Light**, on a buff page for the day.
 | Strings, added lines                                 | Lichen    | `#AAC688` | `#99B578` | `#455C38`   |
 | Types, classes, namespaces, links                    | Woad      | `#90A3B3` | `#8295A5` | `#38597C`   |
 | Numbers, constants                                   | Madder    | `#D58CA6` | `#C57E98` | `#7A3054`   |
-| Escapes, regex, macros, search matches               | Sienna    | `#DE984E` | `#C58839` | `#693118`   |
+| Escapes, regex, macros, search matches               | Sienna    | `#DE984E` | `#C58839` | `#6A2F1F`   |
 | Errors, deleted lines                                | Cinnabar  | `#F3847A` | `#E2746B` | `#A02E33`   |
 | Comments (italic)                                    | Gray      | `#ADA084` | `#9F9276` | `#645449`   |
 
@@ -123,7 +123,7 @@ Contrast is the WCAG 2 ratio against `bg`.
 | `lichen` | 0.446 / 0.063 / 135° | `#E0E9DA` | `#C9DAC1` | `#526845` | `#455C38` | `#2E4322` | 5.8:1 | Strings, additions |
 | `woad` | 0.454 / 0.069 / 251° | `#D4E1F0` | `#BAD0E9` | `#466688` | `#38597C` | `#224060` | 5.7:1 | Types, classes, namespaces, links, info |
 | `madder` | 0.425 / 0.111 / 353° | `#F5D6E2` | `#F2BCD2` | `#863F60` | `#7A3054` | `#5C193C` | 6.9:1 | Numbers, constants, enum members |
-| `sienna` | 0.383 / 0.088 / 43° | `#F2DAD0` | `#EDC3B2` | `#753F28` | `#693118` | `#4D1A02` | 8.0:1 | Escapes, regex, macros, search matches, bold |
+| `sienna` | 0.383 / 0.089 / 36° | `#F3D9D2` | `#EEC2B6` | `#763D2D` | `#6A2F1F` | `#4E1809` | 8.1:1 | Escapes, regex, macros, search matches, bold |
 | `cinnabar` | 0.477 / 0.150 / 23° | `#FBCDCA` | `#FDB1AD` | `#AC4042` | `#A02E33` | `#7F121D` | 5.6:1 | Errors, deletions |
 
 Accent steps: `tint` at L 0.905 and `muted` at L 0.850 (shifted for cinnabar -0.018, lichen +0.018, ochre -0.018); `soft` +0.045 and `strong` -0.090 from each accent's base lightness.

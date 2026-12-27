@@ -32,6 +32,7 @@
 - Ochre Dim: escapes and macros no longer look like comments.
 - Ochre Light: the selection, list hover and changed-line backgrounds are
   easier to see.
+- Ochre Light: a redder sienna, easier to tell from ochre.
 
 ## 3.1.1
 

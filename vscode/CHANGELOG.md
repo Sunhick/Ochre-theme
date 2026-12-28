@@ -40,6 +40,8 @@
   further from operators.
 - Ochre and Ochre Dim: more golden body text and a drier, yellower lichen for
   strings, so the palette is more its own.
+- Ochre and Ochre Dim: ochre leads more clearly. Cinnabar is an earthy orange-red,
+  madder a dusty rose instead of pink, and verdigris a little quieter.
 - Ochre Dim is now clearly darker than Ochre: a deeper green slate, with each
   pigment darker and a little less saturated.
 - Ochre and Ochre Dim: deleted lines in diffs are red instead of gray-brown.

@@ -51,17 +51,17 @@ OCHRE = {
     ],
     "accents": {
         "ochre":     "#F0B24D",
-        "verdigris": "#74BEAD",
+        "verdigris": "#7ABBAE",
         "lichen":    "#B5C978",
         "woad":      "#90A3B3",
-        "madder":    "#D58CA6",
-        "sienna":    "#DE984E",
-        "cinnabar":  "#F3847A",
+        "madder":    "#D18F9C",
+        "sienna":    "#DA9A3B",
+        "cinnabar":  "#EA856A",
     },
     "accent_steps": {
         "tint":   (0.350, 0.40),
         "muted":  (0.400, 0.55),
-        "soft":   (-0.082, 0.85),
+        "soft":   (-0.080, 0.85),
         "strong": (0.085, 0.85),
     },
     # Diff lines differ in lightness as well as hue, for color blindness.
@@ -121,13 +121,13 @@ OCHRE_DIM = {
         "#CAB792",  # fg-bright
     ],
     "accents": {
-        "ochre":     "#CC9638",
-        "verdigris": "#63A496",
-        "lichen":    "#97A862",
-        "woad":      "#7B8C9A",
-        "madder":    "#B4798E",
-        "sienna":    "#B97E34",
-        "cinnabar":  "#D36E66",
+        "ochre":     "#D0983C",
+        "verdigris": "#65A396",
+        "lichen":    "#96AD66",
+        "woad":      "#7A8C9A",
+        "madder":    "#B57889",
+        "sienna":    "#BA7C30",
+        "cinnabar":  "#D27561",
     },
     "accent_steps": {
         "tint":   (0.290, 0.42),

@@ -21,6 +21,7 @@ Usage: python3 tools/check.py
 """
 
 import json
+import math
 import os
 import plistlib
 import re
@@ -523,7 +524,10 @@ def main():
                 if colorspace.delta_e(p[a], p[b]) < ACCENT_MIN:
                     failures.append(f"{v['id']}: {a} and {b} are too close "
                                     f"({colorspace.delta_e(p[a], p[b]):.3f})")
-        import math
+            if colorspace.oklch_of(p[f"{a}-muted"])[1] <= colorspace.oklch_of(p[f"{a}-tint"])[1]:
+                failures.append(f"{v['id']}: {a}-muted is not stronger than {a}-tint")
+            if colorspace.delta_e(p[a], p["fg-dim"]) < COMMENT_MIN:
+                failures.append(f"{v['id']}: {a} is too close to operators")
         for a, b, label in CVD_PAIRS:
             for kind in colorspace.CVD:
                 d = math.dist(colorspace.simulate(p[a], kind), colorspace.simulate(p[b], kind))

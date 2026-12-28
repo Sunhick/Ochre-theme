@@ -28,7 +28,9 @@ Accent steps, from the background toward the text:
   NAME-strong  emphasis text (terminal bright colors, text on muted)
 """
 
-from colorspace import contrast, oklch, oklch_of
+import math
+
+from colorspace import contrast, oklab, oklch, oklch_of
 
 NEUTRAL_ROLES = [
     "bg-deep", "bg", "bg-hl", "bg-raised", "region", "border",
@@ -102,16 +104,22 @@ def build(variant):
             L, C, *own_hue = spec
             hue = own_hue[0] if own_hue else hue
         for step in ACCENT_STEPS:
+            step_hue = hue
             if step == "base":
                 sL, sC = L, C
             elif step in ("tint", "muted"):
                 sL, sC = steps[step][0], C * steps[step][1]
                 sL += variant.get("tint_offsets", {}).get(name, 0.0)
-                if step == "tint":
-                    sC = variant.get("tint_chroma", {}).get(name, sC)
+                page = variant.get("fill_page", 0)
+                if page:
+                    a, b = (page * bg + (1 - page) * sC * f(math.radians(hue))
+                            for bg, f in zip(oklab(p["bg"])[1:], (math.cos, math.sin)))
+                    sC, step_hue = math.hypot(a, b), math.degrees(math.atan2(b, a)) % 360
+                if name in variant.get("fill_chroma", {}):
+                    sC = variant["fill_chroma"][name][step == "muted"]
             else:
                 sL, sC = L + steps[step][0], C * steps[step][1]
-            p[accent_key(name, step)] = exact if (exact and step == "base") else oklch(sL, sC, hue)
+            p[accent_key(name, step)] = exact if (exact and step == "base") else oklch(sL, sC, step_hue)
     # Syntax-only text roles.  They default to the neutral comment and doc
     # grays; a variant may give comments their own color without changing
     # the UI text that also uses those grays.

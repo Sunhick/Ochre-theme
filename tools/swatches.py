@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import sys
 
+from colorspace import contrast
 from palette import ACCENTS, ACCENT_STEPS, NEUTRAL_ROLES, accent_key
 
 
@@ -31,7 +32,6 @@ def svg(variant, p):
     for j, step in enumerate(ACCENT_STEPS):
         text(pad + (j + 1) * (cell + gap), y + 12, step, p["comment"], 12)
     y += 22
-    dark_ink = variant["kind"] == "dark"
     for name, *_ in ACCENTS:
         text(pad, y + 26, name, p[name], 13, "bold")
         for j, step in enumerate(ACCENT_STEPS):
@@ -39,8 +39,9 @@ def svg(variant, p):
             x = pad + (j + 1) * (cell + gap)
             out.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{row}" rx="6" '
                        f'fill="{p[k]}"/>')
-            on_light = (step in ("soft", "base", "strong")) == dark_ink
-            text(x + 10, y + 25, p[k], p["bg-deep"] if on_light else p["fg"], 11)
+            ink = max((p["bg-deep"], p["bg"], p["fg"], p["fg-bright"]),
+                      key=lambda c: contrast(c, p[k]))
+            text(x + 10, y + 25, p[k], ink, 11)
         y += row + 8
     height = y + pad - 8
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '

@@ -41,39 +41,39 @@
         154
       ],
       "tab_text": [
-        47,
-        34,
-        24
+        45,
+        35,
+        22
       ],
       "tab_background_text": [
-        89,
+        85,
         74,
-        63
+        62
       ],
       "tab_background_text_inactive": [
-        86,
-        71,
-        60
+        82,
+        73,
+        61
       ],
       "tab_background_text_incognito": [
-        89,
+        85,
         74,
-        63
+        62
       ],
       "bookmark_text": [
-        74,
+        67,
         60,
-        49
+        51
       ],
       "toolbar_text": [
-        47,
-        34,
-        24
+        45,
+        35,
+        22
       ],
       "toolbar_button_icon": [
-        74,
+        67,
         60,
-        49
+        51
       ],
       "omnibox_background": [
         223,
@@ -81,9 +81,9 @@
         145
       ],
       "omnibox_text": [
-        47,
-        34,
-        24
+        45,
+        35,
+        22
       ],
       "ntp_background": [
         230,
@@ -91,9 +91,9 @@
         154
       ],
       "ntp_text": [
-        47,
-        34,
-        24
+        45,
+        35,
+        22
       ],
       "ntp_link": [
         39,

@@ -14,7 +14,9 @@ Fields:
   accent_steps  tint/muted: (L, chroma factor), same L for every hue;
                 soft/strong: (L offset from base, chroma factor)
   tint_offsets  optional {name: L offset} for tint/muted of one accent
-  tint_chroma   optional {name: chroma} for the tint of one accent
+  fill_page     optional share (0 to 1) of the page color mixed into every
+                tint and muted fill; lightness is unchanged
+  fill_chroma   optional {name: (tint, muted)} chroma for one accent
   syntax_text   optional {role: spec} for the roles in palette.SYNTAX_TEXT
   ui            extra workbench grays used by tools/sources/ochre.json
   vscode_source VS Code theme template, written against role names
@@ -44,13 +46,13 @@ OCHRE = {
         "#988C74",  # faint: line numbers
         "#A6997F",  # comment
         "#B7A98C",  # fg-dim: operators
-        "#D4C3A2",  # fg
-        "#E4D3B2",  # fg-bright
+        "#DBC193",  # fg
+        "#EBD1A3",  # fg-bright
     ],
     "accents": {
-        "ochre":     "#EAB358",
+        "ochre":     "#F0B24D",
         "verdigris": "#74BEAD",
-        "lichen":    "#AAC688",
+        "lichen":    "#B5C978",
         "woad":      "#90A3B3",
         "madder":    "#D58CA6",
         "sienna":    "#DE984E",
@@ -64,10 +66,10 @@ OCHRE = {
     },
     # Diff lines differ in lightness as well as hue, for color blindness.
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018, "woad": -0.012, "madder": -0.006},
-    "syntax_text": {"comment-text": "#ADA084", "doc-text": "#BFB194", "property-text": "#C7B899"},
+    "syntax_text": {"comment-text": "#ADA084", "doc-text": "#C3B08E", "property-text": "#CEB68B"},
     "ui": {
         "ui-panel":     "#151E18",   # sidebar, panel, terminal
-        "ui-text":      "#C7B899",   # sidebar and widget text
+        "ui-text":      "#CEB68B",   # sidebar and widget text
         "ui-label":     "#AC9F84",   # section titles, status bar
         "ui-muted":     "#9F937A",   # inactive icons, placeholders
         "ui-disabled":  "#897E68",   # disabled and git-ignored items
@@ -84,78 +86,79 @@ OCHRE = {
     "terminal": {
         "term-black": "#475049",
         "term-bright-black": "#9F937A",
-        "term-white": "#C7B899",
-        "term-bright-white": "#E4D3B2",
+        "term-white": "#CEB68B",
+        "term-bright-white": "#EBD1A3",
     },
     "terminal_ui": {
         "background": "#151E18",
         "cursor-text": "#101913",
-        "selection-foreground": "#D4C3A2",
+        "selection-foreground": "#DBC193",
     },
 }
 
-# Ochre Dim: Ochre with every text color turned down by the same factor, for
-# very dark rooms.  The slate is the same.
+# Ochre Dim: Ochre in lower light, for very dark rooms.  The slate keeps its
+# hue but is deeper, and each pigment keeps its hue but is darker and a little
+# less saturated.
 OCHRE_DIM = {
     "id": "ochre-dim",
     "theme": "ochre-dim",
     "label": "Ochre Dim",
     "kind": "dark",
-    "description": "Ochre with softer text, for very dark rooms",
+    "description": "Mineral pigments on a deeper green slate, for very dark rooms",
     "vscode_source": "tools/sources/ochre.json",
     "neutrals": [
-        "#101913",  # bg-deep: activity bar, status bar, title bar
-        "#1A231D",  # bg: editor
-        "#222A24",  # bg-hl: current line
-        "#222A24",  # bg-raised: widgets, popups
-        "#2E3630",  # region: selection
-        "#353E38",  # border
-        "#454F48",  # guide: active indent guide
-        "#938870",  # faint: line numbers
-        "#9C9076",  # comment
-        "#A79A7D",  # fg-dim: operators
-        "#C2B291",  # fg
-        "#D1C1A0",  # fg-bright
+        "#09110B",  # bg-deep: activity bar, status bar, title bar
+        "#111A14",  # bg: editor
+        "#19211B",  # bg-hl: current line
+        "#19211B",  # bg-raised: widgets, popups
+        "#252C26",  # region: selection
+        "#2C342E",  # border
+        "#3B453E",  # guide: active indent guide
+        "#8B8069",  # faint: line numbers
+        "#92876F",  # comment
+        "#9D9176",  # fg-dim: operators
+        "#BBA883",  # fg
+        "#CAB792",  # fg-bright
     ],
     "accents": {
-        "ochre":     "#D8A246",
-        "verdigris": "#63AE9D",
-        "lichen":    "#99B578",
-        "woad":      "#8295A5",
-        "madder":    "#C57E98",
-        "sienna":    "#C58839",
-        "cinnabar":  "#E2746B",
+        "ochre":     "#CC9638",
+        "verdigris": "#63A496",
+        "lichen":    "#97A862",
+        "woad":      "#7B8C9A",
+        "madder":    "#B4798E",
+        "sienna":    "#B97E34",
+        "cinnabar":  "#D36E66",
     },
     "accent_steps": {
-        "tint":   (0.325, 0.40),
-        "muted":  (0.375, 0.55),
-        "soft":   (-0.036, 0.85),
+        "tint":   (0.290, 0.42),
+        "muted":  (0.342, 0.58),
+        "soft":   (-0.028, 0.85),
         "strong": (0.085, 0.85),
     },
     # Diff lines differ in lightness as well as hue, for color blindness.
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018, "woad": -0.012, "madder": -0.006},
-    "syntax_text": {"comment-text": "#9F9276", "doc-text": "#AFA184", "property-text": "#B6A889"},
+    "syntax_text": {"comment-text": "#95896F", "doc-text": "#A7987A", "property-text": "#B09E7C"},
     "ui": {
-        "ui-panel":     "#151E18",   # sidebar, panel, terminal
-        "ui-text":      "#B6A889",   # sidebar and widget text
-        "ui-label":     "#9C9075",   # section titles, status bar
-        "ui-muted":     "#958A71",   # inactive icons, placeholders
-        "ui-disabled":  "#7D725C",   # disabled and git-ignored items
-        "ui-control":   "#727B71",   # input borders, scrollbar
-        "ui-divider":   "#202923",
-        "ui-guide":     "#27302A",
-        "ui-hover":     "#1E2721",
-        "ui-inactive":  "#212923",   # selection in an unfocused list
-        "ui-button":    "#2A332D",   # secondary button
-        "ui-accent":    "#C5933B",   # primary button
-        "ui-on-accent": "#101913",   # text on an accent
-        "ui-shadow":    "#030804",
+        "ui-panel":     "#0D1610",   # sidebar, panel, terminal
+        "ui-text":      "#B09E7C",   # sidebar and widget text
+        "ui-label":     "#92876E",   # section titles, status bar
+        "ui-muted":     "#8B816A",   # inactive icons, placeholders
+        "ui-disabled":  "#746954",   # disabled and git-ignored items
+        "ui-control":   "#6B746A",   # input borders, scrollbar
+        "ui-divider":   "#17201A",
+        "ui-guide":     "#1E2721",
+        "ui-hover":     "#151E18",
+        "ui-inactive":  "#18201A",   # selection in an unfocused list
+        "ui-button":    "#212A24",   # secondary button
+        "ui-accent":    "#BC8C39",   # primary button
+        "ui-on-accent": "#09110B",   # text on an accent
+        "ui-shadow":    "#010502",
     },
     "terminal": {
-        "term-black": "#475049",
-        "term-bright-black": "#958A71",
-        "term-white": "#B6A889",
-        "term-bright-white": "#D1C1A0",
+        "term-black": "#424B44",
+        "term-bright-black": "#8B816A",
+        "term-white": "#B09E7C",
+        "term-bright-white": "#CAB792",
     },
     # Softer than Ochre's limits; see LIMITS in tools/check.py.
     "limits": {
@@ -164,9 +167,9 @@ OCHRE_DIM = {
         "blue": (0.03, 0.34, 0.40),
     },
     "terminal_ui": {
-        "background": "#151E18",
-        "cursor-text": "#101913",
-        "selection-foreground": "#C2B291",
+        "background": "#0D1610",
+        "cursor-text": "#09110B",
+        "selection-foreground": "#BBA883",
     },
 }
 
@@ -185,15 +188,15 @@ OCHRE_LIGHT = {
         "#DDBF8F",  # bg-raised
         "#D8B178",  # region
         "#BFA272",  # border
-        "#A6886D",  # guide
-        "#625348",  # faint
-        "#594A3F",  # comment
-        "#4A3C31",  # fg-dim
-        "#2F2218",  # fg
-        "#1C1107",  # fg-bright
+        "#A48A65",  # guide
+        "#5E5548",  # faint
+        "#554A3E",  # comment
+        "#433C33",  # fg-dim
+        "#2D2316",  # fg
+        "#1A1206",  # fg-bright
     ],
     "accents": {
-        "ochre":     "#5D3900",
+        "ochre":     "#603900",
         "verdigris": "#03413D",
         "lichen":    "#334E2F",
         "woad":      "#274A6B",
@@ -202,28 +205,31 @@ OCHRE_LIGHT = {
         "cinnabar":  "#8D1928",
     },
     "accent_steps": {
-        "tint":   (0.836, 0.45),
-        "muted":  (0.781, 0.65),
+        "tint":   (0.836, 0.65),
+        "muted":  (0.781, 1.00),
         "soft":   (0.045, 0.95),
         "strong": (-0.090, 0.95),
     },
     "tint_offsets": {"cinnabar": -0.018, "lichen": 0.018, "ochre": -0.018},
-    "tint_chroma": {"ochre": 0.098},
+    # Fills are the pigment laid thin over the page, so they stay warm.
+    "fill_page": 0.4,
+    "fill_chroma": {"ochre": (0.088, 0.102)},
     # The page leaves less room for contrast, so match fills are lighter.
     "vscode_colors": {
+        "diffEditor.removedTextBackground": "cinnabar/1C",
         "editor.findMatchBackground": "sienna/22",
         "editor.findMatchHighlightBackground": "sienna/1C",
         "peekViewResult.matchHighlightBackground": "sienna/22",
         "peekViewEditor.matchHighlightBackground": "sienna/22",
     },
-    "syntax_text": {"comment-text": "#55463B", "doc-text": "#44372C", "property-text": "#3E3025"},
+    "syntax_text": {"comment-text": "#51453A", "doc-text": "#41382C", "property-text": "#3A3226"},
     "ui": {
         "ui-panel":     "#E0C292",
-        "ui-text":      "#3E3025",
-        "ui-label":     "#514439",
-        "ui-muted":     "#56473C",
-        "ui-disabled":  "#726256",
-        "ui-control":   "#746451",   # input borders, scrollbar
+        "ui-text":      "#3A3226",
+        "ui-label":     "#4E4539",
+        "ui-muted":     "#52493D",
+        "ui-disabled":  "#6D6457",
+        "ui-control":   "#736551",   # input borders, scrollbar
         "ui-divider":   "#CBAD7D",
         "ui-guide":     "#D1B383",
         "ui-hover":     "#D7B887",
@@ -231,18 +237,18 @@ OCHRE_LIGHT = {
         "ui-button":    "#C8AB7B",
         "ui-accent":    "#4F3002",
         "ui-on-accent": "#F4E1C5",
-        "ui-shadow":    "#A6886D",
+        "ui-shadow":    "#A48A65",
     },
     "terminal": {
-        "term-black": "#2F2218",
-        "term-bright-black": "#5B4C41",
-        "term-white": "#3E3025",
-        "term-bright-white": "#1C1107",
+        "term-black": "#2D2316",
+        "term-bright-black": "#574E42",
+        "term-white": "#3A3226",
+        "term-bright-white": "#1A1206",
     },
     "terminal_ui": {
         "background": "#E0C292",
         "cursor-text": "#F4E1C5",
-        "selection-foreground": "#2F2218",
+        "selection-foreground": "#2D2316",
     },
 }
 

@@ -2,108 +2,108 @@
   "manifest_version": 3,
   "name": "Ochre Dim",
   "version": "3.1.1",
-  "description": "Ochre with softer text, for very dark rooms.",
+  "description": "Mineral pigments on a deeper green slate, for very dark rooms.",
   "theme": {
     "colors": {
       "frame": [
-        16,
-        25,
-        19
+        9,
+        17,
+        11
       ],
       "frame_inactive": [
-        16,
-        25,
-        19
+        9,
+        17,
+        11
       ],
       "frame_incognito": [
-        16,
-        25,
-        19
+        9,
+        17,
+        11
       ],
       "frame_incognito_inactive": [
-        16,
-        25,
-        19
+        9,
+        17,
+        11
       ],
       "background_tab": [
-        16,
-        25,
-        19
+        9,
+        17,
+        11
       ],
       "background_tab_inactive": [
-        16,
-        25,
-        19
+        9,
+        17,
+        11
       ],
       "toolbar": [
+        17,
         26,
-        35,
-        29
+        20
       ],
       "tab_text": [
-        194,
-        178,
-        145
+        187,
+        168,
+        131
       ],
       "tab_background_text": [
-        156,
-        144,
-        118
+        146,
+        135,
+        111
       ],
       "tab_background_text_inactive": [
-        149,
-        138,
-        113
+        139,
+        129,
+        106
       ],
       "tab_background_text_incognito": [
-        156,
-        144,
-        118
+        146,
+        135,
+        111
       ],
       "bookmark_text": [
-        167,
-        154,
-        125
+        157,
+        145,
+        118
       ],
       "toolbar_text": [
-        194,
-        178,
-        145
+        187,
+        168,
+        131
       ],
       "toolbar_button_icon": [
-        167,
-        154,
-        125
+        157,
+        145,
+        118
       ],
       "omnibox_background": [
-        34,
-        42,
-        36
+        25,
+        33,
+        27
       ],
       "omnibox_text": [
-        194,
-        178,
-        145
+        187,
+        168,
+        131
       ],
       "ntp_background": [
+        17,
         26,
-        35,
-        29
+        20
       ],
       "ntp_text": [
-        194,
-        178,
-        145
+        187,
+        168,
+        131
       ],
       "ntp_link": [
-        130,
-        149,
-        165
+        123,
+        140,
+        154
       ],
       "ntp_header": [
-        34,
-        42,
-        36
+        25,
+        33,
+        27
       ]
     }
   },

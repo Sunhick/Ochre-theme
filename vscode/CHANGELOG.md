@@ -35,6 +35,14 @@
 - Ochre Light: the selection, list hover and changed-line backgrounds are
   easier to see.
 - Ochre Light: a redder sienna, easier to tell from ochre.
+- Ochre Light: warmer diff, search and highlight fills that sit in the page
+  instead of cool pastels, grays that match the page, and keywords that stand
+  further from operators.
+- Ochre and Ochre Dim: more golden body text and a drier, yellower lichen for
+  strings, so the palette is more its own.
+- Ochre Dim is now clearly darker than Ochre: a deeper green slate, with each
+  pigment darker and a little less saturated.
+- Ochre and Ochre Dim: deleted lines in diffs are red instead of gray-brown.
 - Ochre Pages: sites that are already dark keep their own colors. Only light
   sites that Chrome darkens get the slate.
 

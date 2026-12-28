@@ -119,7 +119,7 @@
     "editorGutter.modifiedBackground": "ochre",
     "editorGutter.deletedBackground": "cinnabar",
     "diffEditor.insertedTextBackground": "lichen/1C",
-    "diffEditor.removedTextBackground": "cinnabar/1C",
+    "diffEditor.removedTextBackground": "cinnabar-muted/80",
     "editorWidget.background": "bg-hl",
     "editorWidget.border": "border",
     "editorSuggestWidget.background": "bg-hl",

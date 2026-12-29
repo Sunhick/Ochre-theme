@@ -1,0 +1,4 @@
+(ochre-theme
+ :fetcher github
+ :repo "Sunhick/Ochre-theme"
+ :files ("emacs/*.el"))

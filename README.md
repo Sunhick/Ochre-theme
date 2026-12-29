@@ -16,6 +16,9 @@ madder, sienna and cinnabar.
 - **Ochre Dim**, the same pigments on a deeper slate, for very dark rooms.
 - **Ochre Light**, the same pigments on a raw ochre page, for daylight.
 
+Colors chosen by Sunil. Code written with
+[Claude Code](https://claude.com/claude-code).
+
 #### Ochre
 
 **Emacs**
@@ -309,6 +312,14 @@ token. To turn that on:
 3. In the GitHub repository's settings, add an Actions variable
    `PUBLISH_MARKETPLACE` set to `true`.
 
+#### MELPA
+
+MELPA builds the Emacs package from this repository, so it needs no token.
+To submit it, copy `tools/melpa/ochre-theme` to `recipes/ochre-theme` in a
+fork of [melpa/melpa](https://github.com/melpa/melpa), test it there with
+`make recipes/ochre-theme`, and open a pull request. Once it is merged, MELPA
+follows pushes to the default branch and MELPA Stable follows the version tags.
+
 ### Layout
 
 | Path                            | What                                                     |
@@ -327,6 +338,7 @@ token. To turn that on:
 | `tools/docs.py`                 | Palette tables in the READMEs                            |
 | `tools/build.py`                | Runs all of the above                                    |
 | `tools/check.py`                | Cross-port consistency checks                            |
+| `tools/melpa/ochre-theme`       | MELPA recipe, to copy into a fork of melpa/melpa         |
 | `tools/screens/`                | Renders the README screenshots                           |
 | `emacs/ochre-theme-common.el`   | Emacs faces, written against role names                  |
 | `emacs/ochre*-theme.el`         | Generated: palette + `ochre-theme-common-apply`          |

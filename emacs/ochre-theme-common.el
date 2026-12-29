@@ -35,6 +35,8 @@
 ;; reuses every face below unchanged.
 ;;
 ;; Role names are documented in tools/palette.py.
+;;
+;; Colors chosen by Sunil.  Code written with Claude Code.
 
 ;;; Code:
 

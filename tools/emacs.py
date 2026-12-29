@@ -13,6 +13,7 @@ HEADER = """\
 ;; Copyright (C) 2018 by Sunil
 
 ;; Author: sunil <sunhick@gmail.com>
+;; Assisted-by: Claude:claude-opus-5-6
 ;; URL: https://github.com/Sunhick/Ochre-theme
 {package};; SPDX-License-Identifier: MIT
 

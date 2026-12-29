@@ -312,14 +312,6 @@ token. To turn that on:
 3. In the GitHub repository's settings, add an Actions variable
    `PUBLISH_MARKETPLACE` set to `true`.
 
-#### MELPA
-
-MELPA builds the Emacs package from this repository, so it needs no token.
-To submit it, copy `tools/melpa/ochre-theme` to `recipes/ochre-theme` in a
-fork of [melpa/melpa](https://github.com/melpa/melpa), test it there with
-`make recipes/ochre-theme`, and open a pull request. Once it is merged, MELPA
-follows pushes to the default branch and MELPA Stable follows the version tags.
-
 ### Layout
 
 | Path                            | What                                                     |
@@ -338,7 +330,6 @@ follows pushes to the default branch and MELPA Stable follows the version tags.
 | `tools/docs.py`                 | Palette tables in the READMEs                            |
 | `tools/build.py`                | Runs all of the above                                    |
 | `tools/check.py`                | Cross-port consistency checks                            |
-| `tools/melpa/ochre-theme`       | MELPA recipe, to copy into a fork of melpa/melpa         |
 | `tools/screens/`                | Renders the README screenshots                           |
 | `emacs/ochre-theme-common.el`   | Emacs faces, written against role names                  |
 | `emacs/ochre*-theme.el`         | Generated: palette + `ochre-theme-common-apply`          |

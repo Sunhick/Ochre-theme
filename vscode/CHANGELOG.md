@@ -47,6 +47,10 @@
 - Ochre and Ochre Dim: deleted lines in diffs are red instead of gray-brown.
 - Ochre Pages: sites that are already dark keep their own colors. Only light
   sites that Chrome darkens get the slate.
+- Errors are easier to tell from numbers and from escapes in all three themes.
+- Ochre: borders stand apart from the selection.
+- Ochre Dim: line numbers are grayer, to stand apart from comments.
+- Emacs: popups and the mode line are a step above the current line.
 
 ## 3.1.1
 

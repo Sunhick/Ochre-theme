@@ -39,9 +39,9 @@ OCHRE = {
         "#101913",  # bg-deep: activity bar, status bar, title bar
         "#1A231D",  # bg: editor
         "#222A24",  # bg-hl: current line
-        "#222A24",  # bg-raised: widgets, popups
+        "#27302A",  # bg-raised: widgets, popups (a step above the current line)
         "#313A34",  # region: selection
-        "#353E38",  # border
+        "#3A433D",  # border (clear of the selection)
         "#454F48",  # guide: active indent guide
         "#988C74",  # faint: line numbers
         "#A6997F",  # comment
@@ -54,9 +54,9 @@ OCHRE = {
         "verdigris": "#7ABBAE",
         "lichen":    "#B5C978",
         "woad":      "#90A3B3",
-        "madder":    "#D18F9C",
-        "sienna":    "#DA9A3B",
-        "cinnabar":  "#EA856A",
+        "madder":    "#D28F9D",
+        "sienna":    "#D99937",
+        "cinnabar":  "#ED836A",
     },
     "accent_steps": {
         "tint":   (0.350, 0.40),
@@ -110,24 +110,24 @@ OCHRE_DIM = {
         "#09110B",  # bg-deep: activity bar, status bar, title bar
         "#111A14",  # bg: editor
         "#19211B",  # bg-hl: current line
-        "#19211B",  # bg-raised: widgets, popups
+        "#1D241E",  # bg-raised: widgets, popups (a step above the current line)
         "#252C26",  # region: selection
         "#2C342E",  # border
         "#3B453E",  # guide: active indent guide
-        "#8B8069",  # faint: line numbers
+        "#858171",  # faint: line numbers (grayer, to stand apart from comments)
         "#92876F",  # comment
-        "#9D9176",  # fg-dim: operators
+        "#A19579",  # fg-dim: operators
         "#BBA883",  # fg
         "#CAB792",  # fg-bright
     ],
     "accents": {
         "ochre":     "#D0983C",
-        "verdigris": "#65A396",
+        "verdigris": "#61A59A",
         "lichen":    "#96AD66",
-        "woad":      "#7A8C9A",
-        "madder":    "#B57889",
-        "sienna":    "#BA7C30",
-        "cinnabar":  "#D27561",
+        "woad":      "#758C9D",
+        "madder":    "#BA7F94",
+        "sienna":    "#BE7D22",
+        "cinnabar":  "#D5715C",
     },
     "accent_steps": {
         "tint":   (0.290, 0.42),
@@ -185,7 +185,7 @@ OCHRE_LIGHT = {
         "#D7B989",  # bg-deep
         "#E6C99A",  # bg
         "#DFC191",  # bg-hl
-        "#DDBF8F",  # bg-raised
+        "#D9BB8B",  # bg-raised (a step past the current line)
         "#D8B178",  # region
         "#BFA272",  # border
         "#A48A65",  # guide
@@ -197,11 +197,11 @@ OCHRE_LIGHT = {
     ],
     "accents": {
         "ochre":     "#603900",
-        "verdigris": "#03413D",
+        "verdigris": "#013E3C",
         "lichen":    "#334E2F",
         "woad":      "#274A6B",
-        "madder":    "#762D52",
-        "sienna":    "#5E2117",
+        "madder":    "#6E2E55",
+        "sienna":    "#5E160C",
         "cinnabar":  "#8D1928",
     },
     "accent_steps": {

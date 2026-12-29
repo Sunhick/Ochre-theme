@@ -22,3 +22,6 @@ dist/
 
 # Written by Chrome when a theme is loaded unpacked
 Cached Theme.pak
+
+# Agent chat transcripts
+.agent-shell/
